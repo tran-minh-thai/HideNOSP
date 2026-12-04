@@ -6,6 +6,7 @@ import hidenosp.core.EventSequence;
 import hidenosp.core.Pattern;
 import hidenosp.core.SupportNO;
 import hidenosp.index.NettreeCutIndex;
+import hidenosp.util.PhaseClock;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -155,6 +156,16 @@ public final class AdaptiveCutHide implements HidingMethod {
         return chosen;
     }
 
+    /** The drop in support of every watched pattern, timed as the step that evaluates Lost between iterations. */
+    private Map<Pattern, Long> timedDrops(Sanitization s) {
+        PhaseClock.enter("lost-evaluation");
+        try {
+            return oracle.drops(s);
+        } finally {
+            PhaseClock.exit();
+        }
+    }
+
     @Override
     public Sanitization run(HideProblem problem) {
         if (problem.sensitive().size() != 1
@@ -169,7 +180,7 @@ public final class AdaptiveCutHide implements HidingMethod {
         searchResult = null;
 
         Sanitization best = CutHide.forBand(CutHideConfig.standard(), band, bandFactor).run(problem);
-        Map<Pattern, Long> drop = oracle.drops(best);
+        Map<Pattern, Long> drop = timedDrops(best);
         int bestLost = lost(drop);
         lostPerIteration[0] = bestLost;
         chosen = 0;
@@ -181,6 +192,7 @@ public final class AdaptiveCutHide implements HidingMethod {
         // nowhere else, so no other position needs a weight.
         List<Map<Pattern, int[]>> vital = new ArrayList<>(n);
         Map<Integer, Map<Pattern, int[]>> vitalBySequence = new LinkedHashMap<>();
+        PhaseClock.enter("index");
         for (int s = 0; s < n; s++) {
             EventSequence sequence = problem.database().get(s);
             if (SupportNO.of(p, sequence, problem.gap()) == 0) {
@@ -198,8 +210,10 @@ public final class AdaptiveCutHide implements HidingMethod {
             vital.add(here);
             vitalBySequence.put(s, here);
         }
+        PhaseClock.exit();
 
         for (int k = 1; k < iterations; k++) {
+            PhaseClock.enter("adaptive-weights");
             Map<Pattern, Double> factor = factors(drop);
             double[][] weights = new double[n][];
             for (int s = 0; s < n; s++) {
@@ -214,6 +228,7 @@ public final class AdaptiveCutHide implements HidingMethod {
                     }
                 }
             }
+            PhaseClock.exit();
             Sanitization candidate = new CutHide(CutHideConfig.uniformWeights())
                     .withExplicitWeights(weights).run(problem);
             if (candidate.maskCount() != best.maskCount()) {
@@ -221,7 +236,7 @@ public final class AdaptiveCutHide implements HidingMethod {
                         + " positions, iteration 0 masked " + best.maskCount()
                         + "; both solve the same program masks first, so this is a bug");
             }
-            drop = oracle.drops(candidate);
+            drop = timedDrops(candidate);
             int lost = lost(drop);
             lostPerIteration[k] = lost;
             if (lost < bestLost) {
@@ -234,8 +249,13 @@ public final class AdaptiveCutHide implements HidingMethod {
             return best.method(name());
         }
 
-        searchResult = new MaskLocalSearch(problem, watched, sigma, vitalBySequence, oracle,
-                searchPasses, searchReceivers).run(best);
+        PhaseClock.enter("local-search");
+        try {
+            searchResult = new MaskLocalSearch(problem, watched, sigma, vitalBySequence, oracle,
+                    searchPasses, searchReceivers).run(best);
+        } finally {
+            PhaseClock.exit();
+        }
         Sanitization searched = new Sanitization(problem.database());
         for (Map.Entry<Integer, Set<Integer>> e : searchResult.masks().entrySet()) {
             for (int position : e.getValue()) {
@@ -261,7 +281,7 @@ public final class AdaptiveCutHide implements HidingMethod {
             }
         }
         // The search counts Lost incrementally; the evaluator must agree, or the search is wrong.
-        int checked = lost(oracle.drops(searched));
+        int checked = lost(timedDrops(searched));
         if (checked != searchResult.lost() || searched.maskCount() != best.maskCount()
                 || searchResult.lost() > bestLost) {
             throw new IllegalStateException("local search inconsistent: it counted "

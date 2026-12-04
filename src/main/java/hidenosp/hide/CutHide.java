@@ -9,6 +9,7 @@ import hidenosp.core.SequenceDatabase;
 import hidenosp.core.SupportNO;
 import hidenosp.index.NettreeCutIndex;
 import hidenosp.util.Deadline;
+import hidenosp.util.PhaseClock;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -113,7 +114,12 @@ public final class CutHide implements HidingMethod {
             runMultiPattern(problem, result);
         }
         if (config.verifyPostcondition()) {
-            verify(problem, result);
+            PhaseClock.enter("verify");
+            try {
+                verify(problem, result);
+            } finally {
+                PhaseClock.exit();
+            }
         }
         return result;
     }
@@ -288,6 +294,15 @@ public final class CutHide implements HidingMethod {
 
     /** The position weights of every sequence, in the scaled unit of {@link CostCurve#SCALE}. */
     private long[][] scaledWeights(HideProblem problem) {
+        PhaseClock.enter("weights");
+        try {
+            return scaledWeightsTimed(problem);
+        } finally {
+            PhaseClock.exit();
+        }
+    }
+
+    private long[][] scaledWeightsTimed(HideProblem problem) {
         int n = problem.database().size();
         long[][] scaled = new long[n][];
         for (int s = 0; s < n; s++) {
@@ -316,16 +331,30 @@ public final class CutHide implements HidingMethod {
                                       FrontierDp.Order order, FrontierDp.Curve[] fixed) {
         int n = problem.database().size();
         FrontierDp.Curve[] curves = new FrontierDp.Curve[n];
-        for (int s = 0; s < n; s++) {
-            curves[s] = fixed != null && fixed[s] != null ? fixed[s]
-                    : ExactCurve.solve(pattern, problem.database().get(s), problem.gap(),
-                    scaled[s], order);
+        PhaseClock.enter("exact-curve");
+        try {
+            for (int s = 0; s < n; s++) {
+                curves[s] = fixed != null && fixed[s] != null ? fixed[s]
+                        : ExactCurve.solve(pattern, problem.database().get(s), problem.gap(),
+                        scaled[s], order);
+            }
+        } finally {
+            PhaseClock.exit();
         }
         return curves;
     }
 
     /** The remaining support per sequence under the order, and the positions the curves store. */
     private Solved allocate(HideProblem problem, FrontierDp.Curve[] curves, FrontierDp.Order order) {
+        PhaseClock.enter("allocate");
+        try {
+            return allocateTimed(problem, curves, order);
+        } finally {
+            PhaseClock.exit();
+        }
+    }
+
+    private Solved allocateTimed(HideProblem problem, FrontierDp.Curve[] curves, FrontierDp.Order order) {
         int n = curves.length;
         long total = 0;
         for (FrontierDp.Curve c : curves) {
@@ -406,10 +435,15 @@ public final class CutHide implements HidingMethod {
      * integer program on the small instances.
      */
     private void runMultiPattern(HideProblem problem, Sanitization result) {
-        if (problem.isDatabaseMode()) {
-            runMultiPatternDatabase(problem, result);
-        } else {
-            runMultiPatternPerSequence(problem, result);
+        PhaseClock.enter("multi-pattern-greedy");
+        try {
+            if (problem.isDatabaseMode()) {
+                runMultiPatternDatabase(problem, result);
+            } else {
+                runMultiPatternPerSequence(problem, result);
+            }
+        } finally {
+            PhaseClock.exit();
         }
     }
 
@@ -834,14 +868,19 @@ public final class CutHide implements HidingMethod {
     }
 
     private NettreeCutIndex buildIndex(HideProblem problem, EventSequence sequence) {
-        NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
-        for (Pattern p : problem.sensitive()) {
-            index.add(p, true);
+        PhaseClock.enter("index");
+        try {
+            NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
+            for (Pattern p : problem.sensitive()) {
+                index.add(p, true);
+            }
+            for (Pattern q : nearThreshold) {
+                index.add(q, false);
+            }
+            return index;
+        } finally {
+            PhaseClock.exit();
         }
-        for (Pattern q : nearThreshold) {
-            index.add(q, false);
-        }
-        return index;
     }
 
     private double[] indexWeights(NettreeCutIndex index, HideProblem problem) {

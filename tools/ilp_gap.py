@@ -426,8 +426,17 @@ def main(argv):
     out_dir.mkdir(exist_ok=True)
     out_path = out_dir / ("ILPGAP_%s_%s_%s_s%d.csv" % (stamp, args.machine, rev, SEED))
     rel_input = path.relative_to(ROOT).as_posix() if str(path).startswith(str(ROOT)) else path.name
-    options = "{instances=%s, timeLimit=%s, workers=%d, extra=%s%s%s}" % (
-        rel_input, format(args.timeLimit, "g"), args.workers, args.extra,
+    # The options of the instance export come first, so that the campaign names an ILPGAP cell by the cell of its
+    # instances (machine and probe are not part of a cell); then the options of this run.
+    source = ""
+    for line in comments:
+        if line.startswith("# options {") and line.endswith("}"):
+            kept = [part for part in re.split(r", (?=[A-Za-z]+=)", line[len("# options {"):-1])
+                    if part.split("=", 1)[0] not in ("machine", "probe")]
+            source = "".join(part + ", " for part in kept)
+            break
+    options = "{%sinstances=%s, timeLimit=%s, workers=%d, extra=%s%s%s}" % (
+        source, rel_input, format(args.timeLimit, "g"), args.workers, args.extra,
         ", where=" + args.where if args.where else "", ", limit=%d" % args.limit if args.limit else "")
     header_lines = [
         "# run %s_%s_%s_s%d" % (stamp, args.machine, rev, SEED),

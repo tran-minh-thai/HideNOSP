@@ -32,7 +32,6 @@ import hidenosp.metrics.Metrics;
 import hidenosp.util.Cli;
 import hidenosp.util.Deadline;
 
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -819,7 +818,7 @@ public final class Sc3MainComparison implements Scenario {
         }
         DatasetReader.Format format = DatasetReader.Format
                 .valueOf(options.get("format", "PLAIN").toUpperCase(Locale.ROOT));
-        return DatasetReader.read(Paths.get(dataset), format).database();
+        return DatasetReader.open(dataset, format).database();
     }
 
     /**

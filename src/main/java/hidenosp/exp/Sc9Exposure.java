@@ -38,7 +38,10 @@ import java.util.Set;
  *
  * <p>One row per sensitive set, method and sensitive pattern: the supports before and after, under both counts, whether
  * the method hid the pattern by its own count, and whether the pattern is exposed. The row of method {@code none}
- * carries the supports of the original database, from which the amplification sup_NO / sup_seq is read.
+ * carries the supports of the original database, from which the amplification sup_NO / sup_seq is read. Three more
+ * columns give the non-overlapping support after masking under wider maximum gaps of the recipient, [g-, G] with G
+ * = g+ + 1, 2 g+ and infinity (1, 2 and infinity when g+ = 0, the grid of SC3GAPS); the recipient's gap at least the
+ * declared one can only raise the support, so a pattern exposed under the declared gap stays exposed.
  *
  * <p>A second file, EXPOSEX, checks each method on its own measure, the side effects as the literature defines them
  * (sequence support): one row per set and method, with the number of sensitive patterns still contained in at least
@@ -66,6 +69,15 @@ public final class Sc9Exposure implements Scenario {
         List<String> names = new ArrayList<>(List.of(new Sc3MainComparison().options()));
         names.add("sensitiveItems");
         return names.toArray(new String[0]);
+    }
+
+    /** The recipient's wider gaps [g-, g+ + 1], [g-, 2 g+], [g-, inf]; with g+ = 0 the first two are 1 and 2. */
+    static GapConstraint[] widerGaps(GapConstraint gap) {
+        int g = gap.gmax();
+        int next = g + 1;
+        int doubled = g == 0 ? 2 : 2 * g;
+        return new GapConstraint[] {new GapConstraint(gap.gmin(), next), new GapConstraint(gap.gmin(), doubled),
+                GapConstraint.unbounded(gap.gmin())};
     }
 
     private static long total(Pattern p, SequenceDatabase database, GapConstraint gap) {
@@ -187,11 +199,12 @@ public final class Sc9Exposure implements Scenario {
         String dataset = Sc3MainComparison.describe(options);
         String[] header = {"dataset", "gap", "sigma", "sensitive_set", "stratum", "method_key", "pattern",
                 "sup_no_before", "sup_seq_before", "sup_no_after", "sup_seq_after", "hidden_by_sequence_count",
-                "exposed", "mask_count", "status"};
+                "exposed", "mask_count", "status", "sup_no_after_gplus1", "sup_no_after_2gplus", "sup_no_after_inf"};
         String[] sideHeader = {"dataset", "gap", "sigma", "sensitive_set", "stratum", "method_key", "mask_count",
                 "sensitive", "still_seq_frequent", "fseq_before", "fseq_watched", "lost_seq", "fseq_after",
                 "ghost_seq", "lost_paper", "watched_paper", "status"};
         String[] provenance = {"options " + options.all(), "closure " + closure.label()};
+        GapConstraint[] wider = widerGaps(gap);
         Map<Pattern, Long> fseq = mineSequenceSupport(database, gap, maxPatternLength, sigma);
         try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id(), header, provenance);
              CsvWriter side = sink.open(ResultSink.Kind.INVARIANT, id() + "X", sideHeader, provenance)) {
@@ -207,7 +220,7 @@ public final class Sc9Exposure implements Scenario {
                     seqBefore[k] = Sc3MainComparison.sequenceSupport(p, database, gap);
                     writer.writeRow(dataset, gap.toString(), Integer.toString(sigma), sensitive.toString(),
                             strata.get(index), "none", p.toString(), Long.toString(noBefore[k]),
-                            Long.toString(seqBefore[k]), "", "", "", "", "", "");
+                            Long.toString(seqBefore[k]), "", "", "", "", "", "", "", "", "");
                 }
                 for (String raw : methods) {
                     String name = raw.trim().toLowerCase(Locale.ROOT);
@@ -229,7 +242,7 @@ public final class Sc9Exposure implements Scenario {
                         if (sanitization == null) {
                             writer.writeRow(dataset, gap.toString(), Integer.toString(sigma), sensitive.toString(),
                                     strata.get(index), name, p.toString(), Long.toString(noBefore[k]),
-                                    Long.toString(seqBefore[k]), "", "", "", "", "", status);
+                                    Long.toString(seqBefore[k]), "", "", "", "", "", status, "", "", "");
                             continue;
                         }
                         SequenceDatabase after = sanitization.sanitized();
@@ -240,7 +253,9 @@ public final class Sc9Exposure implements Scenario {
                                 strata.get(index), name, p.toString(), Long.toString(noBefore[k]),
                                 Long.toString(seqBefore[k]), Long.toString(no), Long.toString(seq),
                                 seq < sigma ? "1" : "0", no >= sigma ? "1" : "0",
-                                Integer.toString(sanitization.maskCount()), status);
+                                Integer.toString(sanitization.maskCount()), status,
+                                Long.toString(total(p, after, wider[0])), Long.toString(total(p, after, wider[1])),
+                                Long.toString(total(p, after, wider[2])));
                     }
                     if (sanitization == null) {
                         side.writeRow(dataset, gap.toString(), Integer.toString(sigma), sensitive.toString(),

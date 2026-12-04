@@ -10,7 +10,6 @@ import hidenosp.io.ResultSink;
 import hidenosp.metrics.FrequentPatterns;
 import hidenosp.util.Cli;
 
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -71,7 +70,7 @@ public final class SigmaScan implements Scenario {
         int maxF = options.getInt("maxF", DEFAULT_MAX_F);
         DatasetReader.Format format = DatasetReader.Format
                 .valueOf(options.get("format", "SPMF").toUpperCase(Locale.ROOT));
-        DatasetReader.Loaded loaded = DatasetReader.read(Paths.get(datasetOption), format);
+        DatasetReader.Loaded loaded = DatasetReader.open(datasetOption, format);
         SequenceDatabase database = loaded.database();
 
         String[] header = {"dataset", "gap", "sigma", "sigma_share", "f_sigma", "f_by_length",

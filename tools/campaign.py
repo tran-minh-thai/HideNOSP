@@ -142,6 +142,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Instance files carry window contents in one field, far beyond the default limit of 131072 characters.
+# 2**31 - 1 is the largest value a C long accepts on every platform (Windows included).
+csv.field_size_limit(2**31 - 1)
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))

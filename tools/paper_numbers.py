@@ -45,6 +45,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import closure_rule  # noqa: E402
+
+# Instance files carry window contents in one field, far beyond the default limit of 131072 characters.
+# 2**31 - 1 is the largest value a C long accepts on every platform (Windows included).
+csv.field_size_limit(2**31 - 1)
 RULE = ["necessary"]   # set by main from --closure
 # The table tools that read files of a closure rule, and the scenarios whose files carry one.
 CLOSURE_TOOLS = ("preregistered_analysis.py", "lower_bound_table.py", "reduced_optimum_table.py", "lost_optimum_table.py",

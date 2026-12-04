@@ -22,6 +22,10 @@ import os
 import re
 import sys
 
+# Instance files carry window contents in one field, far beyond the default limit of 131072 characters.
+# 2**31 - 1 is the largest value a C long accepts on every platform (Windows included).
+csv.field_size_limit(2**31 - 1)
+
 TIMING_WORDS = ("time", "ms", "sec", "second", "memory", "rss", "heap", "throughput", "speedup")
 # Must match RunId.stamp(): yyyyMMdd-HHmmss[-SSS] _ machine _ revision _ s<seed>.
 #

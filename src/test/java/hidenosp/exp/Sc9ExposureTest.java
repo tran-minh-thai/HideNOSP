@@ -8,6 +8,7 @@ import hidenosp.core.EventSequence;
 import hidenosp.core.GapConstraint;
 import hidenosp.core.Pattern;
 import hidenosp.core.SequenceDatabase;
+import hidenosp.core.SupportNO;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -69,5 +70,54 @@ class Sc9ExposureTest {
         }
         assertEquals(60, compared);
         assertTrue(nonEmpty >= 20, "trials with patterns beyond length 1: " + nonEmpty);
+    }
+
+    @Test
+    @DisplayName("the recipient's wider gaps are g+ + 1, 2 g+ and infinity (1, 2, infinity at g+ = 0), and no wider gap"
+            + " lowers the non-overlapping support")
+    void widerGapsAndMonotoneSupport() {
+        assertEquals("[[0,1], [0,2], [0,inf]]", Arrays.toString(Sc9Exposure.widerGaps(new GapConstraint(0, 0))));
+        assertEquals("[[0,4], [0,6], [0,inf]]", Arrays.toString(Sc9Exposure.widerGaps(new GapConstraint(0, 3))));
+        assertEquals("[[1,3], [1,4], [1,inf]]", Arrays.toString(Sc9Exposure.widerGaps(new GapConstraint(1, 2))));
+        Random random = new Random(2027);
+        int compared = 0;
+        int raised = 0;
+        for (int trial = 0; trial < 200; trial++) {
+            List<EventSequence> sequences = new ArrayList<>();
+            for (int s = 0; s < 3; s++) {
+                int[] events = new int[4 + random.nextInt(12)];
+                for (int i = 0; i < events.length; i++) {
+                    events[i] = 1 + random.nextInt(3);
+                }
+                sequences.add(new EventSequence(s, events));
+            }
+            SequenceDatabase database = new SequenceDatabase(sequences);
+            int gmin = random.nextInt(2);
+            GapConstraint gap = new GapConstraint(gmin, gmin + random.nextInt(3));
+            int[] word = new int[2 + random.nextInt(2)];
+            for (int i = 0; i < word.length; i++) {
+                word[i] = 1 + random.nextInt(3);
+            }
+            Pattern p = new Pattern(word);
+            long declared = sum(SupportNO.perSequence(p, database, gap));
+            long previous = declared;
+            for (GapConstraint wide : Sc9Exposure.widerGaps(gap)) {
+                long support = sum(SupportNO.perSequence(p, database, wide));
+                assertTrue(support >= previous, "trial " + trial + " " + p + " " + gap + " -> " + wide);
+                previous = support;
+                compared++;
+            }
+            raised += previous > declared ? 1 : 0;
+        }
+        assertEquals(600, compared);
+        assertTrue(raised >= 30, "trials where a wider gap raised the support: " + raised);
+    }
+
+    private static long sum(int[] values) {
+        long total = 0;
+        for (int v : values) {
+            total += v;
+        }
+        return total;
     }
 }

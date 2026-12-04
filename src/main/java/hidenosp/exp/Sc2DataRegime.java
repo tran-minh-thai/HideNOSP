@@ -13,8 +13,6 @@ import hidenosp.metrics.DataProfile;
 import hidenosp.metrics.FrequentPatterns;
 import hidenosp.util.Cli;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -90,10 +88,9 @@ public final class Sc2DataRegime implements Scenario {
             database = builtInSynthetic(seed);
             source = "built-in synthetic";
         } else {
-            Path path = Paths.get(datasetOption);
             DatasetReader.Format format = DatasetReader.Format
                     .valueOf(options.get("format", "PLAIN").toUpperCase(java.util.Locale.ROOT));
-            DatasetReader.Loaded loaded = DatasetReader.read(path, format);
+            DatasetReader.Loaded loaded = DatasetReader.open(datasetOption, format);
             database = loaded.database();
             source = loaded.source();
             linearisedShare = loaded.linearisedShare();

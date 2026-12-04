@@ -536,7 +536,7 @@ DIAGNOSTIC = INV / "hha-mask-diagnostic-2026-11-23" / "instances.tsv"
 
 
 def hha_diagnostic(nums):
-    """Post hoc run (tools/hha_mask_diagnostic.py, commit f8e721b6): the greedy with w = 0 (cut-hide-uniform) on the
+    """Follow-up run (tools/hha_mask_diagnostic.py, commit f8e721b6): the greedy with w = 0 (cut-hide-uniform) on the
     HIDE-SEQ instances with five sensitive patterns where HHA uses fewer masks than CUT-HIDE. Read per instance."""
     if not DIAGNOSTIC.exists():
         raise Missing("no %s; run tools/hha_mask_diagnostic.py report on its directory" % DIAGNOSTIC)
@@ -1891,7 +1891,7 @@ def reopened_sentence_checks(nums):
     fewer = sorted(r["method"] for r in tab("h5r3s5") if r["scope"] == "repeated" and r["ours_more"])
     if fewer != ["hha"]:
         raise Missing("lot G, five repeated-item patterns: fewer masks than CUT-HIDE for %s; the text names HHA only" % fewer)
-    # (17) Post hoc diagnostic: "Setting the weight to zero does not remove these instances: the greedy rule with w = 0 uses
+    # (17) Follow-up diagnostic: "Setting the weight to zero does not remove these instances: the greedy rule with w = 0 uses
     # more masks than CUT-HIDE on most of them". These instances are the repeated-item ones where HHA uses fewer masks, r = 2
     # and r = 3; "most" is a strict majority, and "does not remove" is a strict majority with more masks than HHA.
     for r, mode in (("2", "h5s5"), ("3", "h5r3s5")):

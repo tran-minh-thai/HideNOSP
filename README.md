@@ -10,7 +10,8 @@ every experiment of the paper, and the result files from which every reported nu
 - JDK 25 (the results were produced with Eclipse Temurin 25.0.4.1+1) and Maven 3.9 or later. JUnit 5 is
   the only dependency, for the tests.
 - Python 3.10 or later for the tools in `tools/`. The analysis tools need the packages of
-  `requirements.txt` (numpy, scipy); fetching data and running experiments need only the standard library.
+  `requirements.txt` (numpy, scipy, and ortools for the integer program of `tools/ilp_gap.py`); fetching data
+  and running the Java experiments need only the standard library.
 
 ```bash
 python3 -m venv .venv

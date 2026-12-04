@@ -397,6 +397,8 @@ def main(argv):
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--extra", default="0,1,2")
     ap.add_argument("--limit", type=int, default=0, help="solve only the first N instances (a probe)")
+    ap.add_argument("--where", default="", help="keep the instances whose columns hold these values, e.g. "
+                    "window=60;carrying=10;sensitive_size=1 (columns of the ILPINST file)")
     args = ap.parse_args(argv)
     from ortools.sat.python import cp_model
     import ortools
@@ -409,6 +411,12 @@ def main(argv):
         raise SystemExit("the working tree has %d modified tracked files; commit them before a measured run" % dirty)
     extras = [int(v) for v in args.extra.split(",")]
     comments, instances, methods_path = instances_of(path)
+    if args.where:
+        wanted = dict(part.split("=", 1) for part in args.where.split(";"))
+        unknown = [k for k in wanted if instances and k not in instances[0]["row"]]
+        if unknown:
+            raise SystemExit("--where names columns the instance file does not have: %s" % ", ".join(unknown))
+        instances = [i for i in instances if all(i["row"][k] == v for k, v in wanted.items())]
     if args.limit:
         instances = instances[:args.limit]
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
@@ -418,8 +426,9 @@ def main(argv):
     out_dir.mkdir(exist_ok=True)
     out_path = out_dir / ("ILPGAP_%s_%s_%s_s%d.csv" % (stamp, args.machine, rev, SEED))
     rel_input = path.relative_to(ROOT).as_posix() if str(path).startswith(str(ROOT)) else path.name
-    options = "{instances=%s, timeLimit=%s, workers=%d, extra=%s}" % (rel_input, format(args.timeLimit, "g"),
-                                                                      args.workers, args.extra)
+    options = "{instances=%s, timeLimit=%s, workers=%d, extra=%s%s%s}" % (
+        rel_input, format(args.timeLimit, "g"), args.workers, args.extra,
+        ", where=" + args.where if args.where else "", ", limit=%d" % args.limit if args.limit else "")
     header_lines = [
         "# run %s_%s_%s_s%d" % (stamp, args.machine, rev, SEED),
         "# host %s" % socket.gethostname(),

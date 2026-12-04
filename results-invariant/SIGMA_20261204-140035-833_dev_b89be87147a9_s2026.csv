@@ -1,0 +1,25 @@
+# run 20261204-140035-833_dev_b89be87147a9_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SIGMA
+# rule |F_sigma| within [50, 700] and a proper subset of the pattern space up to l_max = 4
+# options {dataset=datasets/hospital_billing.txt, format=SPMF, sigma=500,600,700,800,900,1000, gmax=1,3}
+dataset,gap,sigma,sigma_share,f_sigma,f_by_length,pool,pattern_space,meets_rule
+datasets/hospital_billing.txt,"[0,1]",500,0.001108,259,12/38/80/129,186,111150,true
+datasets/hospital_billing.txt,"[0,1]",600,0.001329,227,12/36/69/110,157,111150,true
+datasets/hospital_billing.txt,"[0,1]",700,0.001551,214,12/35/64/103,147,111150,true
+datasets/hospital_billing.txt,"[0,1]",800,0.001772,199,11/34/61/93,136,111150,true
+datasets/hospital_billing.txt,"[0,1]",900,0.001994,180,11/31/53/85,124,111150,true
+datasets/hospital_billing.txt,"[0,1]",1000,0.002216,175,11/29/52/83,121,111150,true
+datasets/hospital_billing.txt,"[0,3]",500,0.001108,771,12/69/223/467,548,111150,false
+datasets/hospital_billing.txt,"[0,3]",600,0.001329,650,12/62/191/385,455,111150,true
+datasets/hospital_billing.txt,"[0,3]",700,0.001551,608,12/59/178/359,420,111150,true
+datasets/hospital_billing.txt,"[0,3]",800,0.001772,535,11/57/162/305,367,111150,true
+datasets/hospital_billing.txt,"[0,3]",900,0.001994,480,11/53/144/272,319,111150,true
+datasets/hospital_billing.txt,"[0,3]",1000,0.002216,470,11/53/142/264,312,111150,true

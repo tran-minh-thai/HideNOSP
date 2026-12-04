@@ -65,7 +65,7 @@ public final class Sc6Steps implements Scenario {
     @Override
     public String[] options() {
         return new String[] {"dataset", "format", "gmin", "gmax", "sigma", "maxPatternLength", "epsilon",
-            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure"};
+            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure", "r"};
     }
 
     /** The heap pools whose peaks are summed. */
@@ -155,6 +155,9 @@ public final class Sc6Steps implements Scenario {
         String[] methods = options.get("methods", DEFAULT_METHODS).split(",");
         double timeLimit = options.getDouble("timeLimit", 1800);
         int repeats = options.getInt("repeats", 3);
+        // --r=k: HIDE-SEQ with at most k - 1 occurrences per sequence (the methods of Zhao2025 need r = 1); absent: HIDE-DB.
+        int perSequence = options.getInt("r", 0);
+        HideProblem.Mode mode = perSequence > 0 ? HideProblem.Mode.HIDE_SEQ : HideProblem.Mode.HIDE_DB;
         if (repeats < 1) {
             throw new IllegalArgumentException("--repeats must be at least 1");
         }
@@ -187,7 +190,8 @@ public final class Sc6Steps implements Scenario {
             "sets: the first set drawn in each stratum (" + firstOfStratum.size() + " of " + sampling.draws().size()
                     + ")", "closure " + closureRule.label(),
             "heap: sampled every 5 ms (lower bound) and sum of the pool peaks (upper bound); "
-                    + heapPools().size() + " heap pools"));
+                    + heapPools().size() + " heap pools",
+            "mode " + mode + (perSequence > 0 ? ", r = " + perSequence : "")));
         lines.addAll(List.of(extra));
         String[] provenance = lines.toArray(new String[0]);
         final Map<Pattern, Long> mined = frequent;
@@ -203,8 +207,8 @@ public final class Sc6Steps implements Scenario {
                     miningRuns.get(miningRuns.size() - 1).totalNanos() / 1e6);
             for (SensitiveSampling.Draw draw : firstOfStratum.values()) {
                 List<Pattern> sensitive = draw.patterns();
-                HideProblem problem = new HideProblem(database, sensitive, gap, HideProblem.Mode.HIDE_DB, sigma,
-                        epsilon, maxPatternLength).withClosure(closureRule);
+                HideProblem problem = new HideProblem(database, sensitive, gap, mode,
+                        perSequence > 0 ? perSequence : sigma, epsilon, maxPatternLength, sigma).withClosure(closureRule);
                 String stratum = "p" + draw.percentile();
                 for (String raw : methods) {
                     String key = raw.trim().toLowerCase(Locale.ROOT);

@@ -35,7 +35,9 @@ import java.util.TreeMap;
  *
  * <p>The instances are those of SC3LOST, generalised in two directions. The window length ({@code --window}) and the
  * number of windows ({@code --carrying} windows with an occurrence, {@code --without} windows without) are options; and
- * the sensitive set may hold several patterns ({@code --sensitiveSize}). With one pattern the windows are cut by
+ * the sensitive set may hold several patterns ({@code --sensitiveSize}). Each of these options takes a list, so one run
+ * mines F_sigma(D) once for the whole grid: every size, then every window length, then every (carrying, without) pair
+ * taken position by position. With one pattern the windows are cut by
  * {@link Sc3LostOptimum#cut}, so an instance with the options of SC3LOST is the SC3LOST instance itself. With several,
  * {@link #cutAny} cuts them the same way, a window "carrying" when one of the patterns occurs in it; the threshold of the
  * instance is sigma_I = min over the patterns present of sup_NO(P, I) - drop + 1, so every pattern present has to fall
@@ -181,15 +183,18 @@ public final class IlpInstances implements Scenario {
         int maxPatternLength = options.getInt("maxPatternLength", 4);
         double epsilon = options.getDouble("epsilon", 0.5);
         int perStratum = options.getInt("setsPerStratum", 4);
-        int size = options.getInt("sensitiveSize", 1);
+        int[] sizes = ints(options.get("sensitiveSize", "1"));
         long seed = options.getLong("seed", 2026);
         String patternKind = options.get("patternKind", "distinct");
         if (!patternKind.equals("distinct") && !patternKind.equals("repeated")) {
             throw new IllegalArgumentException("--patternKind is distinct or repeated, got " + patternKind);
         }
-        int window = options.getInt("window", 15);
-        int carrying = options.getInt("carrying", 5);
-        int without = options.getInt("without", 5);
+        int[] windowLengths = ints(options.get("window", "15"));
+        int[] carryingCounts = ints(options.get("carrying", "5"));
+        int[] withoutCounts = ints(options.get("without", "5"));
+        if (carryingCounts.length != withoutCounts.length) {
+            throw new IllegalArgumentException("--carrying and --without must list as many values: they go in pairs");
+        }
         int[] drops = Arrays.stream(options.get("drops", "2,3,4").split(","))
                 .map(String::trim).mapToInt(Integer::parseInt).toArray();
         String modeText = options.get("mode", "db");
@@ -209,23 +214,35 @@ public final class IlpInstances implements Scenario {
                 .valueOf(options.get("format", "PLAIN").toUpperCase(Locale.ROOT));
         SequenceDatabase database = DatasetReader.read(Paths.get(dataset), format).database();
         Metrics.Context full = Metrics.Context.of(database, gap, maxPatternLength, sigma);
-        SensitiveSampling.Result sampling = SensitiveSampling.draw(full.frequent(), size, perStratum, seed,
-                patternKind.equals("repeated"));
-        System.out.println(sampling.describe());
+        List<SensitiveSampling.Result> samplings = new ArrayList<>();
+        List<String> provenanceLines = new ArrayList<>(List.of("options " + options.all()));
+        for (int size : sizes) {
+            SensitiveSampling.Result sampling = SensitiveSampling.draw(full.frequent(), size, perStratum, seed,
+                    patternKind.equals("repeated"));
+            System.out.println(sampling.describe());
+            samplings.add(sampling);
+            provenanceLines.add(sampling.describe());
+        }
+        provenanceLines.add("closure " + closureRule.label());
+        provenanceLines.add("mode " + mode);
 
         String[] header = {"instance", "dataset", "gap", "sigma", "pattern_kind", "sensitive_size", "sensitive_set",
             "stratum", "window", "carrying", "without", "mode", "drop", "r", "instance_sigma", "carrying_found",
             "status", "windows", "sensitive", "watched", "watched_support", "exact_min_masks", "exact_best_lost",
             "exact_worst_lost", "exact_optimal_sets", "exact_status"};
         String[] methodHeader = {"instance", "method_key", "method", "mask_count", "lost", "masks", "status"};
-        String[] provenance = {"options " + options.all(), sampling.describe(), "closure " + closureRule.label(),
-            "mode " + mode};
+        String[] provenance = provenanceLines.toArray(new String[0]);
         int instances = 0;
         int written = 0;
         try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id(), header, provenance);
              CsvWriter methodWriter = sink.open(ResultSink.Kind.INVARIANT, id() + "M", methodHeader, provenance)) {
-            List<SensitiveSampling.Draw> draws = sampling.draws();
-            for (int d = 0; d < draws.size(); d++) {
+          for (SensitiveSampling.Result sampling : samplings) {
+           for (int window : windowLengths) {
+            for (int pair = 0; pair < carryingCounts.length; pair++) {
+             int carrying = carryingCounts[pair];
+             int without = withoutCounts[pair];
+             List<SensitiveSampling.Draw> draws = sampling.draws();
+             for (int d = 0; d < draws.size(); d++) {
                 List<Pattern> sensitive = draws.get(d).patterns();
                 Random random = new Random(instanceSeed + 1_000_003L * d);
                 List<EventSequence> cut = new ArrayList<>();
@@ -337,10 +354,17 @@ public final class IlpInstances implements Scenario {
                     }
                 }
             }
+            }
+           }
+          }
             writer.complete();
             methodWriter.complete();
         }
         System.out.printf("%d instances, %d written with their patterns%n", instances, written);
+    }
+
+    private static int[] ints(String text) {
+        return Arrays.stream(text.split(",")).map(String::trim).mapToInt(Integer::parseInt).toArray();
     }
 
     private static boolean reachesLimit(SequenceDatabase instance, List<Pattern> sensitive, GapConstraint gap, int r) {

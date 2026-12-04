@@ -1,0 +1,21 @@
+# run 20261204-135440-404_dev_b89be87147a9_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SIGMA
+# rule |F_sigma| within [50, 700] and a proper subset of the pattern space up to l_max = 4
+# options {dataset=datasets/foursquare_nyc.txt, format=SPMF, sigma=200,300,400,500, gmax=1,3}
+dataset,gap,sigma,sigma_share,f_sigma,f_by_length,pool,pattern_space,meets_rule
+datasets/foursquare_nyc.txt,"[0,1]",200,0.000879,497,127/259/93/18,228,3985002504,true
+datasets/foursquare_nyc.txt,"[0,1]",300,0.001319,311,107/139/56/9,115,3985002504,true
+datasets/foursquare_nyc.txt,"[0,1]",400,0.001759,210,94/85/23/8,64,3985002504,true
+datasets/foursquare_nyc.txt,"[0,1]",500,0.002198,162,82/63/10/7,42,3985002504,true
+datasets/foursquare_nyc.txt,"[0,3]",200,0.000879,1261,127/534/354/246,507,3985002504,false
+datasets/foursquare_nyc.txt,"[0,3]",300,0.001319,704,107/289/171/137,258,3985002504,false
+datasets/foursquare_nyc.txt,"[0,3]",400,0.001759,465,94/183/113/75,156,3985002504,true
+datasets/foursquare_nyc.txt,"[0,3]",500,0.002198,330,82/132/84/32,110,3985002504,true

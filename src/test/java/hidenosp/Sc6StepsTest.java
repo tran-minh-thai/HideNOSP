@@ -2,6 +2,7 @@
 package hidenosp;
 
 import hidenosp.exp.Sc3MainComparison;
+import hidenosp.exp.Sc4PerSequenceLimit;
 import hidenosp.exp.Sc6Steps;
 import hidenosp.exp.Scenario;
 import hidenosp.io.ResultSink;
@@ -104,6 +105,34 @@ class Sc6StepsTest {
             }
             assertEquals(Set.of("other"), named.get("hha"));
         }
+    }
+
+    @Test
+    @DisplayName("with --r the runs are those of SC4 (HIDE-SEQ), so the per-sequence methods can be timed")
+    void perSequenceRunsMatchSc4() throws IOException {
+        Path data = data();
+        List<String> common = new ArrayList<>(List.of("--dataset=" + data, "--format=PLAIN", "--sigma=25",
+                "--gmin=0", "--gmax=2", "--maxPatternLength=3", "--setsPerStratum=1", "--seed=2026",
+                "--patternKind=distinct", "--sensitiveSize=1", "--r=1",
+                "--methods=cut-hide,fph,dbph,ssph,ssph-watched"));
+        List<Map<String, String>> sc4 = run(new Sc4PerSequenceLimit(), common, "dev", "results-probe");
+        common.add("--repeats=1");
+        List<Map<String, String>> steps = run(new Sc6Steps(), common, "TESTBOX", "results");
+        Map<String, String> sc4Masks = new HashMap<>();
+        for (Map<String, String> r : sc4) {
+            sc4Masks.put(r.get("sensitive_set") + "|" + r.get("method_key"), r.get("mask_count") + "/" + r.get("lost"));
+        }
+        int compared = 0;
+        for (Map<String, String> r : steps) {
+            if (r.get("method_key").equals("mine-frequent") || !r.get("step").equals("other")) {
+                continue;
+            }
+            assertEquals("", r.get("status"), r.toString());
+            String key = r.get("sensitive_set") + "|" + r.get("method_key");
+            assertEquals(sc4Masks.get(key), r.get("mask_count") + "/" + r.get("lost"), key);
+            compared++;
+        }
+        assertTrue(compared >= 5, "compared " + compared);
     }
 
     @Test

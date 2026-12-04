@@ -81,6 +81,7 @@ public final class Runner {
                 new Sc4PerSequenceLimit(),
                 new Sc4LostOptimum(),
                 new Sc2Replication(),
+                new Sc2NewData(),
                 new Sc3Sensitivity(),
                 new Sc3Robustness(),
                 new Sc3Replication(),

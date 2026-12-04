@@ -62,13 +62,44 @@ CATALOGUE.update({
                    "doi 10.4121/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460; input of sepsis"),
 })
 
+# Event logs added for the revision (2026-12): larger logs for the running-time study and two more process domains.
+CATALOGUE.update({
+    "hospital_billing_raw": (FOURTU + "/6af6d5f0-f44c-49be-aac8-8eaa5fe4f6fd/28b83e72-375e-4da4-8459-a8506e898edf",
+                             "raw/Hospital_Billing_Event_Log.xes.gz", "XES_GZ", 6615825,
+                             "raw event log Hospital Billing, 4TU.ResearchData, "
+                             "doi 10.4121/uuid:76c46b83-c930-4798-a1c9-4be94dfeb741; input of hospital_billing"),
+    "road_fines_raw": (FOURTU + "/806acd1a-2bf2-4e39-be21-69b8cad10909/b234b06c-4d4f-4055-9f14-6218e3906d82",
+                       "raw/Road_Traffic_Fine_Management_Process.xes.gz", "XES_GZ", 3454978,
+                       "raw event log Road Traffic Fine Management Process, 4TU.ResearchData, "
+                       "doi 10.4121/uuid:270fd440-1057-4fb9-89a9-b699b47990f5; input of road_fines"),
+    "bpi2017_raw": (FOURTU + "/34c3f44b-3101-4ea9-8281-e38905c68b8d/f3aec4f7-d52c-4217-82f4-57d719a8298c",
+                    "raw/BPI_Challenge_2017.xes.gz", "XES_GZ", 29658747,
+                    "raw event log BPI Challenge 2017, 4TU.ResearchData, "
+                    "doi 10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b; input of bpi2017"),
+    # Foursquare check-ins of New York and Tokyo (Yang, Zhang, Zheng, Yu, IEEE TSMC: Systems 45(1), 2015), from the
+    # dataset page of D. Yang. The file sits on Google Drive behind a confirmation page, so it is not fetched by this
+    # script (MANUAL): download it from the page, place it at the local path and run this script to check it.
+    "foursquare_raw": ("https://sites.google.com/site/yangdingqi/home/foursquare-dataset",
+                       "raw/foursquare/dataset_tsmc2014.zip", "ZIP", 25546284,
+                       "raw Foursquare check-ins of NYC and Tokyo (TSMC 2014), dataset page of D. Yang; no licence "
+                       "stated, the page asks to cite the TSMC 2015 paper; not redistributed; input of foursquare_nyc"),
+})
+# Raw inputs that this script does not download (see the comment of each). When absent they are reported, and they
+# fail the run only when named on the command line.
+MANUAL = {"foursquare_raw"}
+
 # The checksums the publisher lists for the files above. A download that does not match them is
 # refused before anything is written, whether or not provenance.tsv already has a record.
 PUBLISHED_MD5 = {
     "bpi2012_raw": "74c7ba9aba85bfcb181a22c9d565e5b5",
     "bpi2013_raw": "d4809bd55e3e1c15b017ab4e58228297",
     "sepsis_raw": "b5671166ac71eb20680d3c74616c43d2",
+    "hospital_billing_raw": "2784619352be170e01c0a65594539972",
+    "road_fines_raw": "dc4cae9a592938af92932ca6c043baeb",
+    "bpi2017_raw": "10b37a2f78e870d78406198403ff13d2",
 }
+# SHA-256 of the files of MANUAL entries, as obtained from their page (no checksum is published there).
+MANUAL_SHA256 = {"foursquare_raw": "cbe3fdab373d24b09b5fc53509c8958c77ff72b6c1a68589ce337d4f9a80235b"}
 
 # The 14 databases of HAUP-Hider (Wu, Zhou, Li, Liu, Wei, Wu), the closest hiding method on
 # non-overlapping occurrences, from the authors' repository pinned to the commit that added them.
@@ -160,6 +191,25 @@ def fetch(name, rows):
     if recorded is not None and os.path.exists(target) and sha256_of(target) == recorded:
         print("  %-9s present, sha256 matches the record" % name)
         return "present"
+    if recorded is None and os.path.exists(target):
+        # A local copy (e.g. from the data library of the project) is recorded when it carries the checksum the
+        # publisher lists, so that the same bytes are not downloaded twice.
+        with open(target, "rb") as handle:
+            local = handle.read()
+        published = PUBLISHED_MD5.get(name)
+        known = MANUAL_SHA256.get(name)
+        if (published is not None and hashlib.md5(local).hexdigest() == published) or \
+                (known is not None and hashlib.sha256(local).hexdigest() == known):
+            digest = hashlib.sha256(local).hexdigest()
+            rows[name] = [name, filename, fmt, url, time.strftime("%Y-%m-%d"), str(len(local)), digest, role]
+            print("  %-9s local copy carries the published checksum, %d bytes, sha256 %s..., NEW record"
+                  % (name, len(local), digest[:16]))
+            return "recorded"
+        print("  ERROR %s: %s exists but does not carry the published checksum; nothing recorded" % (name, target))
+        return "mismatch"
+    if name in MANUAL:
+        print("  %-9s MANUAL, not downloaded: get it from %s and place it at %s" % (name, url, target))
+        return "manual"
     print("  %-9s downloading %s" % (name, url))
     request = urllib.request.Request(url, headers={"User-Agent": "hidenosp-fetch/1.0"})
     with urllib.request.urlopen(request, timeout=120) as response:
@@ -209,9 +259,15 @@ def main():
         print("wrote %s (new records: %s)" % (PROVENANCE, ", ".join(
             n for n, o in outcome.items() if o == "recorded")))
     counts = {o: sum(1 for v in outcome.values() if v == o)
-              for o in ("present", "fetched", "recorded", "mismatch")}
-    print("checked %d dataset(s): %d present, %d fetched, %d newly recorded, %d MISMATCH"
-          % (len(names), counts["present"], counts["fetched"], counts["recorded"], counts["mismatch"]))
+              for o in ("present", "fetched", "recorded", "mismatch", "manual")}
+    print("checked %d dataset(s): %d present, %d fetched, %d newly recorded, %d MISMATCH, %d manual and absent%s"
+          % (len(names), counts["present"], counts["fetched"], counts["recorded"], counts["mismatch"],
+             counts["manual"], (" (" + ", ".join(n for n, o in outcome.items() if o == "manual") + ")")
+             if counts["manual"] else ""))
+    named_manual = [n for n, o in outcome.items() if o == "manual" and n in sys.argv[1:]]
+    if named_manual:
+        print("STOP: %s named on the command line but absent" % ", ".join(named_manual))
+        return 1
     if counts["mismatch"]:
         print("STOP: do not run anything on these datasets until the mismatch is resolved.")
         return 1

@@ -86,6 +86,23 @@ greedy (their earlier files move to results-invariant/superseded/g8-hidedb-exact
     g8-sens-tau        lot B extended (preregistration section 23.11): SC3SENS, cut-hide-rw-ls with the divisor of tau
                        at 16, 64 and 10^9 (tau = 1), cells of sc3-s1; the method keeps the divisor 4
 
+Generation 9 (second revision), run with --generation=9: the experiment groups of the revision. The map from the
+groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
+
+    g9-steps-s1, g9-steps-s10   SC6STEPS on the cells of sc6 (|S| = 1 and 10): time per step and peak heap of every
+                                method; at |S| = 1 also CUT-HIDE with 5, 10 and 25 local-search passes (0 is cut-hide-rw,
+                                50 is cut-hide-rw-ls)
+    g9-steps-new                SC6STEPS on the event logs added in the revision (config/configuration_groups_new*.tsv)
+    g9-steps-seq1               SC6STEPS under HIDE-SEQ with r = 1: CUT-HIDE and FPH, DBPH, SSPH (Zhao et al. 2025)
+    g9-syn                      SC6SYN, the scaling sweep on Zipf synthetic data, one parameter at a time
+    g9-expose-s1 .. s20, g9-expose-new, g9-expose-medical
+                                EXPOSE: the published sequence-count methods run as written, exposure by sup_NO
+    g9-gaps-g, -2x, -4x, -inf   SC3GAPS on the cells of sc3-s1, hiding under [g-, G], G = g+ (control), 2 g+, 4 g+, inf
+    g9-seq1-s1, -s5, -new       SC4Z: HIDE-SEQ with r = 1, CUT-HIDE against FPH, DBPH, SSPH
+    g9-ilpinst                  ILPINST: small instances cut from the cells of sc3-s1 (|S| = 1 and 5)
+    g9-ilpgap                   ILPGAP: the exact optimum of each instance by the CP-SAT program of tools/ilp_gap.py,
+                                600 s per instance; a Python cell that reads the ILPINST file of the same cell
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -142,7 +159,8 @@ CLOSURE_OPTION = ("closure", "necessary")
 # earlier rule: it runs with --closure=subsequence and is done only by a file whose "# closure" header line is
 # subsequence or absent (files written before the rule existed carry no such line).
 CLOSURE_SCENARIOS = ("SC3", "SC3LOST", "SC3CERT", "SC3OPT", "SC6", "SC4", "SC4LOST",
-                     "SC3SENS", "SC3ROB", "SC3REP", "SC4R", "SC3WIDE")
+                     "SC3SENS", "SC3ROB", "SC3REP", "SC4R", "SC3WIDE", "SC6STEPS", "SC6SYN", "EXPOSE", "SC3GAPS",
+                     "SC4Z", "ILPINST")
 EARLIER_RULE = "subsequence"
 HEADER_RULE = "# closure "
 BATCHES = ("sc1", "sc2", "sc3-s1", "sc3-s5", "sc3-s10", "sc3-s20", "sc3-degenerate", "sc3-refine",
@@ -207,6 +225,38 @@ G8_BATCHES = tuple(G8_SOURCES) + tuple(b for b, _ in WIDE) + ("g8-sens-tau",)
 BATCHES = BATCHES + G8_BATCHES
 GENERATION.update({b: "8" for b in G8_BATCHES})
 RERUNS.update(G8_SOURCES)
+# Generation 9 (second revision): the experiment groups of the revision, each under a scenario of its own.
+STEP_METHODS = "cut-hide,cut-hide-rw,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax"
+PASS_CAPS = ("5", "10", "25")    # local-search passes; 0 is cut-hide-rw and 50 is cut-hide-rw-ls
+STEP_METHODS_S1 = ("cut-hide,cut-hide-rw," + ",".join("cut-hide-rw-ls@passes" + p for p in PASS_CAPS)
+                   + ",cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax")
+ZHAO_METHODS = "cut-hide-rw-ls,cut-hide,fph,dbph,ssph,ssph-watched"
+EXPOSE_METHODS = "hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax"
+GAPS_METHODS = "cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax"
+GAP_WIDTHS = (("g9-gaps-g", 1), ("g9-gaps-2x", 2), ("g9-gaps-4x", 4), ("g9-gaps-inf", 0))   # 0: infinity
+NEW_TABLES = (("config/configuration_groups_new.tsv", "distinct"),
+              ("config/configuration_groups_new_repeated.tsv", "repeated"))
+# The medical scenario on the Foursquare check-ins: the health-care venue categories of the New York file, read from its
+# item labels (Drugstore / Pharmacy = 75, Medical Center = 141; Medical School = 142 is a school and has 53 check-ins).
+MEDICAL_ITEMS = "75,141"
+MEDICAL_DATASET = "datasets/foursquare_nyc.txt"
+MEDICAL_SIGMA = "400"
+SYN_BASE = (("sequences", "10000"), ("length", "50"), ("items", "50"), ("zipf", "1.0"), ("gmax", "2"),
+            ("sensitiveSize", "5"))
+SYN_SWEEP = (("sequences", ("1000", "100000")), ("length", ("20", "100", "200")),
+             ("sensitiveSize", ("1", "10", "20", "50")), ("gmax", ("1", "4", "8")), ("items", ("10", "200")),
+             ("zipf", ("0.5", "1.5")))
+ILP_SETS = "1"                   # the first set of each stratum, as SC6
+ILP_SHAPES = (("window", "15,30,60"), ("carrying", "5,10"), ("without", "5,10"), ("sensitiveSize", "1,5"),
+              ("exact", "true"))
+ILP_SOLVER = (("timeLimit", "600"), ("workers", "8"), ("extra", "0,1,2"))
+G9_BATCHES = ("g9-steps-s1", "g9-steps-s10", "g9-steps-new", "g9-steps-seq1", "g9-syn",
+              "g9-expose-s1", "g9-expose-s5", "g9-expose-s10", "g9-expose-s20", "g9-expose-new", "g9-expose-medical",
+              "g9-gaps-g", "g9-gaps-2x", "g9-gaps-4x", "g9-gaps-inf", "g9-seq1-s1", "g9-seq1-s5", "g9-seq1-new",
+              "g9-ilpinst", "g9-ilpgap")
+NEW_TABLE_BATCHES = ("g9-steps-new", "g9-expose-new", "g9-seq1-new")
+BATCHES = BATCHES + G9_BATCHES
+GENERATION.update({b: "9" for b in G9_BATCHES})
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -359,7 +409,116 @@ def g8_cells(root, batch):
     return None
 
 
+def new_tables(root):
+    for name, _ in NEW_TABLES:
+        if not (root / name).is_file():
+            raise ValueError("%s is missing: the cells of the event logs added in the revision come from the group tables "
+                             "written from the SC2NEW files (tools/preregistered_analysis.py --write-new-groups) and "
+                             "locked by commit" % Path(name).as_posix())
+    return NEW_TABLES
+
+
+def new_cells(root, size):
+    """The cells of the event logs added in the revision at one size: every group, since there are only four logs."""
+    out = []
+    for group in sc3.GROUPS:
+        out.extend(sc3.planned(root, size, group=group, tables=new_tables(root)))
+    return out
+
+
+def steps_cell(c, methods, extra=()):
+    options = {k: c[k] for k in CELL_KEYS}
+    return cell("SC6STEPS", options, extra=[("methods", methods), ("timeLimit", "1800"), ("repeats", "3")]
+                + list(extra) + [CLOSURE_OPTION])
+
+
+def expose_cell(c):
+    return cell("EXPOSE", {k: c[k] for k in CELL_KEYS},
+                extra=[("methods", EXPOSE_METHODS), ("timeLimit", "1800"), CLOSURE_OPTION])
+
+
+def zhao_cell(c):
+    options = {k: c[k] for k in sc3.IDENTITY if k not in ("pareto", "methods")}
+    options.update({"methods": ZHAO_METHODS, "r": "1"})
+    return cell("SC4Z", options, extra=[CLOSURE_OPTION])
+
+
+def ilp_options(c):
+    options = {k: c[k] for k in CELL_KEYS if k not in ("sensitiveSize", "setsPerStratum")}
+    options["setsPerStratum"] = ILP_SETS
+    return options
+
+
+def hide_width(gmax, factor):
+    """G of SC3GAPS: factor x g+, infinity for factor 0; at g+ = 0 the grid is 0, 1, 2, infinity."""
+    if factor == 0:
+        return "inf"
+    g = int(gmax)
+    return str(factor * g) if g > 0 else str({1: 0, 2: 1, 4: 2}[factor])
+
+
+def g9_cells(root, batch):
+    """The cells of generation 9 (second revision), or None for a batch of another generation."""
+    if batch == "g9-steps-s1":
+        return [steps_cell(c, STEP_METHODS_S1) for c in sc3.planned(root, 1)]
+    if batch == "g9-steps-s10":
+        return [steps_cell(c, STEP_METHODS) for c in sc3.planned(root, 10)]
+    if batch == "g9-steps-new":
+        return ([steps_cell(c, STEP_METHODS_S1) for c in new_cells(root, 1)]
+                + [steps_cell(c, STEP_METHODS) for c in new_cells(root, 10)])
+    if batch == "g9-steps-seq1":
+        return [steps_cell(c, ZHAO_METHODS, extra=[("r", "1")]) for c in sc3.planned(root, 1)]
+    if batch == "g9-syn":
+        points = [dict(SYN_BASE)]
+        for name, values in SYN_SWEEP:
+            for v in values:
+                points.append(dict(dict(SYN_BASE), **{name: v}))
+        return [cell("SC6SYN", p, extra=[("methods", STEP_METHODS), ("timeLimit", "1800"), ("repeats", "3"),
+                                         CLOSURE_OPTION]) for p in points]
+    match = re.fullmatch(r"g9-expose-s(\d+)", batch)
+    if match:
+        return [expose_cell(c) for c in sc3.planned(root, int(match.group(1)))]
+    if batch == "g9-expose-new":
+        return [expose_cell(c) for size in (1, 5) for c in new_cells(root, size)]
+    if batch == "g9-expose-medical":
+        return [cell("EXPOSE", {"dataset": MEDICAL_DATASET, "format": "SPMF", "sigma": MEDICAL_SIGMA, "gmin": "0",
+                                "gmax": g, "maxPatternLength": "3"},
+                     extra=[("sensitiveItems", MEDICAL_ITEMS), ("methods", EXPOSE_METHODS + ",cut-hide-rw-ls"),
+                            ("timeLimit", "1800"), CLOSURE_OPTION]) for g in ("1", "3")]
+    for name, factor in GAP_WIDTHS:
+        if batch == name:
+            out = []
+            for c in sc3.planned(root, 1):
+                options = {k: c[k] for k in sc3.IDENTITY}
+                options["methods"] = GAPS_METHODS
+                out.append(cell("SC3GAPS", options, extra=[("epsilon", "0.5"), ("hideGmax", hide_width(c["gmax"], factor)),
+                                                           CLOSURE_OPTION]))
+            return out
+    if batch == "g9-seq1-s1":
+        return [zhao_cell(c) for c in sc3.planned(root, 1)]
+    if batch == "g9-seq1-s5":
+        return [zhao_cell(c) for c in sc3.planned(root, 5)]
+    if batch == "g9-seq1-new":
+        return [zhao_cell(c) for size in (1, 5) for c in new_cells(root, size)]
+    if batch == "g9-ilpinst":
+        return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION]) for c in sc3.planned(root, 1)]
+    if batch == "g9-ilpgap":
+        return [cell("ILPGAP", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION] + list(ILP_SOLVER))
+                for c in sc3.planned(root, 1)]
+    return None
+
+
+def ilp_source(c):
+    """The ILPINST cell whose instances an ILPGAP cell solves."""
+    solver = {k for k, _ in ILP_SOLVER}
+    return dict(c, scenario="ILPINST", options=[kv for kv in c["options"] if kv[0] not in solver])
+
+
 def batch_cells(root, batch):
+    if batch.startswith("g9-"):
+        cells = g9_cells(root, batch)
+        if cells is not None:
+            return cells
     if batch.startswith("g8-"):
         cells = g8_cells(root, batch)
         if cells is not None:
@@ -430,15 +589,21 @@ def label(c):
     o = dict(c["options"])
     if c["scenario"] in ("SC1", "SC1GAP"):
         return "%s trials=%s" % (c["scenario"], o["trials"])
+    if c["scenario"] == "SC6SYN":
+        return "SC6SYN N=%s L=%s I=%s s=%s g+=%s H=%s" % (o["sequences"], o["length"], o["items"], o["zipf"], o["gmax"],
+                                                          o["sensitiveSize"])
     parts = [c["scenario"], Path(o["dataset"]).stem, "[%s,%s]" % (o["gmin"], o["gmax"]), "sigma=%s" % o["sigma"]]
     for key, name in (("profile", ""), ("patternKind", ""), ("sensitiveSize", "S="), ("r", "r="), ("rs", "rs="),
+                      ("sensitiveItems", "items="), ("window", "w="), ("carrying", "k1="),
                       ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure=")):
         if key in o:
             value = o[key]
             if key == "methods":
                 value = {"none": "pareto", sc3.REFINE: "refine", sc3.STOP: "stop", UNIFORM: "uniform",
                          CONSTANTS: "constants", ROB_METHODS: "robust",
-                         TAU_GRID: "tau-grid"}.get(value, "methods")
+                         TAU_GRID: "tau-grid", STEP_METHODS: "steps", STEP_METHODS_S1: "steps-passes",
+                         ZHAO_METHODS: "zhao", EXPOSE_METHODS: "original",
+                         EXPOSE_METHODS + ",cut-hide-rw-ls": "original+cut-hide", GAPS_METHODS: "gaps"}.get(value, "methods")
             parts.append(name + value)
     return " ".join(parts)
 
@@ -766,8 +931,17 @@ def sanitize(text, root):
 
 
 def real_runner(root, machine, c):
-    command = [sys.executable, str(root / "tools" / "run.py"), "--jvm=" + c["heap"], c["scenario"],
-               "--machine=" + machine] + ["--%s=%s" % kv for kv in c["options"]]
+    if c["scenario"] == "ILPGAP":
+        source = is_done(ilp_source(c), result_files(root, machine))
+        if source is None:
+            return 1, "no ILPINST file of %s for this cell: run batch g9-ilpinst first\n" % machine
+        o = dict(c["options"])
+        command = [sys.executable, str(root / "tools" / "ilp_gap.py"),
+                   "--instances=" + Path(source).relative_to(root).as_posix(), "--machine=" + machine,
+                   "--timeLimit=" + o["timeLimit"], "--workers=" + o["workers"], "--extra=" + o["extra"]]
+    else:
+        command = [sys.executable, str(root / "tools" / "run.py"), "--jvm=" + c["heap"], c["scenario"],
+                   "--machine=" + machine] + ["--%s=%s" % kv for kv in c["options"]]
     if wanted_rule(c) == EARLIER_RULE and "closure" not in dict(c["options"]):
         command.append("--closure=" + EARLIER_RULE)
     process = subprocess.Popen(command, cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -981,6 +1155,10 @@ def self_test():
                      "g8-wide-2x": 54, "g8-wide-inf": 54, "g8-sens-tau": 54})
     expected.update({"g7-sens-uniform": 54, "g7-sens-constants": 54, "g7-sens-epsilon": 2 * 54, "g7-rob-s1": 54,
                      "g7-rob-s5": 34, "g7-rob-s10": 27, "g7-rob-s20": 21, "g7-seq3-s1": 54 + 17, "g7-seq3-s5": 34})
+    expected.update({"g9-steps-s1": 54, "g9-steps-s10": 27, "g9-steps-seq1": 54, "g9-syn": 17, "g9-expose-s1": 54,
+                     "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
+                     "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
+                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1008,9 +1186,17 @@ def self_test():
                 refused = "is missing" in str(e)
             check("without the g- > 0 group tables, %s refuses with the missing table named" % b, refused)
             continue
+        if b in NEW_TABLE_BATCHES and not all((REPO / name).is_file() for name, _ in NEW_TABLES):
+            try:
+                batch_cells(REPO, b)
+                refused = False
+            except ValueError as e:
+                refused = "is missing" in str(e)
+            check("without the group tables of the new event logs, %s refuses with the missing table named" % b, refused)
+            continue
         n = len(batch_cells(REPO, b))
-        if b in gap_batches:
-            check("plan of %s comes from the g- > 0 tables and is not empty" % b, n > 0, str(n))
+        if b in gap_batches or b in NEW_TABLE_BATCHES:
+            check("plan of %s comes from its group tables and is not empty" % b, n > 0, str(n))
             continue
         check("plan of %s has %d cells" % (b, expected[b]), n == expected[b], str(n))
     seq = batch_cells(REPO, "g4-sc4-s1")
@@ -1113,6 +1299,64 @@ def self_test():
           is_done(constants[0], fake) is not None and is_done(tau[0], fake) is None)
     check("the g8 batches belong to generation 8 and nothing else does",
           {b for b in BATCHES if GENERATION[b] == "8"} == set(G8_BATCHES))
+    check("the g9 batches belong to generation 9 and nothing else does",
+          {b for b in BATCHES if GENERATION[b] == "9"} == set(G9_BATCHES))
+    sc6 = batch_cells(REPO, "sc6")
+    steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
+    check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",
+          len(steps) == len(sc6) and all(
+              s["scenario"] == "SC6STEPS" and all(dict(s["options"])[k] == dict(c["options"])[k] for k in CELL_KEYS)
+              and dict(s["options"])["closure"] == "necessary" for s, c in zip(steps, sc6)), str(len(steps)))
+    check("the pass caps run at |S| = 1 only, between cut-hide-rw and cut-hide-rw-ls",
+          all(dict(c["options"])["methods"] == STEP_METHODS_S1 for c in batch_cells(REPO, "g9-steps-s1"))
+          and all(dict(c["options"])["methods"] == STEP_METHODS for c in batch_cells(REPO, "g9-steps-s10"))
+          and STEP_METHODS_S1.index("cut-hide-rw,") < STEP_METHODS_S1.index("@passes5")
+          < STEP_METHODS_S1.index("@passes10") < STEP_METHODS_S1.index("@passes25")
+          < STEP_METHODS_S1.index(",cut-hide-rw-ls,hha"))
+    seq1 = batch_cells(REPO, "g9-steps-seq1")
+    check("g9-steps-seq1 times the methods of Zhao et al. under HIDE-SEQ with r = 1 on the sc3-s1 cells",
+          len(seq1) == 54 and all(dict(c["options"])["r"] == "1" and dict(c["options"])["methods"] == ZHAO_METHODS
+                                  for c in seq1))
+    syn = batch_cells(REPO, "g9-syn")
+    moved = [sum(1 for k, v in SYN_BASE if dict(c["options"])[k] != v) for c in syn]
+    check("g9-syn is the base point and one parameter moved at a time, 17 distinct points",
+          moved.count(0) == 1 and moved.count(1) == 16 and len({label(c) for c in syn}) == 17, str(moved))
+    gap_ok = True
+    for name, factor in GAP_WIDTHS:
+        for g, c in zip(batch_cells(REPO, name), batch_cells(REPO, "sc3-s1")):
+            o = dict(g["options"])
+            want = "inf" if factor == 0 else str(factor * int(o["gmax"]))
+            gap_ok &= (g["scenario"] == "SC3GAPS" and o["hideGmax"] == want and o["methods"] == GAPS_METHODS
+                       and all(o[k] == v for k, v in c["options"] if k != "methods"))
+    check("g9-gaps-* hide every sc3-s1 cell under G = g+, 2 g+, 4 g+ and infinity", gap_ok)
+    check("at g+ = 0 the grid of G is 0, 1, 2, infinity",
+          [hide_width("0", f) for _, f in GAP_WIDTHS] == ["0", "1", "2", "inf"]
+          and [hide_width("3", f) for _, f in GAP_WIDTHS] == ["3", "6", "12", "inf"])
+    inst, gaps9 = batch_cells(REPO, "g9-ilpinst"), batch_cells(REPO, "g9-ilpgap")
+    check("each ILPGAP cell reads the ILPINST cell of the same options",
+          len(inst) == len(gaps9) == 54 and all(ilp_source(g) == i for g, i in zip(gaps9, inst)))
+    o = dict(inst[0]["options"])
+    inst_file = [(Path("results-invariant/ILPINST_x.csv"), "ILPINST", dict(o, machine="XPS",
+                                                                           **{HEADER_RULE: "necessary"}), "2026")]
+    gap_file = [(Path("results/ILPGAP_x.csv"), "ILPGAP", dict(o, instances="results-invariant/ILPINST_x.csv",
+                                                              timeLimit="600", workers="8", extra="0,1,2"), "2026")]
+    check("an ILPINST file is done for its cell and not for the ILPGAP cell; the ILPGAP file is",
+          is_done(inst[0], inst_file) is not None and is_done(gaps9[0], inst_file) is None
+          and is_done(gaps9[0], gap_file) is not None
+          and is_done(gaps9[0], [(gap_file[0][0], "ILPGAP", dict(gap_file[0][2], timeLimit="60"), "2026")]) is None)
+    medical = batch_cells(REPO, "g9-expose-medical")
+    check("the medical scenario hides every pattern of F_sigma with item 75 or 141 on the Foursquare check-ins",
+          [dict(c["options"])["sensitiveItems"] for c in medical] == ["75,141", "75,141"]
+          and all(dict(c["options"])["dataset"] == MEDICAL_DATASET for c in medical))
+    empty = Path(tempfile.mkdtemp(prefix="campaign-new"))
+    try:
+        new_tables(empty)
+        refused = False
+    except ValueError as e:
+        refused = "is missing" in str(e)
+    finally:
+        shutil.rmtree(empty, ignore_errors=True)
+    check("without the group tables of the new event logs the new-log batches are refused", refused)
     check("the g7 batches belong to generation 7 and nothing else does",
           {b for b in BATCHES if GENERATION[b] == "7"} == set(G7_BATCHES))
     # Epsilon names a cell: a file at 0.25 does not stand for the cell at 1.0 or at the default, and an SC3 file

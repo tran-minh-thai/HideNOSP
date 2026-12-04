@@ -86,6 +86,7 @@ public final class Runner {
                 new Sc3Robustness(),
                 new Sc3Replication(),
                 new Sc4OtherLimit(),
+                new Sc4Zhao(),
                 new Sc3Wide(),
                 new Sc3Gaps(),
                 new Sc6Steps(),

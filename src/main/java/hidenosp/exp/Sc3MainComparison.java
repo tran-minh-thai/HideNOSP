@@ -9,6 +9,7 @@ import hidenosp.baseline.IlpExact;
 import hidenosp.baseline.OccurrenceCountHeuristic;
 import hidenosp.baseline.RandomMasking;
 import hidenosp.baseline.Sbsh;
+import hidenosp.baseline.SupportCount;
 import hidenosp.core.EventSequence;
 import hidenosp.core.GapConstraint;
 import hidenosp.core.Pattern;
@@ -609,6 +610,18 @@ public final class Sc3MainComparison implements Scenario {
                 // The paper takes r in [1, length of the longest sensitive pattern], not l_max.
                 return new Sbsh(longestSensitive(problem))
                         .withNonSensitiveFrequent(nonSensitiveFrequent(problem, frequent));
+            // The procedures of the original papers, on the sequence-count support and their own stopping rule: each
+            // stops once every sensitive pattern is contained in fewer than sigma sequences (the exposure analysis).
+            case "hha-original":
+                return new Hha(Hha.Delta.PATH_COUNTS, SupportCount.SEQUENCE_COUNT);
+            case "dbsh-original":
+                return new Dbsh(SupportCount.SEQUENCE_COUNT);
+            case "sbsh-original-r1":
+                return new Sbsh(1, SupportCount.SEQUENCE_COUNT)
+                        .withNonSensitiveFrequent(sequenceFrequent(problem, frequent, sigma));
+            case "sbsh-original-rmax":
+                return new Sbsh(longestSensitive(problem), SupportCount.SEQUENCE_COUNT)
+                        .withNonSensitiveFrequent(sequenceFrequent(problem, frequent, sigma));
             case "primal-dual":
                 // Runs only when sigma = 1; with any other sigma it throws an error saying why,
                 // instead of silently falling back to another variant.
@@ -641,6 +654,33 @@ public final class Sc3MainComparison implements Scenario {
         return out;
     }
 
+    /**
+     * The non-sensitive patterns frequent under the sequence-count support, with that support: the patterns of
+     * {@link #nonSensitiveFrequent} contained in at least sigma sequences. Every such pattern has sup_NO &ge; sigma, since a
+     * containing sequence holds at least one occurrence, so filtering F_sigma(D) under sup_NO loses none.
+     */
+    static Map<Pattern, Long> sequenceFrequent(HideProblem problem, Map<Pattern, Long> frequent, int sigma) {
+        Map<Pattern, Long> out = new LinkedHashMap<>();
+        for (Map.Entry<Pattern, Long> e : nonSensitiveFrequent(problem, frequent).entrySet()) {
+            long count = sequenceSupport(e.getKey(), problem.database(), problem.gap());
+            if (count >= sigma) {
+                out.put(e.getKey(), count);
+            }
+        }
+        return out;
+    }
+
+    /** Number of sequences that contain at least one occurrence of the pattern under the gap. */
+    static long sequenceSupport(Pattern pattern, SequenceDatabase database, GapConstraint gap) {
+        long count = 0;
+        for (int f : SupportNO.perSequence(pattern, database, gap)) {
+            if (f > 0) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     private static int longestSensitive(HideProblem problem) {
         int longest = 1;
         for (Pattern p : problem.sensitive()) {
@@ -649,7 +689,7 @@ public final class Sc3MainComparison implements Scenario {
         return longest;
     }
 
-    private static SequenceDatabase load(Cli options, long seed) {
+    static SequenceDatabase load(Cli options, long seed) {
         String dataset = options.get("dataset", "");
         if (dataset.isEmpty()) {
             Random random = new Random(seed);
@@ -678,7 +718,7 @@ public final class Sc3MainComparison implements Scenario {
      * onto these rows. SC2 writes the dataset path; describing the database by its shape instead
      * would leave the two tables with no key in common and no way to say which group a row is in.
      */
-    private static String describe(Cli options) {
+    static String describe(Cli options) {
         String dataset = options.get("dataset", "");
         return dataset.isEmpty() ? "synthetic" : dataset;
     }

@@ -91,7 +91,8 @@ public final class Runner {
                 new Sc7DesignVariants(),
                 new Sc8OriginalProblem(),
                 new SigmaScan(),
-                new DpStateCensus())) {
+                new DpStateCensus(),
+                new Sc9Exposure())) {
             map.put(scenario.id(), scenario);
         }
         return map;

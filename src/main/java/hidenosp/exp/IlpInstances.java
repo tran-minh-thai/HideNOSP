@@ -40,8 +40,8 @@ import java.util.TreeMap;
  * taken position by position. With one pattern the windows are cut by
  * {@link Sc3LostOptimum#cut}, so an instance with the options of SC3LOST is the SC3LOST instance itself. With several,
  * {@link #cutAny} cuts them the same way, a window "carrying" when one of the patterns occurs in it; the threshold of the
- * instance is sigma_I = min over the patterns present of sup_NO(P, I) - drop + 1, so every pattern present has to fall
- * by at least drop. Under HIDE-SEQ ({@code --mode=seq}) the hiding constraint is sup_NO(P, S) &lt; r in every window,
+ * instance is sigma_I = max(2, min over the patterns present of sup_NO(P, I) - drop + 1): a pattern whose support is
+ * below sigma_I is already hidden, and the instance is kept when at least two patterns reach sigma_I. Under HIDE-SEQ ({@code --mode=seq}) the hiding constraint is sup_NO(P, S) &lt; r in every window,
  * for every r of {@code --rs}, as in SC4LOST; sigma_I then only defines F_sigma_I(I).
  *
  * <p>Two files. ILPINST: one row per instance, with the windows, the sensitive patterns, the watched patterns (F of the
@@ -251,10 +251,11 @@ public final class IlpInstances implements Scenario {
                         : cutAny(database, sensitive, gap, window, carrying, without, random, cut);
                 SequenceDatabase instance = new SequenceDatabase(cut);
                 long least = Long.MAX_VALUE;
-                for (Pattern p : sensitive) {
-                    long support = SupportNO.of(p, instance, gap);
-                    if (support > 0) {
-                        least = Math.min(least, support);
+                long[] present = new long[sensitive.size()];
+                for (int i = 0; i < sensitive.size(); i++) {
+                    present[i] = SupportNO.of(sensitive.get(i), instance, gap);
+                    if (present[i] > 0) {
+                        least = Math.min(least, present[i]);
                     }
                 }
                 for (int r : drops) {
@@ -282,12 +283,28 @@ public final class IlpInstances implements Scenario {
                             writer.writeRow(row);
                             continue;
                         }
-                        long instanceSigma = least - r + 1;
+                        // One pattern: sigma_I = sup - drop + 1, as SC3LOST. Several: the same from the least support
+                        // present, but at least 2; a pattern below sigma_I is already hidden (masks only lower a
+                        // support), and the instance is kept when at least two patterns still have to be hidden.
+                        long instanceSigma = sensitive.size() == 1 ? least - r + 1 : Math.max(2, least - r + 1);
                         row[14] = Long.toString(instanceSigma);
                         if (instanceSigma < 2) {
                             row[16] = "threshold of the instance below 2";
                             writer.writeRow(row);
                             continue;
+                        }
+                        if (sensitive.size() > 1) {
+                            int toHide = 0;
+                            for (long support : present) {
+                                if (support >= instanceSigma) {
+                                    toHide++;
+                                }
+                            }
+                            if (toHide < 2) {
+                                row[16] = "fewer than two sensitive patterns reach the threshold";
+                                writer.writeRow(row);
+                                continue;
+                            }
                         }
                         int threshold = perSequence ? limit : (int) instanceSigma;
                         if (perSequence && !reachesLimit(instance, sensitive, gap, limit)) {

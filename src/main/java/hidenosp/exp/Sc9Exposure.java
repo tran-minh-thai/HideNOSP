@@ -2,6 +2,7 @@
 package hidenosp.exp;
 
 import hidenosp.baseline.HidingMethod;
+import hidenosp.core.EventSequence;
 import hidenosp.core.GapConstraint;
 import hidenosp.core.Pattern;
 import hidenosp.core.SequenceDatabase;
@@ -17,6 +18,7 @@ import hidenosp.util.Deadline;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -37,6 +39,13 @@ import java.util.Set;
  * <p>One row per sensitive set, method and sensitive pattern: the supports before and after, under both counts, whether
  * the method hid the pattern by its own count, and whether the pattern is exposed. The row of method {@code none}
  * carries the supports of the original database, from which the amplification sup_NO / sup_seq is read.
+ *
+ * <p>A second file, EXPOSEX, checks each method on its own measure, the side effects as the literature defines them
+ * (sequence support): one row per set and method, with the number of sensitive patterns still contained in at least
+ * sigma sequences (zero when the method hides by its own count), lost_seq (patterns of F_seq(D), the patterns contained
+ * in at least sigma sequences, minus the closure of the sensitive set, that fall below sigma sequences) and ghost_seq
+ * (patterns of F_seq(D') not in F_seq(D)), both mined up to maxPatternLength under the gap of the run; and Lost by the
+ * definition of the paper (non-overlapping support, the evaluator of SC3).
  */
 public final class Sc9Exposure implements Scenario {
 
@@ -65,6 +74,60 @@ public final class Sc9Exposure implements Scenario {
             sum += f;
         }
         return sum;
+    }
+
+    /**
+     * F_seq: the patterns of length up to maxLength contained (under the gap) in at least minSequences sequences, with
+     * that count. Level-wise by prefix extension; the count does not grow with an extension, since a prefix of an
+     * occurrence is an occurrence of the prefix.
+     */
+    static Map<Pattern, Long> mineSequenceSupport(SequenceDatabase database, GapConstraint gap, int maxLength,
+                                                  long minSequences) {
+        Map<Pattern, Long> out = new LinkedHashMap<>();
+        int[] alphabet = database.alphabet();
+        List<Pattern> level = new ArrayList<>();
+        List<int[]> carriers = new ArrayList<>();
+        for (int item : alphabet) {
+            List<Integer> in = new ArrayList<>();
+            for (int s = 0; s < database.size(); s++) {
+                EventSequence sequence = database.get(s);
+                for (int i = 0; i < sequence.length(); i++) {
+                    if (sequence.at(i) == item) {
+                        in.add(s);
+                        break;
+                    }
+                }
+            }
+            if (in.size() >= minSequences) {
+                Pattern p = new Pattern(item);
+                out.put(p, (long) in.size());
+                level.add(p);
+                carriers.add(in.stream().mapToInt(Integer::intValue).toArray());
+            }
+        }
+        for (int length = 2; length <= maxLength && !level.isEmpty(); length++) {
+            List<Pattern> next = new ArrayList<>();
+            List<int[]> nextCarriers = new ArrayList<>();
+            for (int k = 0; k < level.size(); k++) {
+                for (int item : alphabet) {
+                    Pattern candidate = level.get(k).extend(item);
+                    List<Integer> in = new ArrayList<>();
+                    for (int s : carriers.get(k)) {
+                        if (SupportNO.of(candidate, database.get(s), gap) > 0) {
+                            in.add(s);
+                        }
+                    }
+                    if (in.size() >= minSequences) {
+                        out.put(candidate, (long) in.size());
+                        next.add(candidate);
+                        nextCarriers.add(in.stream().mapToInt(Integer::intValue).toArray());
+                    }
+                }
+            }
+            level = next;
+            carriers = nextCarriers;
+        }
+        return out;
     }
 
     /** The sets to hide: SC3's draws, or the one set of patterns containing a listed item. */
@@ -125,8 +188,13 @@ public final class Sc9Exposure implements Scenario {
         String[] header = {"dataset", "gap", "sigma", "sensitive_set", "stratum", "method_key", "pattern",
                 "sup_no_before", "sup_seq_before", "sup_no_after", "sup_seq_after", "hidden_by_sequence_count",
                 "exposed", "mask_count", "status"};
-        try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id(), header,
-                new String[] {"options " + options.all(), "closure " + closure.label()})) {
+        String[] sideHeader = {"dataset", "gap", "sigma", "sensitive_set", "stratum", "method_key", "mask_count",
+                "sensitive", "still_seq_frequent", "fseq_before", "fseq_watched", "lost_seq", "fseq_after",
+                "ghost_seq", "lost_paper", "watched_paper", "status"};
+        String[] provenance = {"options " + options.all(), "closure " + closure.label()};
+        Map<Pattern, Long> fseq = mineSequenceSupport(database, gap, maxPatternLength, sigma);
+        try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id(), header, provenance);
+             CsvWriter side = sink.open(ResultSink.Kind.INVARIANT, id() + "X", sideHeader, provenance)) {
             for (int index = 0; index < sets.size(); index++) {
                 List<Pattern> sensitive = sets.get(index);
                 HideProblem problem = new HideProblem(database, sensitive, gap, HideProblem.Mode.HIDE_DB, sigma,
@@ -174,12 +242,50 @@ public final class Sc9Exposure implements Scenario {
                                 seq < sigma ? "1" : "0", no >= sigma ? "1" : "0",
                                 Integer.toString(sanitization.maskCount()), status);
                     }
+                    if (sanitization == null) {
+                        side.writeRow(dataset, gap.toString(), Integer.toString(sigma), sensitive.toString(),
+                                strata.get(index), name, "", Integer.toString(sensitive.size()), "", "", "", "", "",
+                                "", "", "", status);
+                    } else {
+                        SequenceDatabase after = sanitization.sanitized();
+                        int still = 0;
+                        for (Pattern p : sensitive) {
+                            still += Sc3MainComparison.sequenceSupport(p, after, gap) >= sigma ? 1 : 0;
+                        }
+                        Set<Pattern> closed = problem.closureOf(fseq.keySet());
+                        Map<Pattern, Long> fseqAfter = mineSequenceSupport(after, gap, maxPatternLength, sigma);
+                        int watched = 0;
+                        int lostSeq = 0;
+                        for (Pattern q : fseq.keySet()) {
+                            if (closed.contains(q)) {
+                                continue;
+                            }
+                            watched++;
+                            if (!fseqAfter.containsKey(q)) {
+                                lostSeq++;
+                            }
+                        }
+                        int ghost = 0;
+                        for (Pattern q : fseqAfter.keySet()) {
+                            if (!fseq.containsKey(q)) {
+                                ghost++;
+                            }
+                        }
+                        Metrics.Row paper = context.evaluateMasking(problem, sanitization);
+                        side.writeRow(dataset, gap.toString(), Integer.toString(sigma), sensitive.toString(),
+                                strata.get(index), name, Integer.toString(sanitization.maskCount()),
+                                Integer.toString(sensitive.size()), Integer.toString(still),
+                                Integer.toString(fseq.size()), Integer.toString(watched), Integer.toString(lostSeq),
+                                Integer.toString(fseqAfter.size()), Integer.toString(ghost),
+                                Integer.toString(paper.lost()), Integer.toString(paper.nonSensitiveBefore()), status);
+                    }
                     System.out.printf("set %d  %-22s %s exposed %d of %d  %.1f s%n", index, name,
                             sanitization == null ? status : "|R| " + sanitization.maskCount(), exposed,
                             sensitive.size(), (System.nanoTime() - started) / 1e9);
                 }
             }
             writer.complete();
+            side.complete();
         }
     }
 }

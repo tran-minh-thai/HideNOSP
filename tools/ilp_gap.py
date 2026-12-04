@@ -6,6 +6,9 @@ For every instance it solves, in order:
 1. min |R|: the least number of masks that hides the sensitive set;
 2. for every k of --extra: min Lost subject to |R| <= |R|* + k.
 
+The time limit (--timeLimit) is a budget per instance for steps 1 and 2 at k = 0, which share it, and a budget per solve
+for every k above 0. A solve stopped by the limit is written with its status, its best value and its bound.
+
 At k = 0 this is the lexicographic optimum (|R| first, then Lost) that the exhaustive search of ILPINST computes on the
 instances it accepts; the tool reports, for each such instance, whether the two agree.
 
@@ -94,6 +97,17 @@ def parse_masks(text):
 
 # ------------------------------------------------------------------ Nettrees and maximum flow
 
+_TREE = {}
+
+
+def tree(pattern, windows, s, gap):
+    """nettree() of an unmasked window, cached: the model and the candidate list ask for the same trees again."""
+    key = (pattern, id(windows), s, gap)
+    if key not in _TREE:
+        _TREE[key] = nettree(pattern, windows[s], gap)
+    return _TREE[key]
+
+
 def nettree(pattern, window, gap, removed=frozenset()):
     """Nodes (level, position) of NT(pattern, window) on full paths, and the arcs between them.
 
@@ -170,16 +184,26 @@ def max_flow(pattern, window, gap, removed=frozenset()):
         flow += 1
 
 
-def support(pattern, windows, gap, masks=frozenset()):
-    total = 0
-    for s, w in enumerate(windows):
-        removed = frozenset(p for (t, p) in masks if t == s)
-        total += max_flow(pattern, w, gap, removed)
-    return total
+_FLOW = {}
+
+
+def window_flow(pattern, windows, s, gap, removed):
+    """max_flow of one window; the unmasked value is cached, since a mask set touches only a few windows."""
+    if removed:
+        return max_flow(pattern, windows[s], gap, removed)
+    key = (pattern, id(windows), s, gap)
+    if key not in _FLOW:
+        _FLOW[key] = max_flow(pattern, windows[s], gap)
+    return _FLOW[key]
 
 
 def per_window(pattern, windows, gap, masks=frozenset()):
-    return [max_flow(pattern, w, gap, frozenset(p for (t, p) in masks if t == s)) for s, w in enumerate(windows)]
+    return [window_flow(pattern, windows, s, gap, frozenset(p for (t, p) in masks if t == s))
+            for s in range(len(windows))]
+
+
+def support(pattern, windows, gap, masks=frozenset()):
+    return sum(per_window(pattern, windows, gap, masks))
 
 
 def evaluate(instance, masks):
@@ -200,8 +224,8 @@ def evaluate(instance, masks):
 def candidates(instance):
     out = set()
     for p in instance["sensitive"]:
-        for s, w in enumerate(instance["windows"]):
-            nodes, _, _ = nettree(p, w, instance["gap"])
+        for s in range(len(instance["windows"])):
+            nodes, _, _ = tree(p, instance["windows"], s, instance["gap"])
             out.update((s, i) for (_, i) in nodes)
     return sorted(out)
 
@@ -218,8 +242,8 @@ def build(instance, cp_model, budget=None):
 
     for k, p in enumerate(instance["sensitive"]):
         cut_terms_by_window = []
-        for s, w in enumerate(windows):
-            nodes, out, m = nettree(p, w, gap)
+        for s in range(len(windows)):
+            nodes, out, m = tree(p, windows, s, gap)
             z = {v: model.NewBoolVar("z_%d_%d_%d_%d" % (k, s, v[0], v[1])) for v in nodes}
             y = {v: model.NewBoolVar("y_%d_%d_%d_%d" % (k, s, v[0], v[1])) for v in nodes}
             for v in nodes:
@@ -251,8 +275,8 @@ def build(instance, cp_model, budget=None):
         lq = model.NewBoolVar("l_%d" % qi)
         l[qi] = lq
         value = []
-        for s, w in enumerate(windows):
-            nodes, out, m = nettree(q, w, gap)
+        for s in range(len(windows)):
+            nodes, out, m = tree(q, windows, s, gap)
             if not nodes:
                 continue
             through = {v: model.NewBoolVar("t_%d_%d_%d_%d" % (qi, s, v[0], v[1])) for v in nodes}
@@ -401,7 +425,8 @@ def main(argv):
         "# host %s" % socket.gethostname(),
         "# python %s" % platform.python_version(),
         "# ortools %s" % ortools.__version__,
-        "# solver CP-SAT, random_seed %d, num_workers %d, time limit %s s per solve" % (
+        "# solver CP-SAT, random_seed %d, num_workers %d, time limit %s s per instance for min |R| and min Lost "
+        "at |R|* together, and per solve for every k above 0" % (
             SEED, args.workers, format(args.timeLimit, "g")),
         "# cpu %s" % cpu_name(),
         "# logical_processors %s" % os.cpu_count(),
@@ -459,7 +484,10 @@ def main(argv):
                 if fitting:
                     best = min(fitting, key=lambda m: (int(m["lost"]), m["method_key"]))
                     hint, hint_from = parse_masks(best["masks"]), best["method_key"]
-                status, obj, bound, seconds, chosen = solve(model, cp_model, args.timeLimit, args.workers, hint, xk)
+                # The time limit is per instance for min |R| and the least Lost at |R|* (they share it), and per
+                # solve for every further k.
+                limit = max(1.0, args.timeLimit - r_time) if k == 0 else args.timeLimit
+                status, obj, bound, seconds, chosen = solve(model, cp_model, limit, args.workers, hint, xk)
                 lost_eval, hidden_eval = "", ""
                 if chosen is not None:
                     hidden, lost = evaluate(inst, chosen)

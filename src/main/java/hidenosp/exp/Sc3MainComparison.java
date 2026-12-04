@@ -9,6 +9,7 @@ import hidenosp.baseline.IlpExact;
 import hidenosp.baseline.OccurrenceCountHeuristic;
 import hidenosp.baseline.RandomMasking;
 import hidenosp.baseline.Sbsh;
+import hidenosp.baseline.Zhao2025;
 import hidenosp.baseline.SupportCount;
 import hidenosp.core.EventSequence;
 import hidenosp.core.GapConstraint;
@@ -720,6 +721,16 @@ public final class Sc3MainComparison implements Scenario {
             case "sbsh-original-rmax":
                 return new Sbsh(longestSensitive(problem), SupportCount.SEQUENCE_COUNT)
                         .withNonSensitiveFrequent(sequenceFrequent(problem, frequent, sigma));
+            // Zhao, Chen and Zhang (2025): HIDE-SEQ with r = 1 only. ssph-watched is the behaviour-named variant whose
+            // deviation metric reads the watched patterns of this paper (Zhao2025 explains the difference).
+            case "fph":
+                return new Zhao2025(Zhao2025.Variant.FPH);
+            case "dbph":
+                return new Zhao2025(Zhao2025.Variant.DBPH);
+            case "ssph":
+                return new Zhao2025(Zhao2025.Variant.SSPH);
+            case "ssph-watched":
+                return new Zhao2025(Zhao2025.Variant.SSPH_WATCHED).withWatched(nonSensitiveFrequent(problem, frequent));
             case "primal-dual":
                 // Runs only when sigma = 1; with any other sigma it throws an error saying why,
                 // instead of silently falling back to another variant.

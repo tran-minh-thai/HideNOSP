@@ -93,6 +93,17 @@ public final class Sc3MainComparison implements Scenario {
      * are the same as without it.
      */
     static void runComparison(String id, ResultSink sink, Cli options, HideProblem.Mode mode, boolean robust) {
+        runComparison(id, sink, options, mode, robust, false);
+    }
+
+    /**
+     * The comparison, and with {@code gaps} (SC3GAPS) also, for every method on every sensitive set, the file
+     * {@code <id>X_<stamp>.csv}: Lost and Lost_rel counted under the hiding constraint (F_sigma mined under it), and the
+     * support of every sensitive pattern on the masked database under each constraint of {@link #gapGrid} up to the
+     * hiding one, and on the database with the masked events deleted under the gap of the run and the hiding one.
+     */
+    static void runComparison(String id, ResultSink sink, Cli options, HideProblem.Mode mode, boolean robust,
+                              boolean gaps) {
         GapConstraint gap = new GapConstraint(options.getInt("gmin", 0), options.getInt("gmax", 3));
         GapConstraint hideGap = hideGapOf(options.get("hideGmax", ""), gap);
         if (hideGap != gap && mode != HideProblem.Mode.HIDE_DB) {
@@ -195,12 +206,22 @@ public final class Sc3MainComparison implements Scenario {
                 "frequent_after", "lost_subseq", "lost_rel_subseq", "sup_dist_subseq", "nonsensitive_before_subseq"};
         String[] supportHeader = {"dataset", "gap", "sigma", "sensitive_set", "method_key", "pattern",
                 "constraint", "sup_no_before", "sup_no_after"};
+        String[] gapsHeader = {"dataset", "gap", "hide_gap", "sigma", "sensitive_set", "stratum", "method_key", "row",
+                "pattern", "constraint", "mask_count", "lost", "lost_rel", "nonsensitive_before", "sup_no_before",
+                "sup_no_after", "status"};
+        // F_sigma under the hiding constraint, for the Lost of SC3GAPS counted there; the context of the run when the
+        // two constraints are the same.
+        Metrics.Context hideContext = !gaps ? null : hideGap == gap ? context
+                : Metrics.Context.of(database, hideGap, maxPatternLength, sigma);
         try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id, header, provenance);
              CsvWriter front = pareto
                      ? sink.open(ResultSink.Kind.INVARIANT, id + "PARETO", frontHeader, provenance)
                      : null;
              CsvWriter support = robust
                      ? sink.open(ResultSink.Kind.INVARIANT, id + "SUP", supportHeader, provenance)
+                     : null;
+             CsvWriter gapRows = gaps
+                     ? sink.open(ResultSink.Kind.INVARIANT, id + "X", gapsHeader, provenance)
                      : null) {
             for (int index = 0; index < draws.size(); index++) {
                 List<Pattern> sensitive = draws.get(index).patterns();
@@ -325,6 +346,11 @@ public final class Sc3MainComparison implements Scenario {
                             writeSupports(support, describe(options), gap, sigma, sensitive,
                                     name.trim().toLowerCase(Locale.ROOT), database, sanitization.sanitized());
                         }
+                        if (gapRows != null) {
+                            writeGapRows(gapRows, describe(options), gap, hideGap, sigma, sensitive, stratum,
+                                    name.trim().toLowerCase(Locale.ROOT), database, sanitization,
+                                    hideContext.evaluateMasking(hiding, sanitization), status);
+                        }
                         System.out.printf("set %d  %-34s |R| %4d  lost %4d (%.4f)  supDist %.4f  %.1f s%s%n",
                                 index, method.name(), row.maskCount(), row.lost(),
                                 row.lostRelative(), row.supDist(), seconds,
@@ -338,6 +364,78 @@ public final class Sc3MainComparison implements Scenario {
             }
             if (support != null) {
                 support.complete();
+            }
+            if (gapRows != null) {
+                gapRows.complete();
+            }
+        }
+    }
+
+    /**
+     * The constraints of SC3GAPS between the gap of the run and the hiding one: [g-, g'] for g' in {g+, 2 g+, 4 g+} (at
+     * g+ = 0: {0, 1, 2}) that do not exceed the hiding g+, the hiding constraint itself, and nothing beyond it.
+     */
+    public static List<GapConstraint> gapGrid(GapConstraint gap, GapConstraint hideGap) {
+        List<GapConstraint> out = new ArrayList<>();
+        List<Integer> seen = new ArrayList<>();
+        int[] steps = gap.gmax() == 0 ? new int[] {0, 1, 2} : new int[] {gap.gmax(), 2 * gap.gmax(), 4 * gap.gmax()};
+        for (int g : steps) {
+            if ((hideGap.isUnbounded() || g <= hideGap.gmax()) && !seen.contains(g)) {
+                out.add(g == gap.gmax() ? gap : GapConstraint.of(gap.gmin(), g));
+                seen.add(g);
+            }
+        }
+        if (hideGap.isUnbounded()) {
+            out.add(hideGap);
+        } else if (!seen.contains(hideGap.gmax())) {
+            out.add(hideGap);
+        }
+        return out;
+    }
+
+    /** The database with every masked event removed (the sequences close up), sequence ids kept. */
+    public static SequenceDatabase deleteMasked(SequenceDatabase masked) {
+        List<EventSequence> out = new ArrayList<>(masked.size());
+        for (EventSequence s : masked.sequences()) {
+            int kept = 0;
+            for (int e : s.events()) {
+                kept += e == EventSequence.MASK ? 0 : 1;
+            }
+            int[] events = new int[kept];
+            int k = 0;
+            for (int e : s.events()) {
+                if (e != EventSequence.MASK) {
+                    events[k++] = e;
+                }
+            }
+            out.add(new EventSequence(s.id(), events));
+        }
+        return new SequenceDatabase(out);
+    }
+
+    private static void writeGapRows(CsvWriter out, String dataset, GapConstraint gap, GapConstraint hideGap,
+                                     int sigma, List<Pattern> sensitive, String stratum, String methodKey,
+                                     SequenceDatabase before, Sanitization sanitization, Metrics.Row atHideGap,
+                                     String status) {
+        out.writeRow(dataset, gap.toString(), hideGap.toString(), Integer.toString(sigma), sensitive.toString(),
+                stratum, methodKey, "lost_at_hide_gap", "", hideGap.toString(),
+                Integer.toString(sanitization.maskCount()), Integer.toString(atHideGap.lost()),
+                format(atHideGap.lostRelative()), Integer.toString(atHideGap.nonSensitiveBefore()), "", "", status);
+        SequenceDatabase masked = sanitization.sanitized();
+        SequenceDatabase deleted = deleteMasked(masked);
+        for (Pattern p : sensitive) {
+            for (GapConstraint c : gapGrid(gap, hideGap)) {
+                out.writeRow(dataset, gap.toString(), hideGap.toString(), Integer.toString(sigma),
+                        sensitive.toString(), stratum, methodKey, "masked", p.toString(), c.toString(),
+                        Integer.toString(sanitization.maskCount()), "", "", "", Long.toString(total(p, before, c)),
+                        Long.toString(total(p, masked, c)), status);
+            }
+            List<GapConstraint> deletion = hideGap == gap ? List.of(gap) : List.of(gap, hideGap);
+            for (GapConstraint c : deletion) {
+                out.writeRow(dataset, gap.toString(), hideGap.toString(), Integer.toString(sigma),
+                        sensitive.toString(), stratum, methodKey, "deleted", p.toString(), c.toString(),
+                        Integer.toString(sanitization.maskCount()), "", "", "", Long.toString(total(p, before, c)),
+                        Long.toString(total(p, deleted, c)), status);
             }
         }
     }

@@ -1,0 +1,9 @@
+commit db9105e0, tree clean; command: python tools/lost_robustness.py --machine=ADMIN-PC --out results-invariant/lost-robustness-2026-12-04
+Reproduction check: 120 rows of the tables h2, h5, h6, h3, h5_ratio, h6_ratio rebuilt, 0 differences.
+Full-data check: raw and Holm p of 12 rows of table h2 recomputed, 0 differences.
+Per dataset: 72 rows. Leave one out: 60 rows, verdict changed in 5. Dominance: 56 cells.
+  verdict changed: H2-R dbsh without bible: H0 rejected (full: not rejected), p_holm 0.0296
+  verdict changed: H2-R hha without bpi2012: not rejected (full: H0 rejected), p_holm 0.1833
+  verdict changed: H2-R dbsh without bpi2013: H0 rejected (full: not rejected), p_holm 0.04318
+  verdict changed: H4b-R occurrence without bpi2012: not rejected (full: H0 rejected), p_holm 0.09167
+  verdict changed: H4b-R hha-stop without bpi2012: not rejected (full: H0 rejected), p_holm 0.09167

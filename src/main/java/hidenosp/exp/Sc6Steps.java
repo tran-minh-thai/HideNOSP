@@ -128,13 +128,24 @@ public final class Sc6Steps implements Scenario {
 
     @Override
     public void run(ResultSink sink, Cli options) {
-        FrequentPatterns.Closure closureRule = FrequentPatterns.Closure.parse(options.get("closure", "necessary"));
         String dataset = options.get("dataset", "");
         if (dataset.isEmpty()) {
             throw new IllegalArgumentException("--dataset is required");
         }
+        DatasetReader.Format format = DatasetReader.Format
+                .valueOf(options.get("format", "PLAIN").toUpperCase(Locale.ROOT));
+        SequenceDatabase database = DatasetReader.read(Paths.get(dataset), format).database();
+        measure(sink, id(), options, database, dataset, options.getInt("sigma", 20), new String[0]);
+    }
+
+    /**
+     * The measurement of one cell on a database already in memory: the dataset column carries {@code label}, the
+     * threshold is {@code sigma}, {@code extra} lines go to the header. SC6SYN calls it on generated data.
+     */
+    static void measure(ResultSink sink, String id, Cli options, SequenceDatabase database, String dataset,
+                        int sigma, String[] extra) {
+        FrequentPatterns.Closure closureRule = FrequentPatterns.Closure.parse(options.get("closure", "necessary"));
         GapConstraint gap = new GapConstraint(options.getInt("gmin", 0), options.getInt("gmax", 3));
-        int sigma = options.getInt("sigma", 20);
         int maxPatternLength = options.getInt("maxPatternLength", 4);
         double epsilon = options.getDouble("epsilon", 0.5);
         int perStratum = options.getInt("setsPerStratum", 4);
@@ -147,10 +158,6 @@ public final class Sc6Steps implements Scenario {
         if (repeats < 1) {
             throw new IllegalArgumentException("--repeats must be at least 1");
         }
-        DatasetReader.Format format = DatasetReader.Format
-                .valueOf(options.get("format", "PLAIN").toUpperCase(Locale.ROOT));
-        SequenceDatabase database = DatasetReader.read(Paths.get(dataset), format).database();
-
         String[] header = {"dataset", "shape", "gap", "sigma", "pattern_kind", "sensitive_size", "sensitive_set",
             "stratum", "method_key", "repetition", "step", "wall_ms", "total_ms", "heap_before_mb",
             "peak_heap_sampled_mb", "peak_heap_pools_mb", "mask_count", "lost", "status"};
@@ -176,13 +183,15 @@ public final class Sc6Steps implements Scenario {
             firstOfStratum.putIfAbsent(draw.percentile(), draw);
         }
         String shape = database.size() + " sequences, " + database.totalLength() + " events";
-        String[] provenance = {"options " + options.all(), sampling.describe(),
+        List<String> lines = new ArrayList<>(List.of("options " + options.all(), sampling.describe(),
             "sets: the first set drawn in each stratum (" + firstOfStratum.size() + " of " + sampling.draws().size()
                     + ")", "closure " + closureRule.label(),
             "heap: sampled every 5 ms (lower bound) and sum of the pool peaks (upper bound); "
-                    + heapPools().size() + " heap pools"};
+                    + heapPools().size() + " heap pools"));
+        lines.addAll(List.of(extra));
+        String[] provenance = lines.toArray(new String[0]);
         final Map<Pattern, Long> mined = frequent;
-        try (CsvWriter writer = sink.open(ResultSink.Kind.TIMED, id(), header, provenance)) {
+        try (CsvWriter writer = sink.open(ResultSink.Kind.TIMED, id, header, provenance)) {
             for (int k = 0; k < miningRuns.size(); k++) {
                 Run r = miningRuns.get(k);
                 writer.writeRow(dataset, shape, gap.toString(), Integer.toString(sigma), patternKind,

@@ -88,6 +88,7 @@ public final class Runner {
                 new Sc3Wide(),
                 new Sc3Gaps(),
                 new Sc6Steps(),
+                new Sc6Synthetic(),
                 new Sc5DeletionGhosts(),
                 new Sc6Scalability(),
                 new Sc7DesignVariants(),

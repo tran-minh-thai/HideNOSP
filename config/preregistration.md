@@ -1474,3 +1474,102 @@ the total Lost at tau = 1 is at least that at d = 8. If the measuring machine co
 
 **Unchanged:** all of sections 1–22 and 23.1–23.10.
 
+
+## 24. Addendum of 2026-12-05 — generation 9: the revision experiments, grouped by objective (written while generation 9 runs, before any of its files was read)
+
+**Status.** The environment lock of generation 9 was written on the measuring machine at 2026-12-05 07:58 and its first
+cell finished at 07:58:37. When this section was committed, no file of generation 9 had been fetched to or read on the
+development machine (the campaign branch `campaign-admin-pc-g9` was not fetched). Probes on the development machine were
+read before: two EXPOSE and one EXPOSEX file (`results-probe/EXPOSE*_20261204-*`, two cells), the ILPINST and ILPGAP probe
+files of 2026-12-04 and 2026-12-05, and a Zipf probe of the repetition ratio (outside the repository). They decide
+nothing below. The analyses on files that existed before 2026-12-04 (the dominance analysis and the leave-one-dataset-out
+analysis of 24.4) are fixed **after** those results had been read, and are reported with that status.
+
+**Groups.** Each quantity is tested and reported in exactly one group; another group may use it as an axis of a figure
+only. The assignment of every number and table is `config/experiment_groups.tsv`, checked by `tools/check_groups.py`.
+Correctness is a set of checks with no research question; a failed check stops the analysis it guards.
+
+**Batches of generation 9** (`tools/campaign.py`): `g9-steps-s1`, `-s10`, `-new`, `g9-steps-seq1`, `g9-syn` (SC6STEPS,
+SC6SYN; machine-dependent); `g9-expose-s1`, `-s5`, `-s10`, `-s20`, `-new`, `-medical` (EXPOSE, EXPOSEX); `g9-gaps-g`, `-2x`,
+`-4x`, `-inf` (SC3GAPS, SC3GAPSX); `g9-seq1-s1`, `-s5`, `-new` (SC4Z); `g9-ilpinst` (ILPINST, ILPINSTM); `g9-ilpgap`
+(ILPGAP: every shape solved, 600 s per instance, k > 0 solved only after a proven optimum at k = 0; decision of the
+author, 2026-12-05).
+
+### 24.1 Correctness (checks)
+
+- EXPOSEX: every row of a published method with an empty status has `still_seq_frequent` = 0 (the method hides by its own
+  count, as published).
+- EXPOSE: on every row, `sup_no_after` ≤ `sup_no_after_gplus1` ≤ `sup_no_after_2gplus` ≤ `sup_no_after_inf`.
+- SC3GAPSX: a sensitive pattern hidden under [g⁻, G] has support below σ under every constraint of the grid contained in
+  [g⁻, G]; the number of comparisons is reported with the number of violations.
+- SC3GAPS and SC4Z: Ghost = 0 and HF = 0 on every method row (masks kept).
+- ILPGAP: support mismatches 0 and method Lost mismatches 0; at k = 0, agreement with the exhaustive search on every
+  instance where both finished; every proven-optimal solution re-evaluated by the maximum-flow evaluator, hidden, with
+  Lost equal to the objective.
+- Excluded instances (time limit, method failure) are counted per batch and method and reported.
+
+### 24.2 Group 1 — exposure (descriptive, no test)
+
+From EXPOSE (the methods of the literature as published: `hha-original`, `dbsh-original`, `sbsh-original-r1`,
+`sbsh-original-rmax`), per method, scope and size of 𝒮:
+
+- the share of sensitive patterns exposed (sup_NO after masking ≥ σ under the declared gap), with a 95% percentile
+  bootstrap interval (instances resampled within datasets, 10,000 resamples, seed 2026);
+- the threshold curve: the share with sup_NO after masking ≥ c·σ, c ∈ {1, 1.25, 1.5, 2, 3, 4};
+- the amplification sup_NO / sup_seq of each sensitive pattern on the original database (rows of method `none`): median
+  and quartiles per dataset and scope;
+- the share exposed under the recipient's wider gaps G = g⁺ + 1, 2g⁺, ∞, for the published methods (EXPOSE) and, from
+  lot F (section 23.6), for the adapted methods and CUT-HIDE;
+- from SC3GAPSX, the share of sensitive patterns at or above σ once the masked events are deleted instead of masked,
+  under the gap of the run and under G;
+- the scenario on the Foursquare check-ins (`g9-expose-medical`): every pattern of F_σ with item 75 or 141, the number
+  exposed by each published method at g⁺ = 1 and 3.
+
+### 24.3 Group 2 — number of masks (descriptive for the new lots)
+
+The mask parts of H3, H4a, H5a and H6, the ratio to LB_U and the exact optimum on small instances are unchanged
+(sections 2–23). New, descriptive:
+
+- SC3GAPS: per method, scope and G ∈ {2g⁺, 4g⁺, ∞}, the median and quartiles of |R| under [g⁻, G] over |R| under the
+  declared gap (`g9-gaps-g` is the control);
+- SC4Z: per scope and size of 𝒮, |R| of FPH, DBPH, SSPH against CUT-HIDE: instances with fewer, the same and more masks;
+- ILPGAP: on instances with several sensitive patterns where min |R| is proven optimal, |R| of every method over the
+  optimum (median, maximum, share at the optimum); the number of instances where min |R| is not proven optimal.
+
+### 24.4 Group 3 — Lost
+
+- **Main analysis (status: fixed after the results of SC3 had been read).** For every baseline b and every instance of
+  SC3 (main group, both scopes, every size of 𝒮), the pair (|R|, Lost) of CUT-HIDE against that of b: CUT-HIDE
+  dominates (no worse on both, better on one), is dominated, equal, or incomparable. Counts per scope and size. The
+  equal-mask tests of H2, H2-R, H4b, H4b-R stay as they are and are reported as the secondary analysis.
+- **Per dataset and leave one dataset out (status: fixed after the results had been read).** For H2, H2-R, H4b, H4b-R
+  and lot D: the share of instances entering each test and the effect per dataset; then each test again with one dataset
+  left out, reporting the range of the Holm-adjusted p-values and whether any verdict changes.
+- **SC4Z, tested.** For each of FPH, DBPH, SSPH and SSPH-watched, d = Lost_rel(b) − Lost_rel(CUT-HIDE) on every instance;
+  non-inferiority of CUT-HIDE as lot D (δ_L = 0.02, one-sided Wilcoxon signed-rank with Pratt's zeros on d + δ_L,
+  α = 0.05, Holm over the four keys), per scope, sizes pooled, the datasets added in the revision reported apart; with the
+  dominance table above.
+- **SC3GAPS, descriptive.** Lost under the gap of the run and Lost under [g⁻, G], per method and G; the pairs (|R|, Lost)
+  of CUT-HIDE against each baseline under the same G.
+- **ILPGAP, descriptive.** On instances where the least Lost at |R|* is proven optimal: Lost of each method minus the
+  optimum (distribution, share at the optimum); the least Lost at |R|* + 1 and |R|* + 2 on the instances where those
+  solves are proven optimal, and the number not solved by the rule of k > 0.
+- **Case on the sepsis log, descriptive.** The sensitive set: the first set drawn (stratum order) of the sepsis cell of
+  `sc3-s5` at the smallest σ of that dataset. Listed: the sensitive patterns, and the patterns of F_σ lost by CUT-HIDE and
+  by each baseline. The set is fixed by this rule, not by its result.
+
+### 24.5 Group 4 — cost (descriptive)
+
+- SC6STEPS: per method and step, the median wall time over the repetitions; the share of each step in the time of
+  CUT-HIDE; peak heap (sampled lower bound and pool upper bound); for the local-search caps 0, 5, 10, 25, 50, time against
+  Lost (Lost as an axis only, its comparison stays in group 3).
+- SC6SYN: time and peak heap against each swept parameter, one at a time; whether the σ rule holds at each point.
+- ILPGAP: the solver time per shape; the number of instances stopped by the 600 s limit.
+
+### 24.6 Not part of generation 9
+
+A sweep of the repetition ratio on a fixed database (the Zipf exponent does not control the repetition ratio under the
+σ rule: probe of 2026-12-04), random masking as a baseline, and Ghost after deleting the masked events. If any of these is
+run later it gets a section of its own before its run.
+
+**Unchanged:** all of sections 1–23.

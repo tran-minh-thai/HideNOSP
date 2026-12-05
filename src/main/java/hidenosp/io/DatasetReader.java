@@ -60,6 +60,15 @@ public final class DatasetReader {
                     SYNTHETIC_SEED);
             return new Loaded(database, format, option + " sha256 " + ZipfGenerator.sha256(database), 0, 0);
         }
+        PlantedGenerator.Spec planted = PlantedGenerator.parse(option);
+        if (planted != null) {
+            SequenceDatabase database = PlantedGenerator.generate(planted);
+            return new Loaded(database, format, option + " sha256 " + ZipfGenerator.sha256(database), 0, 0);
+        }
+        if (option.startsWith("planted")) {
+            throw new IllegalArgumentException("synthetic dataset name not understood: " + option
+                    + " (expected planted-N<sequences>-L<length>-I<items>-s<exponent>-K<patterns>-f<fraction>-c<copies>)");
+        }
         if (option.startsWith("zipf")) {
             throw new IllegalArgumentException("synthetic dataset name not understood: " + option
                     + " (expected zipf-N<sequences>-L<length>-I<items>-s<exponent>)");

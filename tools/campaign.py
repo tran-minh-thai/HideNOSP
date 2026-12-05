@@ -105,6 +105,14 @@ groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
                                 Every shape is solved; a further mask (k = 1, 2) only after a proven optimum at
                                 k = 0 (rule of tools/ilp_gap.py), and an instance not closed keeps its status and bound
 
+Generation 10 (preregistration section 25), after generation 9 on the same machine:
+
+    g10-rep                     the repetition sweep (preregistration section 26): planted synthetic databases,
+                                c = 1, 2, 3, 4, 6 copies per sequence, g+ = 1 and 3; EXPOSE and SC3 on the planted
+                                sensitive patterns
+    g10-del                     SC5 on the cells of g9-gaps-g (options as there, without hideGmax): the masked events
+                                deleted instead of masked, F_sigma mined again, Ghost and hiding failure per method
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -166,7 +174,7 @@ CLOSURE_OPTION = ("closure", "necessary")
 # subsequence or absent (files written before the rule existed carry no such line).
 CLOSURE_SCENARIOS = ("SC3", "SC3LOST", "SC3CERT", "SC3OPT", "SC6", "SC4", "SC4LOST",
                      "SC3SENS", "SC3ROB", "SC3REP", "SC4R", "SC3WIDE", "SC6STEPS", "SC6SYN", "EXPOSE", "SC3GAPS",
-                     "SC4Z", "ILPINST")
+                     "SC4Z", "ILPINST", "SC5")
 EARLIER_RULE = "subsequence"
 HEADER_RULE = "# closure "
 BATCHES = ("sc1", "sc2", "sc3-s1", "sc3-s5", "sc3-s10", "sc3-s20", "sc3-degenerate", "sc3-refine",
@@ -265,6 +273,12 @@ G9_BATCHES = ("g9-steps-s1", "g9-steps-s10", "g9-steps-new", "g9-steps-seq1", "g
 NEW_TABLE_BATCHES = ("g9-steps-new", "g9-expose-new", "g9-seq1-new")
 BATCHES = BATCHES + G9_BATCHES
 GENERATION.update({b: "9" for b in G9_BATCHES})
+# Generation 10 (preregistration section 25): lots decided after generation 9 had started.
+G10_BATCHES = ("g10-rep", "g10-del")
+REP_COPIES = ("1", "2", "3", "4", "6")
+REP_DATASET = "planted-N2000-L60-I200-s1.0-K10-f0.03-c%s"
+BATCHES = BATCHES + G10_BATCHES
+GENERATION.update({b: "10" for b in G10_BATCHES})
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -516,6 +530,27 @@ def g9_cells(root, batch):
     return None
 
 
+def g10_cells(root, batch):
+    """The cells of generation 10 (preregistration section 25), or None for a batch of another generation."""
+    if batch == "g10-rep":
+        out = []
+        for g in ("1", "3"):
+            for c in REP_COPIES:
+                base = {"dataset": REP_DATASET % c, "format": "SPMF", "sigma": "40", "gmin": "0", "gmax": g,
+                        "maxPatternLength": "4", "setsPerStratum": "4", "sensitiveSize": "1", "patternKind": "distinct",
+                        "sensitivePool": "planted"}
+                out.append(cell("EXPOSE", base, extra=[("methods", EXPOSE_METHODS), ("timeLimit", "1800"),
+                                                       CLOSURE_OPTION]))
+                out.append(cell("SC3", dict(base, pareto="false", methods=GAPS_METHODS),
+                                extra=[("timeLimit", "1800"), ("epsilon", "0.5"), CLOSURE_OPTION]))
+        return out
+    if batch == "g10-del":
+        # The same draws and method runs as the control of SC3GAPS (G = g+): its main file and its deleted-support rows
+        # are what the correctness checks of preregistration section 25 compare SC5 with.
+        return [cell("SC5", {k: v for k, v in c["options"] if k != "hideGmax"}) for c in g9_cells(root, "g9-gaps-g")]
+    return None
+
+
 def ilp_source(c):
     """The ILPINST cell whose instances an ILPGAP cell solves."""
     solver = {k for k, _ in ILP_SOLVER}
@@ -523,6 +558,10 @@ def ilp_source(c):
 
 
 def batch_cells(root, batch):
+    if batch.startswith("g10-"):
+        cells = g10_cells(root, batch)
+        if cells is not None:
+            return cells
     if batch.startswith("g9-"):
         cells = g9_cells(root, batch)
         if cells is not None:
@@ -600,10 +639,13 @@ def label(c):
     if c["scenario"] == "SC6SYN":
         return "SC6SYN N=%s L=%s I=%s s=%s g+=%s H=%s" % (o["sequences"], o["length"], o["items"], o["zipf"], o["gmax"],
                                                           o["sensitiveSize"])
-    parts = [c["scenario"], Path(o["dataset"]).stem, "[%s,%s]" % (o["gmin"], o["gmax"]), "sigma=%s" % o["sigma"]]
+    # A planted synthetic name is not a file: its dots belong to the parameters (s1.0, f0.03), so it is kept whole.
+    name = o["dataset"] if o["dataset"].startswith("planted-") else Path(o["dataset"]).stem
+    parts = [c["scenario"], name, "[%s,%s]" % (o["gmin"], o["gmax"]), "sigma=%s" % o["sigma"]]
     for key, name in (("profile", ""), ("patternKind", ""), ("sensitiveSize", "S="), ("r", "r="), ("rs", "rs="),
                       ("sensitiveItems", "items="), ("window", "w="), ("carrying", "k1="),
-                      ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure=")):
+                      ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure="),
+                      ("sensitivePool", "pool=")):
         if key in o:
             value = o[key]
             if key == "methods":
@@ -1179,7 +1221,7 @@ def self_test():
     expected.update({"g9-steps-s1": 54, "g9-steps-s10": 27, "g9-steps-seq1": 54, "g9-syn": 17, "g9-expose-s1": 54,
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
-                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54})
+                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1322,6 +1364,19 @@ def self_test():
           {b for b in BATCHES if GENERATION[b] == "8"} == set(G8_BATCHES))
     check("the g9 batches belong to generation 9 and nothing else does",
           {b for b in BATCHES if GENERATION[b] == "9"} == set(G9_BATCHES))
+    check("the g10 batches belong to generation 10 and nothing else does",
+          {b for b in BATCHES if GENERATION[b] == "10"} == set(G10_BATCHES))
+    rep = batch_cells(REPO, "g10-rep")
+    check("g10-rep: EXPOSE and SC3 at each c and g+, the planted pool, one database name per c",
+          [(r["scenario"], dict(r["options"])["dataset"][-2:], dict(r["options"])["gmax"]) for r in rep]
+          == [(s, "c" + c, g) for g in ("1", "3") for c in REP_COPIES for s in ("EXPOSE", "SC3")]
+          and all(dict(r["options"])["sensitivePool"] == "planted" and dict(r["options"])["sigma"] == "40" for r in rep),
+          str(len(rep)))
+    dele, ctrl = batch_cells(REPO, "g10-del"), batch_cells(REPO, "g9-gaps-g")
+    check("g10-del is g9-gaps-g cell for cell under SC5, without hideGmax and nothing else changed",
+          len(dele) == len(ctrl) == 54 and all(
+              d["scenario"] == "SC5" and d["options"] == [kv for kv in c["options"] if kv[0] != "hideGmax"]
+              and d["heap"] == c["heap"] for d, c in zip(dele, ctrl)), str(len(dele)))
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",

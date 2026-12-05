@@ -68,7 +68,7 @@ public final class Sc3MainComparison implements Scenario {
     public String[] options() {
         return new String[] {"dataset", "format", "gmin", "gmax", "sigma", "maxPatternLength",
                 "epsilon", "setsPerStratum", "sensitiveSize", "seed", "methodSeed", "repeats",
-                "methods", "patternKind", "pareto", "timeLimit", "closure"};
+                "methods", "patternKind", "pareto", "timeLimit", "closure", "sensitivePool"};
     }
 
     @Override
@@ -104,6 +104,17 @@ public final class Sc3MainComparison implements Scenario {
      */
     static void runComparison(String id, ResultSink sink, Cli options, HideProblem.Mode mode, boolean robust,
                               boolean gaps) {
+        runComparison(id, sink, options, mode, robust, gaps, false);
+    }
+
+    /**
+     * As above, and with {@code deletion} (SC5) also the file {@code <id>DEL_<stamp>.csv}: for every method on every
+     * sensitive set, the masked events are deleted instead of masked (the sequences close up), F_sigma is mined again on
+     * the result, and the row gives the hiding failure, Lost and Ghost of the deleted database next to those of the
+     * masked one. Masking never creates a pattern (Ghost is zero by construction); deletion can, once g+ is finite.
+     */
+    static void runComparison(String id, ResultSink sink, Cli options, HideProblem.Mode mode, boolean robust,
+                              boolean gaps, boolean deletion) {
         GapConstraint gap = new GapConstraint(options.getInt("gmin", 0), options.getInt("gmax", 3));
         GapConstraint hideGap = hideGapOf(options.get("hideGmax", ""), gap);
         if (hideGap != gap && mode != HideProblem.Mode.HIDE_DB) {
@@ -160,7 +171,7 @@ public final class Sc3MainComparison implements Scenario {
             throw new IllegalStateException("F_sigma(D) is empty at sigma = " + sigma
                     + "; lower sigma or widen the gap before running SC3");
         }
-        SensitiveSampling.Result sampling = SensitiveSampling.draw(frequent, sensitiveSize,
+        SensitiveSampling.Result sampling = SensitiveSampling.draw(SensitiveSampling.poolOf(options, frequent), sensitiveSize,
                 perStratum, seed, patternKind.equals("repeated"));
         System.out.println(sampling.describe());
         if (sampling.draws().isEmpty()) {
@@ -209,6 +220,12 @@ public final class Sc3MainComparison implements Scenario {
         String[] gapsHeader = {"dataset", "gap", "hide_gap", "sigma", "sensitive_set", "stratum", "method_key", "row",
                 "pattern", "constraint", "mask_count", "lost", "lost_rel", "nonsensitive_before", "sup_no_before",
                 "sup_no_after", "status"};
+        String[] deletionHeader = {"dataset", "gap", "sigma", "sensitive_set", "stratum", "method_key", "mask_count",
+                "hf_masked", "lost_masked", "hf_deleted", "lost_deleted", "ghost_deleted", "frequent_before",
+                "frequent_after_deleted", "nonsensitive_before", "sup_dist_masked", "sup_dist_deleted", "status"};
+        if (deletion && (mode != HideProblem.Mode.HIDE_DB || hideGap != gap)) {
+            throw new IllegalArgumentException("the deletion arm is defined for HIDE-DB under the gap of the run only");
+        }
         // F_sigma under the hiding constraint, for the Lost of SC3GAPS counted there; the context of the run when the
         // two constraints are the same.
         Metrics.Context hideContext = !gaps ? null : hideGap == gap ? context
@@ -222,6 +239,9 @@ public final class Sc3MainComparison implements Scenario {
                      : null;
              CsvWriter gapRows = gaps
                      ? sink.open(ResultSink.Kind.INVARIANT, id + "X", gapsHeader, provenance)
+                     : null;
+             CsvWriter deletionRows = deletion
+                     ? sink.open(ResultSink.Kind.INVARIANT, id + "DEL", deletionHeader, provenance)
                      : null) {
             for (int index = 0; index < draws.size(); index++) {
                 List<Pattern> sensitive = draws.get(index).patterns();
@@ -351,6 +371,19 @@ public final class Sc3MainComparison implements Scenario {
                                     name.trim().toLowerCase(Locale.ROOT), database, sanitization,
                                     hideContext.evaluateMasking(hiding, sanitization), status);
                         }
+                        if (deletionRows != null) {
+                            Metrics.Row del = context.evaluateDeletion(problem, sanitization);
+                            deletionRows.writeRow(describe(options), gap.toString(), Integer.toString(sigma),
+                                    sensitive.toString(), stratum, name.trim().toLowerCase(Locale.ROOT),
+                                    Integer.toString(row.maskCount()), format(row.hidingFailure()),
+                                    Integer.toString(row.lost()), format(del.hidingFailure()),
+                                    Integer.toString(del.lost()), Integer.toString(del.ghost()),
+                                    Integer.toString(row.frequentBefore()), Integer.toString(del.frequentAfter()),
+                                    Integer.toString(row.nonSensitiveBefore()), format(row.supDist()),
+                                    format(del.supDist()), status);
+                            System.out.printf("set %d  %-34s deleted: hf %.4f  lost %4d  ghost %4d%n", index,
+                                    method.name(), del.hidingFailure(), del.lost(), del.ghost());
+                        }
                         System.out.printf("set %d  %-34s |R| %4d  lost %4d (%.4f)  supDist %.4f  %.1f s%s%n",
                                 index, method.name(), row.maskCount(), row.lost(),
                                 row.lostRelative(), row.supDist(), seconds,
@@ -367,6 +400,9 @@ public final class Sc3MainComparison implements Scenario {
             }
             if (gapRows != null) {
                 gapRows.complete();
+            }
+            if (deletionRows != null) {
+                deletionRows.complete();
             }
         }
     }

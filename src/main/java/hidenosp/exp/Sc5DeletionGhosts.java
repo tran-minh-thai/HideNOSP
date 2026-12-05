@@ -1,26 +1,20 @@
 // SPDX-License-Identifier: MIT
 package hidenosp.exp;
 
+import hidenosp.hide.HideProblem;
 import hidenosp.io.ResultSink;
 import hidenosp.util.Cli;
 
 /**
- * SC5: how many ghost patterns deletion creates, swept over g+ in {0, 1, 2, 4,
- * infinity}.
+ * SC5: what deleting the masked events would do, on the cells of the main comparison.
  *
- * <p>This scenario measures one side only. By P5(a) masking never raises sup_NO, so its Ghost count
- * is identically zero and a table of zeros would be a restatement of the lemma, not a measurement;
- * it is not reported as a finding. What is worth measuring is the deletion arm: P5(b)
- * says deletion stops being monotone exactly when g+ is finite, and the size of the effect on real
- * data is not predicted by the lemma.
- *
- * <p>The same phenomenon appears next door: [R27] observed that three classical utility-mining
- * sanitizers produce new itemsets once a periodicity constraint is present. That is the empirical
- * counterpart of P5(b), and the paper cites it rather than claiming the observation as new.
- *
- * <p>TODO(code): implement. For every g+ in the sweep, run the same masking solution, delete the
- * same positions instead of masking them, and count the patterns of F_sigma(D-prime) that were not
- * in F_sigma(D).
+ * <p>Masking never raises sup_NO (P5(a)), so a masked database has no ghost pattern and keeps every sensitive pattern
+ * below sigma. Deletion closes the sequences up, which brings events nearer to one another: once g+ is finite it can
+ * create occurrences (P5(b)), so a pattern absent from F_sigma(D) can become frequent (a ghost) and a hidden sensitive
+ * pattern can become frequent again. The lemma says this can happen, not how often on real data; this scenario measures
+ * it. It runs the comparison of SC3 with the same options, so its main file repeats the masked rows of SC3, and writes
+ * {@code SC5DEL_<stamp>.csv}: per method and sensitive set, hiding failure, Lost and Ghost of the deleted database, with
+ * F_sigma mined again on it, next to the masked values.
  */
 public final class Sc5DeletionGhosts implements Scenario {
 
@@ -31,16 +25,16 @@ public final class Sc5DeletionGhosts implements Scenario {
 
     @Override
     public String title() {
-        return "deletion against masking: ghost patterns as the maximum gap varies";
+        return "deleting the masked events instead of masking them: ghost patterns and hiding failure";
     }
 
     @Override
     public String[] options() {
-        return new String[] {"dataset", "format", "gmin", "sigma", "maxPatternLength", "seed"};
+        return new Sc3MainComparison().options();
     }
 
     @Override
     public void run(ResultSink sink, Cli options) {
-        throw new UnsupportedOperationException("SC5 is not implemented yet");
+        Sc3MainComparison.runComparison(id(), sink, options, HideProblem.Mode.HIDE_DB, false, false, true);
     }
 }

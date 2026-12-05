@@ -167,7 +167,8 @@ public final class Sc9Exposure implements Scenario {
             }
             return out;
         }
-        SensitiveSampling.Result sampling = SensitiveSampling.draw(frequent, options.getInt("sensitiveSize", 1),
+        SensitiveSampling.Result sampling = SensitiveSampling.draw(SensitiveSampling.poolOf(options, frequent),
+                options.getInt("sensitiveSize", 1),
                 options.getInt("setsPerStratum", 4), options.getLong("seed", 2026),
                 options.get("patternKind", "distinct").equals("repeated"));
         System.out.println(sampling.describe());

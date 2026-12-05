@@ -2,11 +2,15 @@
 package hidenosp.exp;
 
 import hidenosp.core.Pattern;
+import hidenosp.io.PlantedGenerator;
+import hidenosp.util.Cli;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -103,6 +107,36 @@ public final class SensitiveSampling {
      * @param perStratum number of distinct sets asked from every stratum
      * @param seed the sampling seed of the protocol; each stratum derives its own generator from it
      */
+    /**
+     * The patterns the sensitive sets are drawn from. Without --sensitivePool (or with "all") every pattern of F_sigma(D),
+     * as in every lot before the repetition sweep. With "planted" the dataset must be a planted synthetic database
+     * ({@link PlantedGenerator}) and the pool is its planted patterns that are frequent, so that the sensitive patterns
+     * carry the planted repetition level.
+     */
+    public static Map<Pattern, Long> poolOf(Cli options, Map<Pattern, Long> frequent) {
+        String pool = options.get("sensitivePool", "all");
+        if (pool.equals("all")) {
+            return frequent;
+        }
+        if (!pool.equals("planted")) {
+            throw new IllegalArgumentException("--sensitivePool is all or planted, got " + pool);
+        }
+        PlantedGenerator.Spec spec = PlantedGenerator.parse(options.get("dataset", ""));
+        if (spec == null) {
+            throw new IllegalArgumentException("--sensitivePool=planted needs a planted dataset, got "
+                    + options.get("dataset", ""));
+        }
+        Set<Pattern> planted = new HashSet<>(PlantedGenerator.patterns(spec));
+        Map<Pattern, Long> out = new LinkedHashMap<>();
+        for (Map.Entry<Pattern, Long> e : frequent.entrySet()) {
+            if (planted.contains(e.getKey())) {
+                out.put(e.getKey(), e.getValue());
+            }
+        }
+        System.out.printf("sensitive pool: %d of the %d planted patterns are in F_sigma(D)%n", out.size(), planted.size());
+        return out;
+    }
+
     public static Result draw(Map<Pattern, Long> frequent, int size, int perStratum, long seed) {
         return draw(frequent, size, perStratum, seed, false);
     }

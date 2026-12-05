@@ -1573,3 +1573,94 @@ A sweep of the repetition ratio on a fixed database (the Zipf exponent does not 
 run later it gets a section of its own before its run.
 
 **Unchanged:** all of sections 1–23.
+
+## 25. Addendum of 2026-12-05 — Ghost after deleting the masked events (lot SC5, after generation 9)
+
+**Decision.** The author decided on 2026-12-05 to measure Ghost after deletion (item of 24.6). This section is written
+before any cell of the lot runs on the measuring machine.
+
+**What was seen before this section.** To check the implementation, one cell was run on the development machine
+(sepsis, g = [0, 3], σ = 300, 5 sensitive sets of one pattern instead of 20, the six methods below; probe file outside the
+repository). Its numbers were read: after deletion, CUT-HIDE had hiding failure 1 on 4 of the 5 sets, Ghost from 0 to 5
+and Lost from 0 to 11; the baselines had Ghost from 0 to 23. Nothing below was chosen from them, and they are not
+reported.
+
+**Implementation.** `Sc5DeletionGhosts` runs the comparison of SC3 with the options of the cell and, per method and
+sensitive set, deletes the masked events (the sequences close up), mines F_σ again on the result under the gap of the
+run, and writes `SC5DEL`: hiding failure, Lost and Ghost of the deleted database next to hiding failure and Lost of the
+masked one. Checked by `DeletionGhostTest` (a hand-worked example and 120 random databases against the definition; three
+planted faults, each caught).
+
+**Cells (batch `g10-del`).** The 54 cells of `g9-gaps-g` with the same options except `hideGmax`: the cells of `sc3-s1`,
+one sensitive pattern, 20 sets per cell where the pool allows, methods CUT-HIDE (greedy and adaptive weight with local
+search), HHA, DBSH, SBSH-r1, SBSH-rmax, ε = 0.5, the time limit 1,800 s per method and set, closure `necessary`. The
+quantities do not depend on the machine.
+
+**Correctness (checks).**
+- `hf_masked` = 0 on every row with an empty status.
+- The main file of SC5 equals the main file of the `g9-gaps-g` cell with the same options, row for row, on every column
+  but the run header (the same draws and the same method runs).
+- For every (cell, set, method), `hf_deleted` equals the share of sensitive patterns whose support after deletion under
+  the gap of the run, in SC3GAPSX of the same `g9-gaps-g` cell, is at least σ (two implementations of the deletion).
+- The number of comparisons is reported with every check; rows with status OT or OOM are excluded and counted per
+  method and dataset.
+
+**Group 3 — Lost (descriptive, no test).** Per method, scope (distinct, repeated) and g⁺:
+- the share of instances with Ghost > 0 after deletion, and the median, upper quartile and maximum of Ghost and of
+  Ghost / |F_σ(D)|;
+- Lost after deletion against Lost with the masks kept: instances with more, equal and fewer lost patterns.
+
+Ghost with the masks kept is zero by construction (P5(a)) and is part of the correctness checks, not a result. The share
+of sensitive patterns frequent again after deletion is reported in group 1 from SC3GAPSX (24.2); SC5 is not a second
+source for it.
+
+**Unchanged:** all of sections 1–24.
+
+## 26. Addendum of 2026-12-05 — the repetition ratio swept on one fixed database (lot g10-rep, after generation 9)
+
+**Decision.** The author decided on 2026-12-05 to sweep the repetition ratio on a fixed database (item of 24.6). The
+Zipf exponent does not control it (probe of 2026-12-04), so the sweep uses a generator that plants it. This section is
+written before any masking method has run on the generated data.
+
+**What was seen before this section.** Properties of the generated data only (development machine, outside the
+repository): for the parameters below, at g⁺ = 1 and 3 and c = 1, 2, 3, 4, 6, all ten planted patterns are in F_σ; their
+measured repetition ratio 1 − sup_seq / sup_NO equals 1 − 1/c for every pattern; |F_σ| moves by at most 2% (g⁺ = 1,
+1,789 to 1,818 patterns) and 6% (g⁺ = 3, 7,176 to 7,570) across c. No masking method was run on these databases.
+
+**Data (generated, declared as such).** `PlantedGenerator` (`planted-N2000-L60-I200-s1.0-K10-f0.03-c{c}`): the Zipf
+background of `zipf-N2000-L60-I200-s1.0`; ten patterns of three distinct items of middle Zipf rank, each planted in its own
+fixed set of 60 sequences (30% of the sequences hold one planted pattern); in each such sequence the pattern is written c
+times, as consecutive events, in c disjoint segments. Only c changes between the five databases. Checked by
+`PlantedGeneratorTest` (exactly c copies per planted sequence, the same sequences and patterns at every c, untouched
+sequences equal to the background; three planted faults, each caught). The role of these databases is to isolate the
+repetition ratio; they are not evidence of performance on real data, and the paper says so.
+
+**Cells (batch `g10-rep`, 20 cells).** c ∈ {1, 2, 3, 4, 6} × g⁺ ∈ {1, 3}, g⁻ = 0, σ = 40, l_max = 4, distinct items, one
+sensitive pattern per set drawn from the planted patterns only (`--sensitivePool=planted`; ten sets per cell, each
+planted pattern once), closure `necessary`, time limit 1,800 s per method and set. Per cell, EXPOSE with the published
+methods (HHA, DBSH, SBSH-r1, SBSH-rmax as written) and the comparison of SC3 with CUT-HIDE (greedy and adaptive weight
+with local search), adapted HHA, DBSH, SBSH-r1, SBSH-rmax, ε = 0.5. The quantities do not depend on the machine.
+
+**Correctness (checks).**
+- On the original databases, every sensitive pattern has sup_NO / sup_seq = c (rows of method `none` of EXPOSE).
+- At c = 1, sup_NO = sup_seq for the planted patterns, so a published method that hides by its own count leaves every
+  sensitive pattern below σ: the exposure share is 0 at c = 1. A non-zero share there is a failed check, not a result.
+- HF = 0 and Ghost = 0 on every SC3 row with an empty status; EXPOSEX `still_seq_frequent` = 0 as in 24.1.
+- Ten sets drawn per cell; rows with status OT or OOM excluded and counted.
+
+**Group 1 — exposure (descriptive).** Per published method, g⁺ and c: the share of the ten sensitive patterns with sup_NO
+after masking ≥ σ, and the threshold curve at c′·σ, c′ ∈ {1, 1.25, 1.5, 2, 3, 4}, as in 24.2. Reported as a curve over
+the measured repetition ratio. Expectation stated before the run: the share does not decrease as c grows.
+
+**Group 2 — number of masks (descriptive).** Per method, g⁺ and c: median and range of |R| / |R|* over the ten sets.
+Expectation: CUT-HIDE at |R|* at every c (one pattern of distinct items), and the ratio of each adapted method not
+decreasing as c grows.
+
+**Group 3 — Lost (descriptive).** Per baseline, g⁺ and c: Lost_rel(baseline) − Lost_rel(CUT-HIDE), median and range, and
+the dominance counts of 24.4 (CUT-HIDE dominates, is dominated, equal, incomparable). Expectation: the difference does not
+decrease as c grows.
+
+The expectations are reported as met or not met per method and g⁺, with the numbers; with ten sets per cell no test is
+run.
+
+**Unchanged:** all of sections 1–25.

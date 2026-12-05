@@ -1,0 +1,65 @@
+# The evaluation group of every number and every table that tools/paper_numbers.py writes.
+# kind: value (a key of "values") or table (a name of "tables"); pattern: a Python regular expression that must match the
+# WHOLE key or name. Every key and every table must be matched by exactly one line; tools/check_groups.py exits 1 otherwise.
+# group: setup (the experimental design: parameters, platform, configuration strata, counts of the design itself),
+#   correctness (the opening paragraph: agreement with exhaustive search, Ghost and HF at zero, excluded instances),
+#   exposure (group 1: sensitive patterns frequent again), masks (group 2: number of masks against the optimum),
+#   lost (group 3: Lost, SupDist, distance to the optimal Lost, stage contributions, robustness),
+#   cost (group 4: time and memory), mixed (a table carrying quantities of two groups; must be split before it enters
+#   the manuscript).
+# quantity: what is measured, in plain words; source: the scenario or analysis the numbers come from.
+kind	pattern	group	quantity	source
+value	params\..*	setup	parameters of the main lot (maximum pattern length, time limit)	SC3
+value	platform\..*	setup	measuring machine, JVM, heap, environment locks	campaign locks, run headers
+value	names\..*	setup	names of the methods a sentence lists	analysis report
+value	sc2\..*	setup	configurations per repetition stratum	SC2
+value	tests\..*	setup	number of test families and tests	analysis report
+value	sentence_checks\..*	setup	checks of the sentences against the files	paper_numbers.py
+value	sc3\.n_rows(\..*)?	setup	rows of the main lot	SC3
+value	sc4\.(n_rows|method_rows|nomask_rows)	setup	rows of the HIDE-SEQ lot	SC4
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(groups|nomask)\..*	setup	locked configuration strata; instances that need no mask	SC3, SC4
+value	sc1\..*	correctness	agreement of the exact program with exhaustive search; Ghost	SC1
+value	sc1gap\..*	correctness	exact program for a positive minimum gap against exhaustive search	SC1GAP
+value	exact\..*	correctness	instances solved exactly	SC1
+value	sc3\.(ghost|status|n_excluded)(\..*)?	correctness	Ghost at zero when the mask symbol is kept; excluded rows	SC3
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.excluded	correctness	excluded instances of a family	SC3, SC4
+value	excluded\..*	correctness	excluded instances of the Lost tests	analysis report
+value	lota\.(distinct|repeated)\.excluded	correctness	excluded instances of the stage comparison	SC3
+value	lotf\..*	exposure	share of sensitive patterns frequent again under a wider recipient gap	SC3 lot F
+value	h3\..*	masks	extra masks of sequence-support methods, |R|/|R|*	SC3
+value	h3r\..*	masks	the same, repeated-item scope	SC3
+value	h4a\..*	masks	masks against CUT-HIDE with several sensitive patterns	SC3
+value	ci\.(h3|h4a|h5a|h6)\..*	masks	confidence intervals of the mask ratios	SC3, SC4
+value	(h5|h5r3|h6)\.(ratio|rstar)\..*	masks	mask ratio to |R|*; rows checked at |R|*	SC3, SC4
+value	lb\..*	masks	ratio to the lower bound LB_U	SC3
+value	opt\..*	masks	greedy and refined masks against the exact optimum	SC3 small instances
+value	cert\..*	masks	instances certified optimal by the lower bound	SC3
+value	diag\..*	masks	follow-up on HIDE-SEQ instances where HHA masks fewer	hha-mask-diagnostic
+value	lotc\.(h4ar|ratio)\..*	masks	mask ratios on the retained BIKE configuration	SC3 lot C
+value	sc3\.equal_count\..*	masks	equal mask counts occur only with one sensitive pattern	SC3
+value	wide\.(distinct|repeated)\.[^.]+\.[^.]+\.(ratio\..*|ours_fewer_masks|ours_more_masks|n)	masks	masks under a wider hiding gap over those of the declared gap	SC3WIDE
+value	wide\.(distinct|repeated)\.[^.]+\.[^.]+\.(lost_rel\..*|lost_rel_change\..*|ours_fewer_lost|ours_more_lost)	lost	Lost under a wider hiding gap	SC3WIDE
+value	h2\..*	lost	Lost at equal masking count	SC3
+value	h2r\..*	lost	the same, repeated-item scope	SC3
+value	h4\..*	lost	Lost with several sensitive patterns	SC3
+value	h4r\..*	lost	the same, repeated-item scope	SC3
+value	noninf\..*	lost	non-inferiority of Lost	SC3 lot D
+value	sens\..*	lost	sensitivity of the Lost tests to the equivalence margin	analysis report
+value	lota\.(distinct|repeated)\.(?!excluded$).*	lost	contribution of each stage (CH-FW, CH-AW, CUT-HIDE, uniform weights)	SC3 lot A
+value	lotb\..*	lost	sensitivity of Lost to the constants (variants)	SC3 lot B
+value	lotc\.(noninf|pairs)\..*	lost	Lost on the retained BIKE configuration	SC3 lot C
+value	lostopt\..*	lost	distance to the optimal Lost	SC3 small instances
+value	seqlost\..*	lost	optimal Lost under HIDE-SEQ	SC4LOST
+value	refine\..*	lost	change of Lost by the refinement	SC3
+value	levels\..*	lost	Lost, SupDist and distance at each method's own solution	SC3
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.(?!excluded$).*	lost	Lost pairs and tests under HIDE-SEQ and a positive minimum gap	SC3, SC4
+value	pairs\..*	lost	instances where CUT-HIDE loses more at equal masks	SC3
+value	several\..*	lost	the three stage keys give the same solution with several patterns	SC3
+value	sc4\.several\..*	lost	the same under HIDE-SEQ	SC4
+value	sc6\..*	cost	time per step, ratio to the baselines, repetitions	SC6
+table	datasets	setup	datasets and their configurations	provenance, SC2
+table	lotf	exposure	share frequent again under a wider recipient gap	SC3 lot F
+table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum)	masks	mask ratios and the exact optimum	SC3, SC4
+table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|rb_raw|sensitivity|seqlost)	lost	Lost comparisons, tests and robustness	SC3, SC4
+table	wide	mixed	masks and Lost under a wider hiding gap in one table	SC3WIDE
+table	timing	cost	time per step	SC6

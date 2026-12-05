@@ -102,8 +102,8 @@ groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
     g9-ilpinst                  ILPINST: small instances cut from the cells of sc3-s1 (|S| = 1 and 5)
     g9-ilpgap                   ILPGAP: the exact optimum of each instance by the CP-SAT program of tools/ilp_gap.py,
                                 600 s per instance; a Python cell that reads the ILPINST file of the same cell.
-                                Window 60 is solved with one sensitive pattern only (--skip), and a further mask
-                                (k = 1, 2) only after a proven optimum at k = 0 (rule of tools/ilp_gap.py)
+                                Every shape is solved; a further mask (k = 1, 2) only after a proven optimum at
+                                k = 0 (rule of tools/ilp_gap.py), and an instance not closed keeps its status and bound
 
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
@@ -255,9 +255,9 @@ SYN_SWEEP = (("sequences", ("1000", "100000")), ("length", ("20", "100", "200"))
 ILP_SETS = "1"                   # the first set of each stratum, as SC6
 ILP_SHAPES = (("window", "15,30,60"), ("carrying", "5,10"), ("without", "5,10"), ("sensitiveSize", "1,5"),
               ("exact", "true"))
-# Window 60 with five sensitive patterns is left out of the solved design: the least Lost there cannot be closed (the
-# lower bound stayed at 0 within 60 s in the probes); the instances are still exported, and their count is reported.
-ILP_SOLVER = (("timeLimit", "600"), ("workers", "8"), ("extra", "0,1,2"), ("skip", "window=60;sensitive_size=5"))
+# Every shape of ILP_SHAPES is solved, window 60 with five sensitive patterns included: it closes in seconds on some
+# datasets and not within the limit on others, and a solve stopped by the limit is reported with its bound.
+ILP_SOLVER = (("timeLimit", "600"), ("workers", "8"), ("extra", "0,1,2"))
 G9_BATCHES = ("g9-steps-s1", "g9-steps-s10", "g9-steps-new", "g9-steps-seq1", "g9-syn",
               "g9-expose-s1", "g9-expose-s5", "g9-expose-s10", "g9-expose-s20", "g9-expose-new", "g9-expose-medical",
               "g9-gaps-g", "g9-gaps-2x", "g9-gaps-4x", "g9-gaps-inf", "g9-seq1-s1", "g9-seq1-s5", "g9-seq1-new",
@@ -657,6 +657,11 @@ def wanted_rule(c):
     return dict(c["options"]).get("closure", EARLIER_RULE)
 
 
+# Options that make a run cover only part of its cell (a filter or a cap on the instances solved): a file carrying one
+# the cell does not name is never the cell's file, although is_done otherwise ignores options the cell leaves out.
+PARTIAL_OPTIONS = ("where", "skip", "limit")
+
+
 def is_done(c, files):
     wanted = dict(c["options"])
     rule = wanted_rule(c)
@@ -671,6 +676,8 @@ def is_done(c, files):
         if rule is not None and options.get(HEADER_RULE, EARLIER_RULE) != rule:
             continue
         if c["scenario"] not in ("SC1", "SC1GAP") and not sc3.same_epsilon(wanted, options):
+            continue
+        if any(k in options and k not in wanted for k in PARTIAL_OPTIONS):
             continue
         same = True
         for key, value in wanted.items():
@@ -943,7 +950,8 @@ def ilpgap_command(root, machine, c, source):
     o = dict(c["options"])
     return [sys.executable, str(root / "tools" / "ilp_gap.py"),
             "--instances=" + Path(source).relative_to(root).as_posix(), "--machine=" + machine,
-            "--timeLimit=" + o["timeLimit"], "--workers=" + o["workers"], "--extra=" + o["extra"], "--skip=" + o["skip"]]
+            "--timeLimit=" + o["timeLimit"], "--workers=" + o["workers"], "--extra=" + o["extra"]] + (
+                ["--skip=" + o["skip"]] if o.get("skip") else [])
 
 
 def real_runner(root, machine, c):
@@ -1352,17 +1360,16 @@ def self_test():
     inst_file = [(Path("results-invariant/ILPINST_x.csv"), "ILPINST", dict(o, machine="XPS",
                                                                            **{HEADER_RULE: "necessary"}), "2026")]
     gap_file = [(Path("results/ILPGAP_x.csv"), "ILPGAP", dict(o, instances="results-invariant/ILPINST_x.csv",
-                                                              timeLimit="600", workers="8", extra="0,1,2",
-                                                              skip="window=60;sensitive_size=5"), "2026")]
+                                                              timeLimit="600", workers="8", extra="0,1,2"), "2026")]
     check("an ILPINST file is done for its cell and not for the ILPGAP cell; the ILPGAP file is",
           is_done(inst[0], inst_file) is not None and is_done(gaps9[0], inst_file) is None
           and is_done(gaps9[0], gap_file) is not None
           and is_done(gaps9[0], [(gap_file[0][0], "ILPGAP", dict(gap_file[0][2], timeLimit="60"), "2026")]) is None
-          and is_done(gaps9[0], [(gap_file[0][0], "ILPGAP", {k: v for k, v in gap_file[0][2].items() if k != "skip"},
-                                  "2026")]) is None)
+          and all(is_done(gaps9[0], [(gap_file[0][0], "ILPGAP", dict(gap_file[0][2], **{k: v}), "2026")]) is None
+                  for k, v in (("skip", "window=60;sensitive_size=5"), ("where", "window=15"), ("limit", "3"))))
     command = ilpgap_command(REPO, "XPS", gaps9[0], REPO / "results-invariant" / "ILPINST_x.csv")
-    check("the ILPGAP command solves window 60 with one sensitive pattern only, k = 0 first",
-          "--skip=window=60;sensitive_size=5" in command and "--extra=0,1,2" in command
+    check("the ILPGAP command solves every shape (no --skip), k = 0 first",
+          not any(a.startswith("--skip") for a in command) and "--extra=0,1,2" in command
           and "--instances=results-invariant/ILPINST_x.csv" in command and "--timeLimit=600" in command)
     medical = batch_cells(REPO, "g9-expose-medical")
     check("the medical scenario hides every pattern of F_sigma with item 75 or 141 on the Foursquare check-ins",

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Self-test of tools/ilp_gap.py: hand-computed supports, the model against a brute force on random small
-instances, and four planted faults that the test must catch.
+instances, the selection of instances (--where, --skip), the rule that solves a k above 0 only after a proven optimum at
+k = 0, the row-width guard of the result file, and seven planted faults that the test must catch.
 
 Run with the Python that has OR-Tools:  python tools/ilp_gap_test.py
 Exit status 0 when every check passes and every planted fault is caught.
@@ -112,6 +113,49 @@ def model_answers(m, inst, extras):
     return r, out
 
 
+def design_checks(m):
+    """(failures, checks) of the instance selection, the k > 0 rule and the row-width guard, against values set here."""
+    rows = [{"window": w, "sensitive_size": h, "carrying": c} for w in ("15", "30", "60") for h in ("1", "5")
+            for c in ("5", "10")]
+    instances = [{"row": r} for r in rows]
+    cases = [
+        # (where, skip, kept, skipped): 12 instances, 2 per (window, sensitive_size).
+        ({}, {}, 12, 0),
+        ({}, {"window": "60", "sensitive_size": "5"}, 10, 2),
+        ({"window": "60"}, {"window": "60", "sensitive_size": "5"}, 2, 2),
+        ({"sensitive_size": "1"}, {"window": "60", "sensitive_size": "5"}, 6, 0),
+        ({}, {"window": "60"}, 8, 4),
+    ]
+    bad = total = 0
+    for where, skip, kept, skipped in cases:
+        total += 1
+        got, n = m.select(instances, where, skip)
+        if (len(got), n) != (kept, skipped) or any(
+                all(i["row"][k] == v for k, v in skip.items()) for i in got if skip):
+            bad += 1
+            print("  selection where %s skip %s: kept %d skipped %d, expected %d and %d"
+                  % (where, skip, len(got), n, kept, skipped))
+    for k, status, expected in ((0, None, True), (1, "OPTIMAL", True), (2, "OPTIMAL", True), (1, "FEASIBLE", False),
+                                (2, "UNKNOWN", False), (1, None, False)):
+        total += 1
+        if m.solve_further(k, status) != expected:
+            bad += 1
+            print("  solve_further(%d, %s) is not %s" % (k, status, expected))
+    for row, ok in ((["a", "b", "c"], True), (["a", "b"], False), (["a", "b", "c", ""], False)):
+        total += 1
+        sink = []
+        writer = m.RowWriter(types.SimpleNamespace(writerow=sink.append), ["x", "y", "z"])
+        try:
+            writer.writerow(row)
+            accepted = True
+        except ValueError:
+            accepted = False
+        if accepted != ok or sink[0] != ["x", "y", "z"]:
+            bad += 1
+            print("  row of %d fields under a header of 3: %s" % (len(row), "accepted" if accepted else "refused"))
+    return bad, total
+
+
 KINDS = {}
 
 
@@ -148,6 +192,10 @@ def main():
     print("hand-computed supports: %d of %d wrong" % (bad, total))
     failures += bad
 
+    bad, total = design_checks(reference)
+    print("instance selection, k > 0 rule, row width: %d of %d wrong" % (bad, total))
+    failures += bad
+
     KINDS.clear()
     bad, compared = compare(reference, reference, instances)
     print("instances compared by kind: %s" % ", ".join("%s: %d" % kv for kv in sorted(KINDS.items())))
@@ -171,6 +219,23 @@ def main():
             "worst = max((sum(1 for a in q if a == item) for item in item_at.values()), default=0)",
             "worst = 0"),
     }
+    design_faults = {
+        "--skip ignored": ("kept = [i for i in chosen if not (skip and all(",
+                           "kept = [i for i in chosen if not (False and all("),
+        "k above 0 solved after a k = 0 not proven optimal": (
+            'return k == 0 or lost0_status == "OPTIMAL"', "return True"),
+        "row width not checked": ("if len(row) != self.width:", "if False:"),
+    }
+    for name, (old, new) in design_faults.items():
+        count = SOURCE.count(old)
+        if count != 1:
+            print("planted fault '%s': the text to replace occurs %d times, expected 1" % (name, count))
+            failures += 1
+            continue
+        bad, total = design_checks(load(SOURCE.replace(old, new), "ilp_gap_fault"))
+        print("planted fault '%s': %s (%d of %d design checks fail)" % (name, "caught" if bad else "NOT CAUGHT", bad,
+                                                                       total))
+        failures += 0 if bad else 1
     for name, (old, new) in faults.items():
         count = SOURCE.count(old)
         if count != 1:

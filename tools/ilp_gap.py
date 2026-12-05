@@ -9,6 +9,12 @@ For every instance it solves, in order:
 The time limit (--timeLimit) is a budget per instance for steps 1 and 2 at k = 0, which share it, and a budget per solve
 for every k above 0. A solve stopped by the limit is written with its status, its best value and its bound.
 
+A k above 0 is solved only when the least Lost at k = 0 was proven optimal: the distance a further mask buys is measured
+from a proven optimum, never from a bound. Otherwise its row says why it was not solved. --extra must then list 0 first.
+
+--skip leaves out the instances of the design that are not solved at all (for the measured runs: window 60 with five
+sensitive patterns, where the least Lost cannot be closed); their number is written into the summary line.
+
 At k = 0 this is the lexicographic optimum (|R| first, then Lost) that the exhaustive search of ILPINST computes on the
 instances it accepts; the tool reports, for each such instance, whether the two agree.
 
@@ -38,7 +44,7 @@ not a measurement). Any other machine writes results/ and refuses a working tree
 
 Usage:
     python tools/ilp_gap.py --instances=results-invariant/ILPINST_....csv --machine=ADMIN-PC \
-        [--timeLimit=600] [--workers=8] [--extra=0,1,2]
+        [--timeLimit=600] [--workers=8] [--extra=0,1,2] [--skip=window=60;sensitive_size=5]
 """
 import argparse
 import csv
@@ -367,6 +373,46 @@ def cpu_name():
 
 # ------------------------------------------------------------------ main
 
+class RowWriter:
+    """A csv writer that writes the header first and refuses any row whose length differs from it."""
+
+    def __init__(self, writer, columns):
+        self.writer, self.width = writer, len(columns)
+        writer.writerow(columns)
+
+    def writerow(self, row):
+        if len(row) != self.width:
+            raise ValueError("row of %d fields under a header of %d: %r" % (len(row), self.width, row[:3]))
+        self.writer.writerow(row)
+
+
+def parse_filter(text):
+    """'a=1;b=2' -> {'a': '1', 'b': '2'}; an empty text gives {}."""
+    out = {}
+    for part in text.split(";") if text else []:
+        if "=" not in part:
+            raise SystemExit("cannot read the filter part %r (expected column=value)" % part)
+        key, value = part.split("=", 1)
+        out[key.strip()] = value.strip()
+    return out
+
+
+def select(instances, where, skip):
+    """(kept, number skipped): keep the instances matching every pair of where and not matching every pair of skip."""
+    for name, wanted in (("--where", where), ("--skip", skip)):
+        unknown = [k for k in wanted if instances and k not in instances[0]["row"]]
+        if unknown:
+            raise SystemExit("%s names columns the instance file does not have: %s" % (name, ", ".join(unknown)))
+    chosen = [i for i in instances if all(i["row"][k] == v for k, v in where.items())]
+    kept = [i for i in chosen if not (skip and all(i["row"][k] == v for k, v in skip.items()))]
+    return kept, len(chosen) - len(kept)
+
+
+def solve_further(k, lost0_status):
+    """Whether the least Lost at |R|* + k is solved, given the status of the solve at k = 0."""
+    return k == 0 or lost0_status == "OPTIMAL"
+
+
 def instances_of(path):
     comments, rows = read_csv(path)
     methods_path = Path(str(path).replace("ILPINST_", "ILPINSTM_"))
@@ -403,6 +449,8 @@ def main(argv):
     ap.add_argument("--limit", type=int, default=0, help="solve only the first N instances (a probe)")
     ap.add_argument("--where", default="", help="keep the instances whose columns hold these values, e.g. "
                     "window=60;carrying=10;sensitive_size=1 (columns of the ILPINST file)")
+    ap.add_argument("--skip", default="", help="leave out the instances whose columns hold all these values, e.g. "
+                    "window=60;sensitive_size=5; their number goes into the summary line")
     args = ap.parse_args(argv)
     from ortools.sat.python import cp_model
     import ortools
@@ -414,13 +462,10 @@ def main(argv):
     if args.machine != "dev" and dirty:
         raise SystemExit("the working tree has %d modified tracked files; commit them before a measured run" % dirty)
     extras = [int(v) for v in args.extra.split(",")]
+    if any(k > 0 for k in extras) and extras[0] != 0:
+        raise SystemExit("--extra=%s: a k above 0 is solved only after k = 0, so 0 must come first" % args.extra)
     comments, instances, methods_path = instances_of(path)
-    if args.where:
-        wanted = dict(part.split("=", 1) for part in args.where.split(";"))
-        unknown = [k for k in wanted if instances and k not in instances[0]["row"]]
-        if unknown:
-            raise SystemExit("--where names columns the instance file does not have: %s" % ", ".join(unknown))
-        instances = [i for i in instances if all(i["row"][k] == v for k, v in wanted.items())]
+    instances, skipped = select(instances, parse_filter(args.where), parse_filter(args.skip))
     if args.limit:
         instances = instances[:args.limit]
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
@@ -441,7 +486,8 @@ def main(argv):
             break
     options = "{%sinstances=%s, timeLimit=%s, workers=%d, extra=%s%s%s}" % (
         source, rel_input, format(args.timeLimit, "g"), args.workers, args.extra,
-        ", where=" + args.where if args.where else "", ", limit=%d" % args.limit if args.limit else "")
+        ", where=" + args.where if args.where else "",
+        (", skip=" + args.skip if args.skip else "") + (", limit=%d" % args.limit if args.limit else ""))
     header_lines = [
         "# run %s_%s_%s_s%d" % (stamp, args.machine, rev, SEED),
         "# host %s" % socket.gethostname(),
@@ -466,11 +512,11 @@ def main(argv):
                "k", "budget", "fixed_not_lost", "lost_status", "lost", "lost_bound", "lost_seconds",
                "lost_evaluated", "hidden_evaluated", "hint", "exact_min_masks", "exact_best_lost", "agrees_with_exact"]
     partial = out_path.with_suffix(".csv.partial")
-    totals = {"instances": 0, "compared": 0, "agree": 0, "support_mismatches": 0, "method_mismatches": 0}
+    totals = {"instances": 0, "compared": 0, "agree": 0, "support_mismatches": 0, "method_mismatches": 0,
+              "skipped": skipped, "not_after_k0": 0}
     with io.open(partial, "w", encoding="utf-8", newline="") as handle:
         handle.write("\n".join(header_lines) + "\n")
-        writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(columns)
+        writer = RowWriter(csv.writer(handle, lineterminator="\n"), columns)
         for inst in instances:
             row = inst["row"]
             totals["instances"] += 1
@@ -493,10 +539,16 @@ def main(argv):
             r_star = int(round(r_obj)) if r_status == "OPTIMAL" else None
             rpart = [r_status, "" if r_obj is None else str(int(round(r_obj))),
                      "" if r_bound is None else str(int(round(r_bound))), "%.3f" % r_time]
+            lost0_status = None
             for k in extras:
+                if r_star is not None and not solve_further(k, lost0_status):
+                    totals["not_after_k0"] += 1
+                    writer.writerow(base + rpart + [str(k), str(r_star + k), "",
+                                                    "not solved: min Lost at |R|* not proven optimal"] + [""] * 9)
+                    continue
                 if r_star is None:
                     writer.writerow(base + rpart + [str(k), "", "", "not solved: min |R| not proven optimal"] +
-                                    [""] * 10)
+                                    [""] * 9)
                     continue
                 budget = r_star + k
                 model, xk, l, fixed = build(inst, cp_model, budget)
@@ -510,6 +562,8 @@ def main(argv):
                 # solve for every further k.
                 limit = max(1.0, args.timeLimit - r_time) if k == 0 else args.timeLimit
                 status, obj, bound, seconds, chosen = solve(model, cp_model, limit, args.workers, hint, xk)
+                if k == 0:
+                    lost0_status = status
                 lost_eval, hidden_eval = "", ""
                 if chosen is not None:
                     hidden, lost = evaluate(inst, chosen)
@@ -528,11 +582,13 @@ def main(argv):
             print("instance %s: |R|* %s (%s, %.1f s)" % (row["instance"], r_star, r_status, r_time), flush=True)
         handle.write("# summary instances %(instances)d; agree with the exhaustive search %(agree)d of %(compared)d "
                      "compared; support mismatches %(support_mismatches)d; method Lost mismatches "
-                     "%(method_mismatches)d\n" % totals)
+                     "%(method_mismatches)d; skipped by design %(skipped)d; k above 0 not solved because the least "
+                     "Lost at k = 0 was not proven optimal %(not_after_k0)d\n" % totals)
     os.replace(partial, out_path)
     print("wrote %s" % out_path.relative_to(ROOT).as_posix())
     print("instances %(instances)d; agree with the exhaustive search %(agree)d of %(compared)d compared; "
-          "support mismatches %(support_mismatches)d; method Lost mismatches %(method_mismatches)d" % totals)
+          "support mismatches %(support_mismatches)d; method Lost mismatches %(method_mismatches)d; skipped by design "
+          "%(skipped)d; k above 0 not solved after a k = 0 not proven optimal %(not_after_k0)d" % totals)
     return 0
 
 

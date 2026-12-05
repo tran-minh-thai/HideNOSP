@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "config" / "experiment_groups.tsv"
+RUNS = ROOT / "config" / "run_groups.tsv"
 NUMBER_FILES = (ROOT / "results-invariant" / "paper_numbers.json", ROOT / "results" / "paper_numbers_timing.json")
 GROUPS = ("setup", "correctness", "exposure", "masks", "lost", "cost", "mixed")
 
@@ -38,6 +39,27 @@ def read_rules(path):
             raise SystemExit("%s: line %d not understood: %r" % (path, n, line))
         rules.append({"kind": f[0], "pattern": re.compile(f[1]), "text": f[1], "group": f[2], "quantity": f[3]})
     return rules
+
+
+def check_runs(path):
+    """Problems of config/run_groups.tsv: a malformed line, an unknown group, a setting name carrying a run code."""
+    problems = []
+    with io.open(path, encoding="utf-8") as handle:
+        lines = [l.rstrip("\r\n") for l in handle if l.strip() and not l.startswith("#")]
+    if lines[0].split("\t") != ["code", "group", "quantity", "setting"]:
+        return ["%s: header %r not understood" % (path.name, lines[0])]
+    seen = set()
+    for n, line in enumerate(lines[1:], 2):
+        f = line.split("\t")
+        if len(f) != 4 or f[1] not in GROUPS[:-1]:
+            problems.append("%s line %d not understood: %r" % (path.name, n, line))
+            continue
+        if re.search(r"\bSC\d|\bH\d|\bG\d\b|\blot [A-G]\b", f[3]):
+            problems.append("%s line %d: the setting name %r carries a run code" % (path.name, n, f[3]))
+        if (f[0], f[1], f[2]) in seen:
+            problems.append("%s line %d: duplicate %r" % (path.name, n, line))
+        seen.add((f[0], f[1], f[2]))
+    return problems
 
 
 def read_keys(paths):
@@ -131,6 +153,17 @@ def self_test():
         print("%-36s %s (exit %d, %d orphans, %d two groups)" % (name, "ok" if ok else "FAILED", code, len(orphans),
                                                                 len(cross)))
         failures += 0 if ok else 1
+    good = ("code\tgroup\tquantity\tsetting\nSC3\tmasks\tratio\tmain comparison\n"
+            "SC4\tlost\tLost\tHIDE-SEQ, r = 2\n")
+    for name, text, want in (("run map as written", good, 0),
+                             ("run map: a setting carrying a run code", good.replace("main comparison", "SC3 batch"), 1),
+                             ("run map: an unknown group", good.replace("\tmasks\t", "\tspeed\t"), 1)):
+        path = work / "runs.tsv"
+        path.write_text(text, encoding="utf-8")
+        got = len(check_runs(path))
+        ok = got == want
+        print("%-36s %s (%d problems)" % (name, "ok" if ok else "FAILED", got))
+        failures += 0 if ok else 1
     print("FAIL" if failures else "PASS")
     return 1 if failures else 0
 
@@ -138,7 +171,11 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
-    return report(read_rules(TABLE), read_keys(NUMBER_FILES), families="--families" in argv)
+    code = report(read_rules(TABLE), read_keys(NUMBER_FILES), families="--families" in argv)
+    problems = check_runs(RUNS)
+    for p in problems:
+        print("RUN MAP " + p)
+    return 1 if code or problems else 0
 
 
 if __name__ == "__main__":

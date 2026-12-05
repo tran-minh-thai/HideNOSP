@@ -1,0 +1,64 @@
+# Run codes (scenario prefixes, hypotheses of config/preregistration.md, revision work packages) -> evaluation group and
+# the descriptive setting name the generated tables print. No run code appears in a generated table: tools that write
+# tables for the manuscript take the names from this file.
+# group: as in config/experiment_groups.tsv (setup, correctness, exposure, masks, lost, cost); a run feeding several
+# groups has one line per group and quantity. setting: the name printed in the manuscript.
+code	group	quantity	setting
+SC1	correctness	agreement of the exact program with exhaustive search	exact program, one pattern, g- = 0
+SC1GAP	correctness	agreement of the exact program with exhaustive search	exact program, positive minimum gap
+DPSTATES	correctness	states of the dynamic program at the cap g+ + 2	dynamic-program state bound
+SC2	setup	configurations per repetition stratum	repetition strata
+SC3	masks	|R| against |R|* and LB_U (H3, H4a)	main comparison
+SC3	lost	Lost at equal masks and on all instances (H2, H2-R, H4b, H4b-R, lot D)	main comparison
+SC3REP	lost	the main comparison on a dataset not used before (lot C)	replication on BIKE
+SC3SENS	lost	sensitivity of Lost to the constants (lot B)	constants of CUT-HIDE
+SC3ROB	exposure	share frequent again under a wider recipient gap (lot F)	wider recipient gap
+SC3WIDE	masks	|R| under a wider hiding gap	hiding under a wider gap
+SC3WIDE	lost	Lost under a wider hiding gap	hiding under a wider gap
+SC3LOST	lost	distance to the optimal Lost	small instances, exact Lost
+SC3CERT	masks	instances certified optimal by the lower bound	certified optimum
+SC4	masks	|R| against |R|* under HIDE-SEQ (H5a)	HIDE-SEQ, r = 2
+SC4	lost	Lost under HIDE-SEQ (H5b)	HIDE-SEQ, r = 2
+SC4R	masks	|R| against |R|* under HIDE-SEQ (lot G)	HIDE-SEQ, r = 3
+SC4R	lost	Lost under HIDE-SEQ (lot G)	HIDE-SEQ, r = 3
+SC4LOST	lost	optimal Lost under HIDE-SEQ	HIDE-SEQ, small instances
+SC6	cost	time per method	running time
+SC6STEPS	cost	time per step and peak heap	time per step
+SC6SYN	cost	time and heap against data size	scaling on synthetic data
+SC6SYNDATA	setup	configuration of the synthetic data	synthetic data
+EXPOSE	exposure	share of sensitive patterns frequent again after the published methods	published sequence-count methods
+EXPOSEX	correctness	the published methods hide by their own count	published methods on their own measure
+SC3GAPS	masks	|R| under [g-, G] over |R| under the declared gap	hiding under the widest gap G
+SC3GAPS	lost	Lost under [g-, G]	hiding under the widest gap G
+SC3GAPSX	correctness	hidden under G stays hidden under every narrower gap	hiding under the widest gap G
+SC3GAPSX	exposure	support after deleting the masked events	deletion of the masked events
+SC4Z	masks	|R| against FPH, DBPH, SSPH	HIDE-SEQ, r = 1, per-sequence methods
+SC4Z	lost	Lost against FPH, DBPH, SSPH	HIDE-SEQ, r = 1, per-sequence methods
+ILPINST	setup	small instances for the integer program	integer-program instances
+ILPGAP	masks	|R| of each method over the exact min |R|, several patterns	exact optimum by integer programming
+ILPGAP	lost	Lost of each method over the exact least Lost; budgets |R|* + 1, |R|* + 2	exact optimum by integer programming
+ILPGAP	cost	solver time	exact optimum by integer programming
+H2	lost	Lost at equal masks, distinct items	main comparison
+H2-R	lost	Lost at equal masks, repeated items	main comparison
+H3	masks	|R| over |R|*, one pattern	main comparison
+H4a	masks	|R| against CUT-HIDE, several patterns	main comparison
+H4a-R	masks	the same, repeated items	main comparison
+H4b	lost	Lost, several patterns	main comparison
+H4b-R	lost	the same, repeated items	main comparison
+H5a	masks	|R| over |R|* under HIDE-SEQ	HIDE-SEQ, r = 2
+H5b	lost	Lost under HIDE-SEQ	HIDE-SEQ, r = 2
+H6	masks	|R| over |R|* with a positive minimum gap	positive minimum gap
+H6	lost	Lost with a positive minimum gap	positive minimum gap
+G1	exposure	the published methods under non-overlapping support	published sequence-count methods
+G2	exposure	support under wider recipient gaps; after deletion	hiding under the widest gap G
+G2	masks	|R| under G	hiding under the widest gap G
+G2	lost	Lost under G	hiding under the widest gap G
+G3	lost	dominance, per dataset, leave one dataset out	main comparison
+G4	cost	time per step, heap, scaling	time per step
+G5	setup	the datasets added in the revision	datasets
+G6	masks	exact min |R| with several patterns	exact optimum by integer programming
+G6	lost	exact least Lost	exact optimum by integer programming
+G7	lost	least Lost at |R|* + k	exact optimum by integer programming
+G8	correctness	Ghost and HF at zero for the per-sequence methods	HIDE-SEQ, r = 1, per-sequence methods
+G8	masks	|R| against FPH, DBPH, SSPH	HIDE-SEQ, r = 1, per-sequence methods
+G8	lost	Lost against FPH, DBPH, SSPH	HIDE-SEQ, r = 1, per-sequence methods

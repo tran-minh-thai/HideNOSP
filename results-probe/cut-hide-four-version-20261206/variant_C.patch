@@ -1,0 +1,27 @@
+diff --git a/src/main/java/hidenosp/hide/AdaptiveCutHide.java b/src/main/java/hidenosp/hide/AdaptiveCutHide.java
+index 2fbdcfbb..61809b68 100644
+--- a/src/main/java/hidenosp/hide/AdaptiveCutHide.java
++++ b/src/main/java/hidenosp/hide/AdaptiveCutHide.java
+@@ -324,7 +324,7 @@ public final class AdaptiveCutHide implements HidingMethod {
+                 candidates.add(q);
+             }
+         }
+-        PrefixTrie trie = fullIndex ? null : new PrefixTrie(candidates);
++        PrefixTrie trie = null;
+         for (int s = 0; s < n; s++) {
+             EventSequence sequence = problem.database().get(s);
+             if (SupportNO.of(p, sequence, problem.gap()) == 0) {
+diff --git a/src/main/java/hidenosp/hide/CutHide.java b/src/main/java/hidenosp/hide/CutHide.java
+index acd7e6f5..6754b13e 100644
+--- a/src/main/java/hidenosp/hide/CutHide.java
++++ b/src/main/java/hidenosp/hide/CutHide.java
+@@ -186,7 +186,8 @@ public final class CutHide implements HidingMethod {
+             return all;
+         }
+         BandFilter f = bandFilter(problem);
+-        boolean[] occurs = f.trie().occurring(sequence, problem.gap());
++        boolean[] occurs = new boolean[f.kept().length];
++        java.util.Arrays.fill(occurs, true);
+         int[] out = new int[f.kept().length];
+         int count = 0;
+         for (int j = 0; j < out.length; j++) {

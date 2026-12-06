@@ -1,0 +1,69 @@
+# cell SC6STEPS msnbc [0,3] sigma=5000 repeated S=1 steps-passes closure=necessary
+# machine ADMIN-PC
+# exit 0 after 1106 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 822e62b6e35e
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6STEPS running time per step of each method and its peak heap, one set per stratum
+# run 20261205-064240-487_ADMIN-PC_822e62b6e35e_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, repeated-item pool 121 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 24 -> 4, p30: 24 -> 4, p50: 24 -> 4, p70: 24 -> 4, p90: 25 -> 4
+mining F_sigma(D): 174 patterns, 11275.2 ms
+p10 cut-hide                         4812.6 ms  peak heap 384.3 MB (sampled) 389.4 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p10 cut-hide-rw                      6007.4 ms  peak heap 465.7 MB (sampled) 480.8 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights]
+p10 cut-hide-rw-ls@passes5           6011.0 ms  peak heap 465.2 MB (sampled) 481.3 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p10 cut-hide-rw-ls@passes10          6043.8 ms  peak heap 455.8 MB (sampled) 469.7 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p10 cut-hide-rw-ls@passes25          6023.3 ms  peak heap 457.1 MB (sampled) 477.9 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p10 cut-hide-rw-ls                   6006.1 ms  peak heap 460.8 MB (sampled) 481.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p10 hha                                50.6 ms  peak heap 51.3 MB (sampled) 55.3 MB (pools)  steps []
+p10 dbsh                               53.0 ms  peak heap 30.3 MB (sampled) 35.1 MB (pools)  steps []
+p10 sbsh-r1                           395.1 ms  peak heap 334.0 MB (sampled) 340.3 MB (pools)  steps []
+p10 sbsh-rmax                         400.5 ms  peak heap 332.4 MB (sampled) 341.6 MB (pools)  steps []
+p30 cut-hide                         4728.6 ms  peak heap 410.5 MB (sampled) 412.3 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 cut-hide-rw                      7595.7 ms  peak heap 487.6 MB (sampled) 498.4 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights]
+p30 cut-hide-rw-ls@passes5           7542.4 ms  peak heap 486.5 MB (sampled) 497.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p30 cut-hide-rw-ls@passes10          7544.3 ms  peak heap 488.3 MB (sampled) 497.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p30 cut-hide-rw-ls@passes25          7302.6 ms  peak heap 486.2 MB (sampled) 502.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p30 cut-hide-rw-ls                   7249.0 ms  peak heap 487.9 MB (sampled) 503.4 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p30 hha                                66.4 ms  peak heap 48.8 MB (sampled) 57.3 MB (pools)  steps []
+p30 dbsh                               60.7 ms  peak heap 69.7 MB (sampled) 81.7 MB (pools)  steps []
+p30 sbsh-r1                           469.6 ms  peak heap 364.1 MB (sampled) 375.2 MB (pools)  steps []
+p30 sbsh-rmax                         459.5 ms  peak heap 369.3 MB (sampled) 376.4 MB (pools)  steps []
+p50 cut-hide                         4749.8 ms  peak heap 376.0 MB (sampled) 382.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p50 cut-hide-rw                      8172.6 ms  peak heap 656.6 MB (sampled) 666.1 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights]
+p50 cut-hide-rw-ls@passes5           8188.3 ms  peak heap 649.9 MB (sampled) 666.2 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p50 cut-hide-rw-ls@passes10          8137.7 ms  peak heap 649.9 MB (sampled) 662.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p50 cut-hide-rw-ls@passes25          8110.3 ms  peak heap 665.2 MB (sampled) 678.8 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p50 cut-hide-rw-ls                   8143.0 ms  peak heap 661.3 MB (sampled) 684.2 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p50 hha                                71.3 ms  peak heap 113.5 MB (sampled) 125.5 MB (pools)  steps []
+p50 dbsh                               63.9 ms  peak heap 149.1 MB (sampled) 161.8 MB (pools)  steps []
+p50 sbsh-r1                          1039.7 ms  peak heap 422.6 MB (sampled) 433.0 MB (pools)  steps []
+p50 sbsh-rmax                        1041.1 ms  peak heap 423.7 MB (sampled) 435.1 MB (pools)  steps []
+p70 cut-hide                         4906.3 ms  peak heap 428.5 MB (sampled) 436.6 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 cut-hide-rw                      9937.8 ms  peak heap 982.5 MB (sampled) 1008.2 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights]
+p70 cut-hide-rw-ls@passes5          10024.0 ms  peak heap 1021.0 MB (sampled) 1025.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p70 cut-hide-rw-ls@passes10         10161.9 ms  peak heap 975.3 MB (sampled) 985.3 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p70 cut-hide-rw-ls@passes25          9999.1 ms  peak heap 924.1 MB (sampled) 964.7 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p70 cut-hide-rw-ls                  10029.7 ms  peak heap 925.9 MB (sampled) 952.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p70 hha                                82.1 ms  peak heap 239.3 MB (sampled) 252.7 MB (pools)  steps []
+p70 dbsh                               68.7 ms  peak heap 240.6 MB (sampled) 248.6 MB (pools)  steps []
+p70 sbsh-r1                          1177.6 ms  peak heap 753.8 MB (sampled) 763.7 MB (pools)  steps []
+p70 sbsh-rmax                        1190.8 ms  peak heap 800.7 MB (sampled) 812.1 MB (pools)  steps []
+p90 cut-hide                         5324.9 ms  peak heap 776.5 MB (sampled) 828.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 cut-hide-rw                     13571.1 ms  peak heap 1371.9 MB (sampled) 1414.9 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights]
+p90 cut-hide-rw-ls@passes5          13642.6 ms  peak heap 1371.0 MB (sampled) 1445.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p90 cut-hide-rw-ls@passes10         13577.4 ms  peak heap 1438.0 MB (sampled) 1514.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p90 cut-hide-rw-ls@passes25         13660.3 ms  peak heap 1369.4 MB (sampled) 1403.7 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p90 cut-hide-rw-ls                  13606.0 ms  peak heap 1366.0 MB (sampled) 1436.0 MB (pools)  steps [weights, exact-curve, allocate, verify, lost-evaluation, index, adaptive-weights, local-search]
+p90 hha                                92.4 ms  peak heap 348.3 MB (sampled) 352.3 MB (pools)  steps []
+p90 dbsh                               75.6 ms  peak heap 304.5 MB (sampled) 308.5 MB (pools)  steps []
+p90 sbsh-r1                          1370.2 ms  peak heap 1158.2 MB (sampled) 1169.1 MB (pools)  steps []
+p90 sbsh-rmax                        1383.8 ms  peak heap 1141.3 MB (sampled) 1156.8 MB (pools)  steps []
+done in 1103.5 s

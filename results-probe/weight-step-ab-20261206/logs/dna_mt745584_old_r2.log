@@ -1,0 +1,21 @@
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [java]
+HIDENOSP_REVISION = cab06c2bb665
+HIDENOSP_CPU = Apple M5
+SC3 main comparison on HIDE-DB: Lost, Ghost, SupDist, |R| and HF against the baselines
+# run 20261206-132357-464_dev_cab06c2bb665_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+sensitive sets: size 1, repeated-item pool 2 candidates, 2 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 0 -> 0, p50: 1 -> 1, p70: 0 -> 0, p90: 1 -> 1
+WARNING: the pool gives 2 distinct sets, not 20; the cell runs with these and the result file header says so. No set is repeated to make up the number.
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R|  314  lost    0 (0.0000)  supDist 0.0090  0.1 s
+set 0  CUT-HIDE adaptive weight (6 iterations) |R|  314  lost    0 (0.0000)  supDist 0.0090  0.2 s
+set 0  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R|  314  lost    0 (0.0000)  supDist 0.0090  0.2 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R|  557  lost    0 (0.0000)  supDist 0.0162  0.0 s
+set 1  CUT-HIDE adaptive weight (6 iterations) |R|  557  lost    0 (0.0000)  supDist 0.0162  0.2 s
+set 1  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R|  557  lost    0 (0.0000)  supDist 0.0162  0.2 s
+done in 1.1 s

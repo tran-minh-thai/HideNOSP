@@ -4,6 +4,9 @@ package hidenosp.exp;
 import hidenosp.core.GapConstraint;
 import hidenosp.core.Pattern;
 import hidenosp.core.SequenceDatabase;
+import hidenosp.baseline.HidingMethod;
+import hidenosp.hide.AdaptiveCutHide;
+import hidenosp.hide.CutHide;
 import hidenosp.hide.HideProblem;
 import hidenosp.hide.Sanitization;
 import hidenosp.io.CsvWriter;
@@ -65,7 +68,8 @@ public final class Sc6Steps implements Scenario {
     @Override
     public String[] options() {
         return new String[] {"dataset", "format", "gmin", "gmax", "sigma", "maxPatternLength", "epsilon",
-            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure", "r"};
+            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure", "r",
+            "weights"};
     }
 
     /** The heap pools whose peaks are summed. */
@@ -138,6 +142,17 @@ public final class Sc6Steps implements Scenario {
         measure(sink, id(), options, database, dataset, options.getInt("sigma", 20), new String[0]);
     }
 
+    /** The reference weight computation of a CUT-HIDE method; any other method is returned as it is. */
+    static HidingMethod weightsInEverySequence(HidingMethod method) {
+        if (method instanceof CutHide cutHide) {
+            return cutHide.withWeightsInEverySequence();
+        }
+        if (method instanceof AdaptiveCutHide adaptive) {
+            return adaptive.withSeparateWeightPass();
+        }
+        return method;
+    }
+
     /**
      * The measurement of one cell on a database already in memory: the dataset column carries {@code label}, the
      * threshold is {@code sigma}, {@code extra} lines go to the header. SC6SYN calls it on generated data.
@@ -155,6 +170,14 @@ public final class Sc6Steps implements Scenario {
         String[] methods = options.get("methods", DEFAULT_METHODS).split(",");
         double timeLimit = options.getDouble("timeLimit", 1800);
         int repeats = options.getInt("repeats", 3);
+        // --weights=holders (default): CUT-HIDE computes position weights only in the sequences that hold the sensitive
+        // pattern, and the adaptive weight reads those of iteration 0 off its own index. --weights=every: the reference
+        // that computes them in every sequence in a pass of their own. Masks and Lost are the same; only the time differs.
+        String weights = options.get("weights", "holders");
+        if (!weights.equals("holders") && !weights.equals("every")) {
+            throw new IllegalArgumentException("--weights is holders or every, got " + weights);
+        }
+        boolean everySequence = weights.equals("every");
         // --r=k: HIDE-SEQ with at most k - 1 occurrences per sequence (the methods of Zhao2025 need r = 1); absent: HIDE-DB.
         int perSequence = options.getInt("r", 0);
         HideProblem.Mode mode = perSequence > 0 ? HideProblem.Mode.HIDE_SEQ : HideProblem.Mode.HIDE_DB;
@@ -215,8 +238,9 @@ public final class Sc6Steps implements Scenario {
                     java.util.function.Supplier<Sanitization> work = () -> Deadline.within(timeLimit, () -> {
                         Metrics.Context context = Metrics.Context.withFrequent(database, gap, maxPatternLength,
                                 sigma, mined);
-                        return Sc3MainComparison.create(key, problem, mined, sigma, epsilon, seed, context)
-                                .run(problem);
+                        HidingMethod method = Sc3MainComparison.create(key, problem, mined, sigma, epsilon, seed,
+                                context);
+                        return (everySequence ? weightsInEverySequence(method) : method).run(problem);
                     });
                     String status = "";
                     List<Run> runs = new ArrayList<>();

@@ -53,6 +53,7 @@ public final class CutHide implements HidingMethod {
     private List<Pattern> nearThreshold = Collections.emptyList();
     private double[] nearThresholdFactor = new double[0];
     private double[][] explicitWeights;
+    private boolean weightsInEverySequence;
 
     public CutHide(CutHideConfig config) {
         this.config = config;
@@ -100,6 +101,18 @@ public final class CutHide implements HidingMethod {
      */
     public CutHide withExplicitWeights(double[][] weights) {
         this.explicitWeights = weights;
+        return this;
+    }
+
+    /**
+     * Computes the position weights in every sequence, as before the weights were restricted to the
+     * sequences that hold the sensitive pattern. The masks, their positions and the weight of the
+     * solution do not change (masks go only to positions of an occurrence of the sensitive pattern,
+     * so the weights of a sequence without one are never read); this reference exists so that the
+     * tests can check that, and so that the cost of the restriction can be measured.
+     */
+    public CutHide withWeightsInEverySequence() {
+        this.weightsInEverySequence = true;
         return this;
     }
 
@@ -161,7 +174,8 @@ public final class CutHide implements HidingMethod {
         for (int s = 0; s < n; s++) {
             EventSequence sequence = problem.database().get(s);
             Nettree nettree = Nettree.build(pattern, sequence, problem.gap());
-            double[] weights = positionWeights(problem, sequence, s);
+            double[] weights = supports[s] == 0 && !weightsInEverySequence
+                    ? new double[sequence.length()] : positionWeights(problem, sequence, s);
             curves.add(CostCurve.build(nettree, weights, config.refineLambda()));
         }
 
@@ -191,7 +205,7 @@ public final class CutHide implements HidingMethod {
         }
         FrontierDp.Order order = config.curves() == CutHideConfig.Curves.FRONTIER_DP_WEIGHT_FIRST
                 ? new FrontierDp.Order(1, 0) : new FrontierDp.Order(0, 1);
-        Solved solved = solveOrdered(problem, pattern, scaledWeights(problem), order);
+        Solved solved = solveOrdered(problem, pattern, scaledWeights(problem, pattern), order);
         for (int s = 0; s < solved.positions().length; s++) {
             if (solved.positions()[s].length == 0) {
                 continue;
@@ -227,7 +241,7 @@ public final class CutHide implements HidingMethod {
         }
         requireNonEmptyBand(problem);
         Pattern pattern = problem.sensitive().get(0);
-        long[][] scaled = scaledWeights(problem);
+        long[][] scaled = scaledWeights(problem, pattern);
         FrontierDp.Curve[] fewest = curves(problem, pattern, scaled, new FrontierDp.Order(0, 1), null);
         FrontierDp.Curve[] lightest = curves(problem, pattern, scaled, new FrontierDp.Order(1, 0), null);
         // A sequence whose two extreme curves agree at every target has, at every target, one
@@ -292,21 +306,31 @@ public final class CutHide implements HidingMethod {
         between(problem, pattern, scaled, fixed, y, y2, out);
     }
 
-    /** The position weights of every sequence, in the scaled unit of {@link CostCurve#SCALE}. */
-    private long[][] scaledWeights(HideProblem problem) {
+    /**
+     * The position weights of every sequence, in the scaled unit of {@link CostCurve#SCALE}. Only the
+     * sequences that hold an occurrence of {@code pattern} get computed weights: a mask goes only to a
+     * position of an occurrence of the sensitive pattern, so the weights of any other sequence are
+     * never read, and they are left at zero (the exact curve of such a sequence has sup_NO = 0 and no
+     * mask whatever its weights). {@link #withWeightsInEverySequence} computes them everywhere.
+     */
+    private long[][] scaledWeights(HideProblem problem, Pattern pattern) {
         PhaseClock.enter("weights");
         try {
-            return scaledWeightsTimed(problem);
+            return scaledWeightsTimed(problem, pattern);
         } finally {
             PhaseClock.exit();
         }
     }
 
-    private long[][] scaledWeightsTimed(HideProblem problem) {
+    private long[][] scaledWeightsTimed(HideProblem problem, Pattern pattern) {
         int n = problem.database().size();
         long[][] scaled = new long[n][];
         for (int s = 0; s < n; s++) {
             EventSequence sequence = problem.database().get(s);
+            if (!weightsInEverySequence && SupportNO.of(pattern, sequence, problem.gap()) == 0) {
+                scaled[s] = new long[sequence.length()];
+                continue;
+            }
             double[] weights = positionWeights(problem, sequence, s);
             scaled[s] = new long[weights.length];
             for (int i = 0; i < weights.length; i++) {

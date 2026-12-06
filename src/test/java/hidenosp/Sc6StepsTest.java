@@ -153,6 +153,37 @@ class Sc6StepsTest {
         assertTrue(!PhaseClock.enabled());
     }
 
+    @Test
+    @DisplayName("--weights=every (weights in every sequence, separate pass) gives the masks and Lost of the default")
+    void weightPassOptionChangesNoCount() throws IOException {
+        Path data = data();
+        List<String> common = new ArrayList<>(List.of("--dataset=" + data, "--format=PLAIN", "--sigma=25",
+                "--gmin=0", "--gmax=2", "--maxPatternLength=3", "--setsPerStratum=1", "--seed=2026",
+                "--patternKind=distinct", "--sensitiveSize=1", "--repeats=1",
+                "--methods=cut-hide,cut-hide-rw,cut-hide-rw-ls,hha"));
+        Map<String, String> counts = new HashMap<>();
+        for (Map<String, String> r : run(new Sc6Steps(), common, "TESTBOX", "results")) {
+            if (r.get("step").equals("other")) {
+                counts.put(r.get("sensitive_set") + "|" + r.get("method_key"), r.get("mask_count") + "/" + r.get("lost"));
+            }
+        }
+        List<String> every = new ArrayList<>(common);
+        every.add("--weights=every");
+        int compared = 0;
+        for (Map<String, String> r : run(new Sc6Steps(), every, "TESTBOX", "results")) {
+            if (r.get("step").equals("other")) {
+                String key = r.get("sensitive_set") + "|" + r.get("method_key");
+                assertEquals(counts.get(key), r.get("mask_count") + "/" + r.get("lost"), key);
+                compared++;
+            }
+        }
+        assertTrue(compared >= 4, "compared " + compared);
+        List<String> wrong = new ArrayList<>(common);
+        wrong.add("--weights=some");
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> run(new Sc6Steps(), wrong, "TESTBOX", "results"));
+    }
+
     private static void spin(long millis) {
         long end = System.nanoTime() + millis * 1_000_000L;
         while (System.nanoTime() < end) {

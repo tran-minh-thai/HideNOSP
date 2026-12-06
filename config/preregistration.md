@@ -1664,3 +1664,54 @@ The expectations are reported as met or not met per method and g⁺, with the nu
 run.
 
 **Unchanged:** all of sections 1–25.
+
+## 27. Addendum of 2026-12-06 — the weight step of CUT-HIDE restricted to the sequences that hold the sensitive pattern (lot g10-steps, after generation 9)
+
+**What was seen before this section.** On 2026-12-06 the timed files of generation 9 then on the campaign branch were
+fetched to the development machine and read: 108 SC6STEPS files of `g9-steps-s1`, `g9-steps-s10` and `g9-steps-new`
+(the first 21 of its 28 cells). The share of each step in the time of CUT-HIDE was computed from them, and
+`tools/holder_share.py` measured, per sensitive set with one pattern (333 sets), the share of the events held by the
+sequences that contain an occurrence of the sensitive pattern. The decision below follows from those two numbers; they
+are disclosed here and are not results of this lot.
+
+**What changed in the code.** Two changes, neither of which changes an output:
+- `CutHide` computes the position weights only in the sequences that hold an occurrence of the sensitive pattern. A mask
+  goes only to a position of such an occurrence, so the weights of any other sequence are never read.
+- `AdaptiveCutHide` reads the weights of iteration 0 off the vital positions it indexes anyway (every watched pattern,
+  in every sequence that holds the sensitive pattern; B_eps is a subset of the watched patterns), summed in the order of
+  B_eps, instead of computing them in a pass of their own.
+The reference computation stays available (`--weights=every` of SC6STEPS and SC6SYN). Checks:
+- `WeightRestrictionTest`: 150 random databases for CUT-HIDE (both curve types and the Pareto front) and 120 for the
+  adaptive weight (60 with local search), each with a sequence that does not hold the sensitive pattern. The masked
+  positions, the Pareto vertices, Lost per iteration and the chosen iteration are equal, element by element. The weights
+  decide the solution in 116 and 92 of them (it differs from the uniform-weight one), so the comparison is not empty.
+  Three planted faults (a holding sequence skipped, the first or the last pattern of B_eps left out) are each caught.
+- SC3 on real cells with the code before (commit cab06c2b) and after the change, compared row by row with
+  `tools/compare_invariant.py`: sepsis σ = 300, road_fines σ = 100 and msnbc σ = 5000, g = [0, 1], repeated items,
+  20 sets, CUT-HIDE greedy, adaptive weight, adaptive weight with local search: 60 of 60 rows identical in each. The six
+  files are in `results-probe/` (stamp cab06c2bb665 for the code before, cab06c2bb665-dirty for the code after).
+
+**Consequence.** The timed rows of CUT-HIDE with one sensitive pattern in generation 9 measure the earlier code.
+Several sensitive patterns go through the greedy for several patterns, which is unchanged, so the rows of
+`g9-steps-s10` and the cells of `g9-syn` with more than one sensitive pattern stay. Every count of generation 9 (masks,
+Lost, and every machine-independent file) stays.
+
+**Cells (batch `g10-steps`, 125 cells).** Every timed cell of generation 9 with one sensitive pattern, with its options
+as there and `--weights=holders` added: the 54 cells of `g9-steps-s1`, the 16 cells of `g9-steps-new` with one sensitive
+pattern, the 54 cells of `g9-steps-seq1` (HIDE-SEQ with r = 1) and the one cell of `g9-syn` with one sensitive pattern.
+Each cell runs again whole, every method included, so that the methods compared in a cell are timed in one session; the
+other methods take a small part of the time of a cell. Runs first in generation 10, before the machine-independent lots.
+
+**Correctness (checks).** `tools/compare_step_counts.py`: on every set and method, mask_count and lost of the g10-steps
+rows equal those of the generation 9 rows of the same cell, exactly; the number of keys compared is reported.
+
+**Group 4 — cost (descriptive).** The analyses of 24.5 for one sensitive pattern read the g10-steps files; for several
+sensitive patterns they read generation 9. Expectation stated before the run: the share of the weight step in the time
+of CUT-HIDE falls most where the sequences that hold the sensitive pattern carry a small share of the events. From the
+step shares and holder shares of generation 9, under the assumption that the weight step costs in proportion to the
+events it visits, the time of CUT-HIDE with the adaptive weight and local search falls by a factor of about 1.2 at the
+median over the sets, about 4.8 on road_fines, 3.1 on hospital_billing and 1.0 on the genome (dna). The second change
+saves more where the index is large. Reported as met or not, per dataset, with the numbers; the comparison with
+generation 9 crosses two sessions and is descriptive only.
+
+**Unchanged:** all of sections 1–26.

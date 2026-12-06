@@ -78,6 +78,7 @@ public final class AdaptiveCutHide implements HidingMethod {
     private int searchReceivers = -1;
     private double tauDivisor = DEFAULT_TAU_DIVISOR;
     private MaskLocalSearch.Result searchResult;
+    private boolean separateWeightPass;
 
     /**
      * @param band B_eps and its factors 1 / m_Q, exactly as given to the standard CUT-HIDE
@@ -132,6 +133,19 @@ public final class AdaptiveCutHide implements HidingMethod {
         return this;
     }
 
+    /**
+     * Computes the weights of iteration 0 as the standard CUT-HIDE does on its own: a pass of their
+     * own over B_eps in every sequence. By default they are read off the vital positions that this
+     * method indexes anyway (every watched pattern, in every sequence that holds the sensitive
+     * pattern; B_eps is a subset of the watched patterns), summed in the order of B_eps, so the
+     * doubles, and hence every solution, are the same. This reference exists so that the tests can
+     * check that, and so that the cost of the shared pass can be measured.
+     */
+    public AdaptiveCutHide withSeparateWeightPass() {
+        this.separateWeightPass = true;
+        return this;
+    }
+
     @Override
     public String name() {
         return "CUT-HIDE adaptive weight (" + iterations + " iterations"
@@ -179,38 +193,27 @@ public final class AdaptiveCutHide implements HidingMethod {
         lostPerIteration = new int[iterations];
         searchResult = null;
 
-        Sanitization best = CutHide.forBand(CutHideConfig.standard(), band, bandFactor).run(problem);
+        boolean indexed = iterations > 1 || searchPasses > 0;
+        List<Map<Pattern, int[]>> vital = new ArrayList<>(n);
+        Map<Integer, Map<Pattern, int[]>> vitalBySequence = new LinkedHashMap<>();
+        if (indexed) {
+            index(problem, p, vital, vitalBySequence);
+        }
+        boolean shared = indexed && !separateWeightPass && !band.isEmpty() && watched.keySet().containsAll(band);
+        CutHide first = CutHide.forBand(CutHideConfig.standard(), band, bandFactor);
+        if (shared) {
+            first.withExplicitWeights(bandWeights(problem, vital));
+        } else if (separateWeightPass) {
+            first.withWeightsInEverySequence();
+        }
+        Sanitization best = first.run(problem);
         Map<Pattern, Long> drop = timedDrops(best);
         int bestLost = lost(drop);
         lostPerIteration[0] = bestLost;
         chosen = 0;
-        if (iterations == 1 && searchPasses < 0) {
+        if (!indexed) {
             return best.method(name());
         }
-
-        // Vital positions of every watched pattern in every sequence that carries P: masks go
-        // nowhere else, so no other position needs a weight.
-        List<Map<Pattern, int[]>> vital = new ArrayList<>(n);
-        Map<Integer, Map<Pattern, int[]>> vitalBySequence = new LinkedHashMap<>();
-        PhaseClock.enter("index");
-        for (int s = 0; s < n; s++) {
-            EventSequence sequence = problem.database().get(s);
-            if (SupportNO.of(p, sequence, problem.gap()) == 0) {
-                vital.add(null);
-                continue;
-            }
-            NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
-            Map<Pattern, int[]> here = new LinkedHashMap<>();
-            for (Pattern q : watched.keySet()) {
-                int id = index.add(q, false);
-                if (index.supNO(id) > 0) {
-                    here.put(q, index.vitalPositions(id));
-                }
-            }
-            vital.add(here);
-            vitalBySequence.put(s, here);
-        }
-        PhaseClock.exit();
 
         for (int k = 1; k < iterations; k++) {
             PhaseClock.enter("adaptive-weights");
@@ -289,6 +292,67 @@ public final class AdaptiveCutHide implements HidingMethod {
                     + "; |R| " + searched.maskCount() + " against " + best.maskCount());
         }
         return searched.method(name());
+    }
+
+    /**
+     * The vital positions of every watched pattern in every sequence that carries P: masks go nowhere
+     * else, so no other position needs a weight. {@code vital} gets null for a sequence without P.
+     */
+    private void index(HideProblem problem, Pattern p, List<Map<Pattern, int[]>> vital,
+                       Map<Integer, Map<Pattern, int[]>> vitalBySequence) {
+        int n = problem.database().size();
+        PhaseClock.enter("index");
+        for (int s = 0; s < n; s++) {
+            EventSequence sequence = problem.database().get(s);
+            if (SupportNO.of(p, sequence, problem.gap()) == 0) {
+                vital.add(null);
+                continue;
+            }
+            NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
+            Map<Pattern, int[]> here = new LinkedHashMap<>();
+            for (Pattern q : watched.keySet()) {
+                int id = index.add(q, false);
+                if (index.supNO(id) > 0) {
+                    here.put(q, index.vitalPositions(id));
+                }
+            }
+            vital.add(here);
+            vitalBySequence.put(s, here);
+        }
+        PhaseClock.exit();
+    }
+
+    /**
+     * The weights of iteration 0, w(i) = sum of 1 / m_Q over the patterns Q of B_eps for which i is
+     * vital, read off the indexed vital positions. The sum runs over B_eps in its own order and skips
+     * a zero factor, as {@link NettreeCutIndex#positionWeights} does, so the doubles are equal to
+     * those of a separate pass. A sequence without P keeps weight zero: it gets no mask.
+     */
+    private double[][] bandWeights(HideProblem problem, List<Map<Pattern, int[]>> vital) {
+        PhaseClock.enter("weights");
+        try {
+            int n = problem.database().size();
+            double[][] weights = new double[n][];
+            for (int s = 0; s < n; s++) {
+                weights[s] = new double[problem.database().get(s).length()];
+                Map<Pattern, int[]> here = vital.get(s);
+                if (here == null) {
+                    continue;
+                }
+                for (int k = 0; k < band.size(); k++) {
+                    int[] positions = here.get(band.get(k));
+                    if (positions == null || bandFactor[k] == 0) {
+                        continue;
+                    }
+                    for (int position : positions) {
+                        weights[s][position] += bandFactor[k];
+                    }
+                }
+            }
+            return weights;
+        } finally {
+            PhaseClock.exit();
+        }
     }
 
     /** The patterns of {@code watched} whose support falls below sigma under these drops. */

@@ -105,7 +105,11 @@ groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
                                 Every shape is solved; a further mask (k = 1, 2) only after a proven optimum at
                                 k = 0 (rule of tools/ilp_gap.py), and an instance not closed keeps its status and bound
 
-Generation 10 (preregistration section 25), after generation 9 on the same machine:
+Generation 10 (preregistration sections 25 to 27), after generation 9 on the same machine:
+
+    g10-steps                   the timed cells of g9-steps-s1, g9-steps-new, g9-steps-seq1 and g9-syn with one
+                                sensitive pattern, again, with --weights=holders: the weight step of CUT-HIDE computed
+                                only in the sequences that hold the sensitive pattern (preregistration section 27)
 
     g10-rep                     the repetition sweep (preregistration section 26): planted synthetic databases,
                                 c = 1, 2, 3, 4, 6 copies per sequence, g+ = 1 and 3; EXPOSE and SC3 on the planted
@@ -274,7 +278,12 @@ NEW_TABLE_BATCHES = ("g9-steps-new", "g9-expose-new", "g9-seq1-new")
 BATCHES = BATCHES + G9_BATCHES
 GENERATION.update({b: "9" for b in G9_BATCHES})
 # Generation 10 (preregistration section 25): lots decided after generation 9 had started.
-G10_BATCHES = ("g10-rep", "g10-del")
+G10_BATCHES = ("g10-steps", "g10-rep", "g10-del")
+# g10-steps: the timed cells of generation 9 whose CUT-HIDE runs went through the weight step that generation 10
+# restricts to the sequences holding the sensitive pattern (one sensitive pattern; several go through the greedy for
+# several patterns, which is unchanged). Run again whole, every method, so that all methods of a cell share a session.
+STEP_RETIMED = ("g9-steps-s1", "g9-steps-new", "g9-steps-seq1", "g9-syn")
+WEIGHT_OPTION = ("weights", "holders")
 REP_COPIES = ("1", "2", "3", "4", "6")
 REP_DATASET = "planted-N2000-L60-I200-s1.0-K10-f0.03-c%s"
 BATCHES = BATCHES + G10_BATCHES
@@ -532,6 +541,9 @@ def g9_cells(root, batch):
 
 def g10_cells(root, batch):
     """The cells of generation 10 (preregistration section 25), or None for a batch of another generation."""
+    if batch == "g10-steps":
+        return [dict(c, options=c["options"] + [WEIGHT_OPTION]) for b in STEP_RETIMED for c in g9_cells(root, b)
+                if dict(c["options"]).get("sensitiveSize") == "1"]
     if batch == "g10-rep":
         out = []
         for g in ("1", "3"):
@@ -638,14 +650,15 @@ def label(c):
         return "%s trials=%s" % (c["scenario"], o["trials"])
     if c["scenario"] == "SC6SYN":
         return "SC6SYN N=%s L=%s I=%s s=%s g+=%s H=%s" % (o["sequences"], o["length"], o["items"], o["zipf"], o["gmax"],
-                                                          o["sensitiveSize"])
+                                                          o["sensitiveSize"]) + (
+            " weights=" + o["weights"] if "weights" in o else "")
     # A planted synthetic name is not a file: its dots belong to the parameters (s1.0, f0.03), so it is kept whole.
     name = o["dataset"] if o["dataset"].startswith("planted-") else Path(o["dataset"]).stem
     parts = [c["scenario"], name, "[%s,%s]" % (o["gmin"], o["gmax"]), "sigma=%s" % o["sigma"]]
     for key, name in (("profile", ""), ("patternKind", ""), ("sensitiveSize", "S="), ("r", "r="), ("rs", "rs="),
                       ("sensitiveItems", "items="), ("window", "w="), ("carrying", "k1="),
                       ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure="),
-                      ("sensitivePool", "pool=")):
+                      ("sensitivePool", "pool="), ("weights", "weights=")):
         if key in o:
             value = o[key]
             if key == "methods":
@@ -702,6 +715,8 @@ def wanted_rule(c):
 # Options that make a run cover only part of its cell (a filter or a cap on the instances solved): a file carrying one
 # the cell does not name is never the cell's file, although is_done otherwise ignores options the cell leaves out.
 PARTIAL_OPTIONS = ("where", "skip", "limit")
+# Options that name a variant of the code: a file run with one never counts as a cell that does not ask for it.
+VARIANT_OPTIONS = ("weights",)
 
 
 def is_done(c, files):
@@ -719,7 +734,7 @@ def is_done(c, files):
             continue
         if c["scenario"] not in ("SC1", "SC1GAP") and not sc3.same_epsilon(wanted, options):
             continue
-        if any(k in options and k not in wanted for k in PARTIAL_OPTIONS):
+        if any(k in options and k not in wanted for k in PARTIAL_OPTIONS + VARIANT_OPTIONS):
             continue
         same = True
         for key, value in wanted.items():
@@ -1221,7 +1236,8 @@ def self_test():
     expected.update({"g9-steps-s1": 54, "g9-steps-s10": 27, "g9-steps-seq1": 54, "g9-syn": 17, "g9-expose-s1": 54,
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
-                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20})
+                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20,
+                     "g10-steps": 125})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1377,6 +1393,19 @@ def self_test():
           len(dele) == len(ctrl) == 54 and all(
               d["scenario"] == "SC5" and d["options"] == [kv for kv in c["options"] if kv[0] != "hideGmax"]
               and d["heap"] == c["heap"] for d, c in zip(dele, ctrl)), str(len(dele)))
+    retimed = batch_cells(REPO, "g10-steps")
+    sources = [c for b in STEP_RETIMED for c in batch_cells(REPO, b) if dict(c["options"]).get("sensitiveSize") == "1"]
+    check("g10-steps is every timed g9 cell with one sensitive pattern, with --weights=holders added and nothing else",
+          len(retimed) == len(sources) == 125 and all(
+              r["scenario"] == s["scenario"] and r["options"] == s["options"] + [WEIGHT_OPTION] and r["heap"] == s["heap"]
+              for r, s in zip(retimed, sources)), str(len(retimed)))
+    old_file = [(Path("SC6STEPS_x.csv"), "SC6STEPS", dict(dict(sources[0]["options"]), **{HEADER_RULE: "necessary"}),
+                 "2026")]
+    new_file = [(Path("SC6STEPS_y.csv"), "SC6STEPS", dict(dict(retimed[0]["options"]), **{HEADER_RULE: "necessary"}),
+                 "2026")]
+    check("a g9 timed file does not count as its g10-steps cell, and a g10-steps file does not count as the g9 cell",
+          is_done(sources[0], old_file) is not None and is_done(retimed[0], old_file) is None
+          and is_done(retimed[0], new_file) is not None and is_done(sources[0], new_file) is None)
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",

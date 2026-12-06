@@ -50,7 +50,8 @@ public final class Sc6Synthetic implements Scenario {
     @Override
     public String[] options() {
         return new String[] {"sequences", "length", "items", "zipf", "gmax", "maxPatternLength", "epsilon",
-            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure"};
+            "setsPerStratum", "sensitiveSize", "seed", "patternKind", "methods", "timeLimit", "repeats", "closure",
+            "weights"};
     }
 
     /**

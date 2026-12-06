@@ -34,6 +34,6 @@ Notes.
   it enters the manuscript.
 - Files of EXPOSE, SC3GAPS, SC4Z and ILPINST do not depend on the machine; files of SC6STEPS, SC6SYN and ILPGAP do
   (time, heap, solver time) and count only from the measuring machine.
-- Group 4 with one sensitive pattern reads the SC6STEPS and SC6SYN files of batch `g10-steps` (generation 10,
-  preregistration section 27): the weight step of CUT-HIDE restricted to the sequences that hold the sensitive pattern,
-  same masks and Lost. With several sensitive patterns it reads generation 9.
+- Group 4 reads the SC6STEPS and SC6SYN files of batch `g10-steps` and the SC6 files of batch `g10-sc6`
+  (generation 10, preregistration sections 27 and 28): CUT-HIDE with the shortcuts of those sections, same masks and
+  Lost. Every earlier timed file of these scenarios is in `results/superseded/g10-cut-hide-retimed/` and is not read.

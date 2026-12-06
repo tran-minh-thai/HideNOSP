@@ -107,9 +107,10 @@ groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
 
 Generation 10 (preregistration sections 25 to 27), after generation 9 on the same machine:
 
-    g10-steps                   the timed cells of g9-steps-s1, g9-steps-new, g9-steps-seq1 and g9-syn with one
-                                sensitive pattern, again, with --weights=holders: the weight step of CUT-HIDE computed
-                                only in the sequences that hold the sensitive pattern (preregistration section 27)
+    g10-steps                   every timed cell of g9-steps-s1, g9-steps-s10, g9-steps-new, g9-steps-seq1 and g9-syn,
+                                again, with --weights=holders: CUT-HIDE as changed in preregistration sections 27 and
+                                28 (same masks and Lost, less work); the g9 files are in results/superseded/
+    g10-sc6                     the cells of g4-sc6 (SC6) again, for the same reason
 
     g10-rep                     the repetition sweep (preregistration section 26): planted synthetic databases,
                                 c = 1, 2, 3, 4, 6 copies per sequence, g+ = 1 and 3; EXPOSE and SC3 on the planted
@@ -278,16 +279,22 @@ NEW_TABLE_BATCHES = ("g9-steps-new", "g9-expose-new", "g9-seq1-new")
 BATCHES = BATCHES + G9_BATCHES
 GENERATION.update({b: "9" for b in G9_BATCHES})
 # Generation 10 (preregistration section 25): lots decided after generation 9 had started.
-G10_BATCHES = ("g10-steps", "g10-rep", "g10-del")
-# g10-steps: the timed cells of generation 9 whose CUT-HIDE runs went through the weight step that generation 10
-# restricts to the sequences holding the sensitive pattern (one sensitive pattern; several go through the greedy for
-# several patterns, which is unchanged). Run again whole, every method, so that all methods of a cell share a session.
-STEP_RETIMED = ("g9-steps-s1", "g9-steps-new", "g9-steps-seq1", "g9-syn")
+G10_BATCHES = ("g10-steps", "g10-sc6", "g10-rep", "g10-del")
+# g10-steps: every timed cell of generation 9 (SC6STEPS and SC6SYN), with one or several sensitive patterns. The code of
+# CUT-HIDE changed after they were measured (preregistration sections 27 and 28: the weight step restricted to the
+# sequences holding the sensitive pattern, iteration 0 of the adaptive weight read off its index, and the band and
+# watched patterns that cannot weigh on a maskable position left out of the index), so their times no longer describe
+# the code. Run again whole, every method, so that all methods of a cell share a session. The g9 files moved to
+# results/superseded/g10-cut-hide-retimed/.
+# g10-sc6: the cells of g4-sc6 (SC6, the earlier timing table), again for the same reason; the g4-sc6 and g8-sc6 files
+# moved to the same folder.
+STEP_RETIMED = ("g9-steps-s1", "g9-steps-s10", "g9-steps-new", "g9-steps-seq1", "g9-syn")
 WEIGHT_OPTION = ("weights", "holders")
 REP_COPIES = ("1", "2", "3", "4", "6")
 REP_DATASET = "planted-N2000-L60-I200-s1.0-K10-f0.03-c%s"
 BATCHES = BATCHES + G10_BATCHES
 GENERATION.update({b: "10" for b in G10_BATCHES})
+RERUNS["g10-sc6"] = "g4-sc6"
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -542,8 +549,9 @@ def g9_cells(root, batch):
 def g10_cells(root, batch):
     """The cells of generation 10 (preregistration section 25), or None for a batch of another generation."""
     if batch == "g10-steps":
-        return [dict(c, options=c["options"] + [WEIGHT_OPTION]) for b in STEP_RETIMED for c in g9_cells(root, b)
-                if dict(c["options"]).get("sensitiveSize") == "1"]
+        return [dict(c, options=c["options"] + [WEIGHT_OPTION]) for b in STEP_RETIMED for c in g9_cells(root, b)]
+    if batch == "g10-sc6":
+        return batch_cells(root, "g4-sc6")
     if batch == "g10-rep":
         out = []
         for g in ("1", "3"):
@@ -1237,7 +1245,7 @@ def self_test():
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
                      "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20,
-                     "g10-steps": 125})
+                     "g10-steps": 180, "g10-sc6": 81})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1394,9 +1402,9 @@ def self_test():
               d["scenario"] == "SC5" and d["options"] == [kv for kv in c["options"] if kv[0] != "hideGmax"]
               and d["heap"] == c["heap"] for d, c in zip(dele, ctrl)), str(len(dele)))
     retimed = batch_cells(REPO, "g10-steps")
-    sources = [c for b in STEP_RETIMED for c in batch_cells(REPO, b) if dict(c["options"]).get("sensitiveSize") == "1"]
-    check("g10-steps is every timed g9 cell with one sensitive pattern, with --weights=holders added and nothing else",
-          len(retimed) == len(sources) == 125 and all(
+    sources = [c for b in STEP_RETIMED for c in batch_cells(REPO, b)]
+    check("g10-steps is every timed g9 cell (SC6STEPS and SC6SYN), with --weights=holders added and nothing else",
+          len(retimed) == len(sources) == 180 and {c["scenario"] for c in sources} == {"SC6STEPS", "SC6SYN"} and all(
               r["scenario"] == s["scenario"] and r["options"] == s["options"] + [WEIGHT_OPTION] and r["heap"] == s["heap"]
               for r, s in zip(retimed, sources)), str(len(retimed)))
     old_file = [(Path("SC6STEPS_x.csv"), "SC6STEPS", dict(dict(sources[0]["options"]), **{HEADER_RULE: "necessary"}),
@@ -1406,6 +1414,8 @@ def self_test():
     check("a g9 timed file does not count as its g10-steps cell, and a g10-steps file does not count as the g9 cell",
           is_done(sources[0], old_file) is not None and is_done(retimed[0], old_file) is None
           and is_done(retimed[0], new_file) is not None and is_done(sources[0], new_file) is None)
+    check("g10-sc6 is g4-sc6 cell for cell", batch_cells(REPO, "g10-sc6") == batch_cells(REPO, "g4-sc6")
+          and len(batch_cells(REPO, "g10-sc6")) == 81, str(len(batch_cells(REPO, "g10-sc6"))))
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",

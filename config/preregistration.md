@@ -1715,3 +1715,63 @@ saves more where the index is large. Reported as met or not, per dataset, with t
 generation 9 crosses two sessions and is descriptive only.
 
 **Unchanged:** all of sections 1–26.
+
+## 28. Addendum of 2026-12-06 — the index of CUT-HIDE restricted to patterns that can weigh on a maskable position; every timed cell measured again (lots g10-steps and g10-sc6)
+
+**What was seen before this section.** Besides what section 27 lists: the interleaved probes of
+`results-probe/weight-step-ab-20261206/` (development machine, method time of SC3 on road_fines, hospital_billing, msnbc,
+bible and dna_mt745584) and round 1 of an interleaved probe of the code of section 27 against the code below on seven
+datasets (road_fines, hospital_billing, msnbc, bible, sepsis, protein_sdb1, bpi2013). No file of generation 9 or 10
+was read for this section beyond those of section 27.
+
+**What changed in the code** (commit 029dcccf). Two shortcuts, neither of which changes an output:
+- A band pattern (CUT-HIDE) or a watched pattern (the index of the adaptive weight) that shares no item with a
+  sensitive pattern is left out. Its vital positions carry its own items, and a mask goes only to a position carrying an
+  item of a sensitive pattern; masking replaces an event without moving the others, so such a pattern never loses
+  support and the weights it would add are never read. Band patterns with a zero factor are left out as well, as the
+  weight sum skips them anyway.
+- In each sequence, the patterns that do not occur there are found over a trie of their prefixes (`PrefixTrie`): the
+  positions that end a path of a prefix are the same for every pattern starting with that prefix, and once they are
+  empty the whole subtree is skipped. A pattern that does not occur has no vital position.
+The remaining patterns are added in their original order, so every weight that is read is the same double. The
+references stay available (`CutHide.withFullBand`, `AdaptiveCutHide.withFullIndex`). Checks, `BandFilterTest`:
+- the trie against sup_NO on 400 random sequences (half of them partly masked): 2 990 patterns that occur and 5 042
+  that do not, all agreeing;
+- CUT-HIDE with one sensitive pattern on 150 random databases (both curve types and the Pareto front), with two
+  sensitive patterns on 160 (HIDE-DB and HIDE-SEQ), and the adaptive weight on 120 (60 with local search): masked
+  positions, Pareto vertices, Lost per iteration and the chosen iteration equal, element by element. A band pattern
+  sharing no item with the sensitive set occurs in 131 and 100 of the CUT-HIDE instances, a kept band pattern absent from
+  some sequence in 148 and 160, a watched pattern sharing no item with P in 120 adaptive instances, so the comparisons
+  are not empty;
+- five planted faults (the item filter inverted in CUT-HIDE and in the adaptive index, the last kept pattern dropped,
+  the gap test of the trie off by one, the trie stopping one level early) are each caught.
+
+**Consequence.** Unlike the changes of section 27, these also change the work of CUT-HIDE with several sensitive
+patterns (the greedy reads the position weights of the band). So every timed row of CUT-HIDE measured so far describes
+earlier code: all timed cells of generation 9 and the SC6 cells of generations 4 and 8. Every count (masks, Lost, the
+counts of SC6, and every machine-independent file) stays. The run of generation 9 was stopped during `g9-steps-seq1`
+(4 of its 54 cells done); `g9-steps-seq1` and `g9-syn` are not run in generation 9 any more.
+
+**Cells.** This section replaces the cell list of section 27:
+- `g10-steps`, 180 cells: every cell of `g9-steps-s1` (54), `g9-steps-s10` (27), `g9-steps-new` (28), `g9-steps-seq1`
+  (54) and `g9-syn` (17), with options as there and `--weights=holders` added;
+- `g10-sc6`, 81 cells: the cells of `g4-sc6` (SC6, closure necessary), options as there.
+Each cell runs again whole, every method included, so that the methods compared in a cell are timed in one session.
+The superseded files moved to `results/superseded/g10-cut-hide-retimed/` (275 result files and one report). Order on
+the measuring machine: `g10-steps`, `g10-sc6`; then the machine-independent lots of generation 9 still to run, on the
+code of generation 9; then `g10-rep` and `g10-del`.
+
+**Expectation stated before the run** (descriptive, as in section 27): CUT-HIDE is faster than in the superseded files on
+every dataset, most on datasets where few band and watched patterns share an item with the sensitive pattern or occur in
+the sequences that hold it (in the probe: protein_sdb1 and bpi2013), least on datasets whose sequences hold most of the
+alphabet. The comparison with the superseded files crosses sessions and code and is descriptive only; the comparisons of
+methods use the g10 files alone.
+
+**Correctness (checks).** `tools/compare_step_counts.py` on every g10-steps file against the superseded g9 file of the
+same cell, and the same comparison for the count columns of the g10-sc6 files (the SC6 reader of that tool is written
+before any g10-sc6 file is read): mask counts and Lost equal on every key; the
+number of keys compared is reported, and a cell of g9-steps-seq1 or g9-syn with no superseded file is compared against
+nothing and said so.
+
+**Unchanged:** all of sections 1–26; section 27 except its cell list and its statement that several sensitive patterns
+are unaffected.

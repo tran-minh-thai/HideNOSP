@@ -79,7 +79,9 @@ public final class MaskLocalSearch {
     /**
      * @param watched the patterns Lost counts, with sup_NO(Q, D)
      * @param vital for every sequence carrying P, the vital positions of every watched pattern that
-     *     occurs in it (the weight of the receiving side of an allocation move)
+     *     occurs in it and shares an item with P (the weight of the receiving side of an allocation move;
+     *     a pattern sharing no item with P has no vital position where a mask may go, so leaving it out
+     *     changes no count that is read)
      */
     public MaskLocalSearch(HideProblem problem, Map<Pattern, Long> watched, long sigma,
                            Map<Integer, Map<Pattern, int[]>> vital, AdaptiveCutHide.DropOracle oracle,

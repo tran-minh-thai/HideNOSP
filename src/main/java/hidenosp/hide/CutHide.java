@@ -8,6 +8,7 @@ import hidenosp.core.Pattern;
 import hidenosp.core.SequenceDatabase;
 import hidenosp.core.SupportNO;
 import hidenosp.index.NettreeCutIndex;
+import hidenosp.index.PrefixTrie;
 import hidenosp.util.Deadline;
 import hidenosp.util.PhaseClock;
 
@@ -54,6 +55,12 @@ public final class CutHide implements HidingMethod {
     private double[] nearThresholdFactor = new double[0];
     private double[][] explicitWeights;
     private boolean weightsInEverySequence;
+    private boolean fullBand;
+    /** The band filter of the last problem; one immutable value, so an instance shared by threads stays safe. */
+    private volatile BandFilter bandFilter;
+
+    private record BandFilter(HideProblem problem, int[] kept, PrefixTrie trie) {
+    }
 
     public CutHide(CutHideConfig config) {
         this.config = config;
@@ -114,6 +121,80 @@ public final class CutHide implements HidingMethod {
     public CutHide withWeightsInEverySequence() {
         this.weightsInEverySequence = true;
         return this;
+    }
+
+    /**
+     * Indexes every pattern of B_eps in every sequence whose weights are computed, as before two exact
+     * shortcuts were added. By default a band pattern Q is left out of the weight computation (i) when Q
+     * shares no item with any sensitive pattern, because its vital positions carry items of Q and a mask
+     * goes only to a position carrying an item of a sensitive pattern, so the weights it adds are never
+     * read; (ii) when Q has a zero factor, which {@link NettreeCutIndex#positionWeights} skips anyway; and
+     * (iii) in a sequence where Q does not occur ({@link PrefixTrie}), where it has no vital position. The
+     * remaining patterns are added in the order of B_eps, so every weight that is read is the same double.
+     * This reference exists so that the tests can check that, and so that the saving can be measured.
+     */
+    public CutHide withFullBand() {
+        this.fullBand = true;
+        return this;
+    }
+
+    /**
+     * The band patterns that can put weight on a position a mask may take, for this problem: those with a
+     * non-zero factor that share an item with a sensitive pattern, in the order of B_eps, and their trie.
+     */
+    private BandFilter bandFilter(HideProblem problem) {
+        BandFilter cached = bandFilter;
+        if (cached != null && cached.problem() == problem) {
+            return cached;
+        }
+        Set<Integer> items = new java.util.HashSet<>();
+        for (Pattern p : problem.sensitive()) {
+            for (int item : p.items()) {
+                items.add(item);
+            }
+        }
+        List<Integer> kept = new ArrayList<>();
+        List<Pattern> keptPatterns = new ArrayList<>();
+        for (int k = 0; k < nearThreshold.size(); k++) {
+            if (nearThresholdFactor[k] == 0) {
+                continue;
+            }
+            for (int item : nearThreshold.get(k).items()) {
+                if (items.contains(item)) {
+                    kept.add(k);
+                    keptPatterns.add(nearThreshold.get(k));
+                    break;
+                }
+            }
+        }
+        BandFilter made = new BandFilter(problem, kept.stream().mapToInt(Integer::intValue).toArray(),
+                new PrefixTrie(keptPatterns));
+        bandFilter = made;
+        return made;
+    }
+
+    /**
+     * The band patterns to index in this sequence, as indices into B_eps in its order: all of them under
+     * {@link #withFullBand}, otherwise the kept ones that occur in the sequence.
+     */
+    private int[] bandToIndex(HideProblem problem, EventSequence sequence) {
+        if (fullBand) {
+            int[] all = new int[nearThreshold.size()];
+            for (int k = 0; k < all.length; k++) {
+                all[k] = k;
+            }
+            return all;
+        }
+        BandFilter f = bandFilter(problem);
+        boolean[] occurs = f.trie().occurring(sequence, problem.gap());
+        int[] out = new int[f.kept().length];
+        int count = 0;
+        for (int j = 0; j < out.length; j++) {
+            if (occurs[j]) {
+                out[count++] = f.kept()[j];
+            }
+        }
+        return Arrays.copyOf(out, count);
     }
 
     /** Runs CUT-HIDE and returns R together with the sanitized database. */
@@ -797,9 +878,10 @@ public final class CutHide implements HidingMethod {
     private void runMultiPatternPerSequence(HideProblem problem, Sanitization result) {
         for (int s = 0; s < problem.database().size(); s++) {
             EventSequence sequence = problem.database().get(s);
-            NettreeCutIndex index = buildIndex(problem, sequence);
+            double[][] factorOut = new double[1][];
+            NettreeCutIndex index = buildIndex(problem, sequence, factorOut);
             while (needsMask(index, problem)) {
-                double[] weights = indexWeights(index, problem);
+                double[] weights = indexWeights(index, factorOut[0]);
                 double[] vital = sensitiveDropPerPosition(index, sequence.length(), problem.threshold());
                 double[] drop = exactDropPerPosition(index, sequence, problem, vital);
                 int target = -1;
@@ -891,30 +973,34 @@ public final class CutHide implements HidingMethod {
         return exact;
     }
 
-    private NettreeCutIndex buildIndex(HideProblem problem, EventSequence sequence) {
+    /**
+     * The index of one sequence over the sensitive patterns and the band patterns of {@link #bandToIndex};
+     * {@code factorOut[0]} gets the factor of every pattern of the index, zero for the sensitive ones. A
+     * band pattern left out keeps no vital position on a position a mask may take, and masks only remove
+     * nodes, so it stays without one as the masks accumulate.
+     */
+    private NettreeCutIndex buildIndex(HideProblem problem, EventSequence sequence, double[][] factorOut) {
         PhaseClock.enter("index");
         try {
             NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
             for (Pattern p : problem.sensitive()) {
                 index.add(p, true);
             }
-            for (Pattern q : nearThreshold) {
-                index.add(q, false);
+            int[] band = bandToIndex(problem, sequence);
+            double[] factor = new double[problem.sensitive().size() + band.length];
+            for (int k : band) {
+                factor[index.add(nearThreshold.get(k), false)] = nearThresholdFactor[k];
             }
+            factorOut[0] = factor;
             return index;
         } finally {
             PhaseClock.exit();
         }
     }
 
-    private double[] indexWeights(NettreeCutIndex index, HideProblem problem) {
+    private double[] indexWeights(NettreeCutIndex index, double[] factor) {
         if (config.weighting() == CutHideConfig.Weighting.UNIFORM) {
             return new double[index.sequence().length()];
-        }
-        double[] factor = new double[index.patternCount()];
-        int offset = problem.sensitive().size();
-        for (int k = 0; k < nearThresholdFactor.length; k++) {
-            factor[offset + k] = nearThresholdFactor[k];
         }
         return index.positionWeights(factor);
     }
@@ -928,10 +1014,11 @@ public final class CutHide implements HidingMethod {
             return new double[sequence.length()];
         }
         NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
-        double[] factor = new double[nearThreshold.size()];
-        for (int k = 0; k < nearThreshold.size(); k++) {
-            index.add(nearThreshold.get(k), false);
-            factor[k] = nearThresholdFactor[k];
+        int[] band = bandToIndex(problem, sequence);
+        double[] factor = new double[band.length];
+        for (int j = 0; j < band.length; j++) {
+            index.add(nearThreshold.get(band[j]), false);
+            factor[j] = nearThresholdFactor[band[j]];
         }
         return index.positionWeights(factor);
     }

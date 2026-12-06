@@ -6,6 +6,7 @@ import hidenosp.core.EventSequence;
 import hidenosp.core.Pattern;
 import hidenosp.core.SupportNO;
 import hidenosp.index.NettreeCutIndex;
+import hidenosp.index.PrefixTrie;
 import hidenosp.util.PhaseClock;
 
 import java.util.ArrayList;
@@ -79,6 +80,7 @@ public final class AdaptiveCutHide implements HidingMethod {
     private double tauDivisor = DEFAULT_TAU_DIVISOR;
     private MaskLocalSearch.Result searchResult;
     private boolean separateWeightPass;
+    private boolean fullIndex;
 
     /**
      * @param band B_eps and its factors 1 / m_Q, exactly as given to the standard CUT-HIDE
@@ -143,6 +145,20 @@ public final class AdaptiveCutHide implements HidingMethod {
      */
     public AdaptiveCutHide withSeparateWeightPass() {
         this.separateWeightPass = true;
+        return this;
+    }
+
+    /**
+     * Indexes every watched pattern in every sequence that holds P, as before two exact shortcuts were
+     * added. By default the index leaves out (i) a watched pattern that shares no item with P: its vital
+     * positions carry its own items, a mask goes only to a position carrying an item of P, and masking
+     * replaces an event without moving the others, so such a pattern never loses support and its weights
+     * are never read; and (ii) in each sequence, a watched pattern that does not occur there
+     * ({@link PrefixTrie}), which was never stored anyway (sup_NO = 0). The stored vital positions of
+     * every other pattern, and their order, are unchanged, so every solution is the same.
+     */
+    public AdaptiveCutHide withFullIndex() {
+        this.fullIndex = true;
         return this;
     }
 
@@ -302,15 +318,27 @@ public final class AdaptiveCutHide implements HidingMethod {
                        Map<Integer, Map<Pattern, int[]>> vitalBySequence) {
         int n = problem.database().size();
         PhaseClock.enter("index");
+        List<Pattern> candidates = new ArrayList<>();
+        for (Pattern q : watched.keySet()) {
+            if (fullIndex || sharesItem(q, p)) {
+                candidates.add(q);
+            }
+        }
+        PrefixTrie trie = fullIndex ? null : new PrefixTrie(candidates);
         for (int s = 0; s < n; s++) {
             EventSequence sequence = problem.database().get(s);
             if (SupportNO.of(p, sequence, problem.gap()) == 0) {
                 vital.add(null);
                 continue;
             }
+            boolean[] occurs = trie == null ? null : trie.occurring(sequence, problem.gap());
             NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
             Map<Pattern, int[]> here = new LinkedHashMap<>();
-            for (Pattern q : watched.keySet()) {
+            for (int j = 0; j < candidates.size(); j++) {
+                if (occurs != null && !occurs[j]) {
+                    continue;
+                }
+                Pattern q = candidates.get(j);
                 int id = index.add(q, false);
                 if (index.supNO(id) > 0) {
                     here.put(q, index.vitalPositions(id));
@@ -353,6 +381,15 @@ public final class AdaptiveCutHide implements HidingMethod {
         } finally {
             PhaseClock.exit();
         }
+    }
+
+    private static boolean sharesItem(Pattern q, Pattern p) {
+        for (int item : q.items()) {
+            if (p.contains(item)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The patterns of {@code watched} whose support falls below sigma under these drops. */

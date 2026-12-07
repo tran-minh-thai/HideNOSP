@@ -8,8 +8,10 @@ measured again: the new rows must have the same mask_count and lost as the refer
     python tools/compare_step_counts.py <reference file or directory> <new file> [<new file> ...]
     python tools/compare_step_counts.py --self-test
 
-A directory as reference means every SC6STEPS_*.csv file in it. A row is keyed by dataset (path separator
-normalised), gap, sigma, pattern kind, size of the sensitive set, the set itself and the method key; rows
+A directory as reference means every SC6STEPS_*.csv file in it. A row is keyed by the problem and the closure
+rule of its file (the header lines "# mode" and "# closure": HIDE-DB and HIDE-SEQ with r = 1 run the same
+cells with different results), the dataset (path separator normalised), gap, sigma, pattern kind, size of the
+sensitive set, the set itself and the method key; rows
 with a status (OT, OOM) and the mine-frequent rows are left out and counted. Within one file every
 repetition of a key must agree; across files, every key present on both sides is compared.
 
@@ -22,12 +24,19 @@ import sys
 import tempfile
 from pathlib import Path
 
+HEADER_KEY = ("mode", "closure")
 KEY = ("dataset", "gap", "sigma", "pattern_kind", "sensitive_size", "sensitive_set", "method_key")
 
 
 def read_counts(path):
     """{key: (mask_count, lost)} of one file, the number of rows left out, and the disagreements inside it."""
     text = Path(path).read_text(encoding="utf-8")
+    header = {}
+    for line in text.splitlines():
+        if line.startswith("# ") and " " in line[2:]:
+            name, value = line[2:].split(" ", 1)
+            header.setdefault(name, value.strip())
+    file_key = tuple(header.get(k, "") for k in HEADER_KEY)
     rows = csv.DictReader(io.StringIO("\n".join(l for l in text.splitlines() if not l.startswith("#"))))
     counts, skipped, inner = {}, 0, []
     for r in rows:
@@ -35,7 +44,7 @@ def read_counts(path):
             skipped += 1
             continue
         r = dict(r, dataset=r["dataset"].replace("\\", "/"))
-        key = tuple(r[k] for k in KEY)
+        key = file_key + tuple(r[k] for k in KEY)
         value = (r["mask_count"], r["lost"])
         if key in counts and counts[key] != value:
             inner.append((path, key, counts[key], value))
@@ -85,9 +94,9 @@ HEADER = ("dataset,shape,gap,sigma,pattern_kind,sensitive_size,sensitive_set,str
           "wall_ms,total_ms,heap_before_mb,peak_heap_sampled_mb,peak_heap_pools_mb,mask_count,lost,status")
 
 
-def _file(directory, name, rows):
+def _file(directory, name, rows, mode="HIDE_DB"):
     p = Path(directory) / name
-    p.write_text("# run test\n" + HEADER + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    p.write_text("# run test\n# closure necessary\n# mode " + mode + "\n" + HEADER + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
     return p
 
 
@@ -107,12 +116,19 @@ def self_test():
             "repetitions that disagree are caught": (
                 _file(d, "e.csv", [_row("cut-hide", 5, 2), _row("cut-hide", 5, 3, rep=2)]), 1),
             "nothing in common is not a pass": (_file(d, "f.csv", [_row("dbsh", 5, 2)]), 1),
+            "the same cell under HIDE-SEQ is another key, not a disagreement": (
+                [str(ref), str(_file(d, "SC6STEPS_seq.csv", [_row("cut-hide", 9, 4)], mode="HIDE_SEQ, r = 1"))],
+                _file(d, "h.csv", [_row("cut-hide", 5, 2)]), 0),
+            "a HIDE-SEQ row is compared with the HIDE-SEQ reference": (
+                [str(ref), str(_file(d, "SC6STEPS_seq2.csv", [_row("cut-hide", 9, 4)], mode="HIDE_SEQ, r = 1"))],
+                _file(d, "i.csv", [_row("cut-hide", 9, 5)], mode="HIDE_SEQ, r = 1"), 1),
             "a row with a status is left out, not compared": (
                 _file(d, "g.csv", [_row("cut-hide", 0, 0, status="OOM"), _row("hha", 7, 3)]), 0),
         }
         failed = 0
-        for name, (new, expected) in cases.items():
-            got = compare([str(ref)], [str(new)], out=sink)
+        for name, case in cases.items():
+            refs, new, expected = case if len(case) == 3 else ([str(ref)], case[0], case[1])
+            got = compare(refs, [str(new)], out=sink)
             ok = got == expected
             failed += not ok
             print("%s: %s (exit %d, expected %d)" % ("pass" if ok else "FAIL", name, got, expected))

@@ -1,0 +1,29 @@
+# run 20261210-175340-314_ADMIN-PC_eaa72f897c02_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario EXPOSEX
+# options {machine=ADMIN-PC, dataset=datasets/bible.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, methods=hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax, timeLimit=1800, closure=necessary}
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,sensitive,still_seq_frequent,fseq_before,fseq_watched,lost_seq,fseq_after,ghost_seq,lost_paper,watched_paper,status
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,hha-original,0,1,0,69,69,0,69,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,dbsh-original,0,1,0,69,69,0,69,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,sbsh-original-r1,0,1,0,69,69,0,69,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,sbsh-original-rmax,0,1,0,69,69,0,69,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,hha-original,842,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,dbsh-original,842,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,sbsh-original-r1,842,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,sbsh-original-rmax,842,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,hha-original,541,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,dbsh-original,551,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,sbsh-original-r1,694,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,sbsh-original-rmax,694,1,0,69,68,0,68,0,0,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,hha-original,4110,1,0,69,68,2,66,0,4,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,dbsh-original,4475,1,0,69,68,1,67,0,2,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,sbsh-original-r1,5029,1,0,69,68,2,66,0,2,77,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,sbsh-original-rmax,5029,1,0,69,68,2,66,0,2,77,

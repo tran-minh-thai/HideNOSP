@@ -1,0 +1,55 @@
+# cell SC6SYN N=10000 L=50 I=50 s=1.0 g+=2 H=20 weights=holders
+# machine ADMIN-PC
+# exit 0 after 3166 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 40e78561e06a
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6SYN running time per step and peak heap on Zipf synthetic data, one point of the scaling sweep
+# run 20261210-090512-515_ADMIN-PC_40e78561e06a_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+zipf N=10000 L=50 I=50 s=1.0 gap [0,2]: sigma 1200, |F_sigma| 643 (rule holds), pools 337 / 256, median rho_rep 0.0821 / 0.0946
+sensitive sets: size 20, pool 337 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 67 -> 4, p30: 67 -> 4, p50: 68 -> 4, p70: 67 -> 4, p90: 68 -> 4
+mining F_sigma(D): 643 patterns, 84849.5 ms
+p10 cut-hide                        16459.0 ms  peak heap 461.3 MB (sampled) 468.4 MB (pools)  steps [multi-pattern-greedy, verify]
+p10 cut-hide-rw                     16482.7 ms  peak heap 465.6 MB (sampled) 473.0 MB (pools)  steps [multi-pattern-greedy, verify]
+p10 cut-hide-rw-ls                  16543.2 ms  peak heap 465.5 MB (sampled) 472.8 MB (pools)  steps [multi-pattern-greedy, verify]
+p10 hha                              1566.4 ms  peak heap 389.4 MB (sampled) 396.7 MB (pools)  steps []
+p10 dbsh                              572.0 ms  peak heap 947.3 MB (sampled) 958.2 MB (pools)  steps []
+p10 sbsh-r1                         12768.1 ms  peak heap 982.6 MB (sampled) 1005.6 MB (pools)  steps []
+p10 sbsh-rmax                       12776.0 ms  peak heap 969.8 MB (sampled) 990.3 MB (pools)  steps []
+p30 cut-hide                        19941.5 ms  peak heap 945.4 MB (sampled) 955.2 MB (pools)  steps [multi-pattern-greedy, verify]
+p30 cut-hide-rw                     19872.9 ms  peak heap 966.9 MB (sampled) 980.7 MB (pools)  steps [multi-pattern-greedy, verify]
+p30 cut-hide-rw-ls                  19890.1 ms  peak heap 967.0 MB (sampled) 980.9 MB (pools)  steps [multi-pattern-greedy, verify]
+p30 hha                              1770.0 ms  peak heap 998.3 MB (sampled) 1006.3 MB (pools)  steps []
+p30 dbsh                              710.6 ms  peak heap 1057.0 MB (sampled) 1059.7 MB (pools)  steps []
+p30 sbsh-r1                         13163.8 ms  peak heap 1055.8 MB (sampled) 1075.8 MB (pools)  steps []
+p30 sbsh-rmax                       13221.5 ms  peak heap 1057.4 MB (sampled) 1075.9 MB (pools)  steps []
+p50 cut-hide                        22586.4 ms  peak heap 1031.0 MB (sampled) 1041.0 MB (pools)  steps [multi-pattern-greedy, verify]
+p50 cut-hide-rw                     22584.4 ms  peak heap 1028.7 MB (sampled) 1042.7 MB (pools)  steps [multi-pattern-greedy, verify]
+p50 cut-hide-rw-ls                  22593.1 ms  peak heap 1028.7 MB (sampled) 1042.9 MB (pools)  steps [multi-pattern-greedy, verify]
+p50 hha                              1944.0 ms  peak heap 1094.3 MB (sampled) 1106.5 MB (pools)  steps []
+p50 dbsh                              780.0 ms  peak heap 1068.1 MB (sampled) 1080.2 MB (pools)  steps []
+p50 sbsh-r1                         13847.2 ms  peak heap 1103.6 MB (sampled) 1121.8 MB (pools)  steps []
+p50 sbsh-rmax                       13814.2 ms  peak heap 1095.2 MB (sampled) 1114.7 MB (pools)  steps []
+p70 cut-hide                        26092.9 ms  peak heap 1067.2 MB (sampled) 1082.5 MB (pools)  steps [multi-pattern-greedy, verify]
+p70 cut-hide-rw                     26060.6 ms  peak heap 1067.3 MB (sampled) 1082.7 MB (pools)  steps [multi-pattern-greedy, verify]
+p70 cut-hide-rw-ls                  26025.9 ms  peak heap 1067.4 MB (sampled) 1082.9 MB (pools)  steps [multi-pattern-greedy, verify]
+p70 hha                              1921.3 ms  peak heap 1076.7 MB (sampled) 1086.0 MB (pools)  steps []
+p70 dbsh                              776.9 ms  peak heap 1067.6 MB (sampled) 1075.7 MB (pools)  steps []
+p70 sbsh-r1                         14020.9 ms  peak heap 1110.4 MB (sampled) 1133.7 MB (pools)  steps []
+p70 sbsh-rmax                       14034.4 ms  peak heap 1105.2 MB (sampled) 1125.4 MB (pools)  steps []
+p90 cut-hide                        44436.8 ms  peak heap 1087.7 MB (sampled) 1095.9 MB (pools)  steps [multi-pattern-greedy, verify]
+p90 cut-hide-rw                     44386.5 ms  peak heap 1088.1 MB (sampled) 1095.8 MB (pools)  steps [multi-pattern-greedy, verify]
+p90 cut-hide-rw-ls                  44408.0 ms  peak heap 1084.5 MB (sampled) 1095.9 MB (pools)  steps [multi-pattern-greedy, verify]
+p90 hha                              2677.7 ms  peak heap 1078.6 MB (sampled) 1089.0 MB (pools)  steps []
+p90 dbsh                             1492.4 ms  peak heap 1472.3 MB (sampled) 1480.3 MB (pools)  steps []
+p90 sbsh-r1                         12657.8 ms  peak heap 1105.7 MB (sampled) 1127.1 MB (pools)  steps []
+p90 sbsh-rmax                       12652.5 ms  peak heap 1103.8 MB (sampled) 1126.6 MB (pools)  steps []
+done in 3163.7 s

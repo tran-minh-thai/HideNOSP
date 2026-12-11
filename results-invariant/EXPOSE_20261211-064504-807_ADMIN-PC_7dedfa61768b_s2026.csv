@@ -1,0 +1,113 @@
+# run 20261211-064504-807_ADMIN-PC_7dedfa61768b_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario EXPOSE
+# options {machine=ADMIN-PC, dataset=datasets/sepsis.txt, format=SPMF, sigma=300, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, methods=hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax, timeLimit=1800, closure=necessary}
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,pattern,sup_no_before,sup_seq_before,sup_no_after,sup_seq_after,hidden_by_sequence_count,exposed,mask_count,status,sup_no_after_gplus1,sup_no_after_2gplus,sup_no_after_inf
+datasets/sepsis.txt,"[0,3]",300,"[[3, 2, 6, 2]]",p10,none,"[3, 2, 6, 2]",300,300,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[3, 2, 6, 2]]",p10,hha-original,"[3, 2, 6, 2]",300,300,299,299,1,0,1,,472,520,521
+datasets/sepsis.txt,"[0,3]",300,"[[3, 2, 6, 2]]",p10,dbsh-original,"[3, 2, 6, 2]",300,300,299,299,1,0,1,,472,520,521
+datasets/sepsis.txt,"[0,3]",300,"[[3, 2, 6, 2]]",p10,sbsh-original-r1,"[3, 2, 6, 2]",300,300,299,299,1,0,1,,472,520,521
+datasets/sepsis.txt,"[0,3]",300,"[[3, 2, 6, 2]]",p10,sbsh-original-rmax,"[3, 2, 6, 2]",300,300,299,299,1,0,1,,472,520,521
+datasets/sepsis.txt,"[0,3]",300,"[[8, 1, 2, 2]]",p10,none,"[8, 1, 2, 2]",332,316,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[8, 1, 2, 2]]",p10,hha-original,"[8, 1, 2, 2]",332,316,315,299,1,1,17,,394,421,422
+datasets/sepsis.txt,"[0,3]",300,"[[8, 1, 2, 2]]",p10,dbsh-original,"[8, 1, 2, 2]",332,316,315,299,1,1,17,,394,421,422
+datasets/sepsis.txt,"[0,3]",300,"[[8, 1, 2, 2]]",p10,sbsh-original-r1,"[8, 1, 2, 2]",332,316,314,299,1,1,19,,394,421,422
+datasets/sepsis.txt,"[0,3]",300,"[[8, 1, 2, 2]]",p10,sbsh-original-rmax,"[8, 1, 2, 2]",332,316,314,299,1,1,19,,394,421,422
+datasets/sepsis.txt,"[0,3]",300,"[[2, 7, 1, 2]]",p10,none,"[2, 7, 1, 2]",309,309,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[2, 7, 1, 2]]",p10,hha-original,"[2, 7, 1, 2]",309,309,299,299,1,0,10,,316,324,342
+datasets/sepsis.txt,"[0,3]",300,"[[2, 7, 1, 2]]",p10,dbsh-original,"[2, 7, 1, 2]",309,309,299,299,1,0,10,,316,324,342
+datasets/sepsis.txt,"[0,3]",300,"[[2, 7, 1, 2]]",p10,sbsh-original-r1,"[2, 7, 1, 2]",309,309,299,299,1,0,10,,316,324,342
+datasets/sepsis.txt,"[0,3]",300,"[[2, 7, 1, 2]]",p10,sbsh-original-rmax,"[2, 7, 1, 2]",309,309,299,299,1,0,10,,316,324,342
+datasets/sepsis.txt,"[0,3]",300,"[[9, 8, 9, 8]]",p10,none,"[9, 8, 9, 8]",302,87,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[9, 8, 9, 8]]",p10,hha-original,"[9, 8, 9, 8]",302,87,302,87,1,1,0,,355,382,388
+datasets/sepsis.txt,"[0,3]",300,"[[9, 8, 9, 8]]",p10,dbsh-original,"[9, 8, 9, 8]",302,87,302,87,1,1,0,,355,382,388
+datasets/sepsis.txt,"[0,3]",300,"[[9, 8, 9, 8]]",p10,sbsh-original-r1,"[9, 8, 9, 8]",302,87,302,87,1,1,0,,355,382,388
+datasets/sepsis.txt,"[0,3]",300,"[[9, 8, 9, 8]]",p10,sbsh-original-rmax,"[9, 8, 9, 8]",302,87,302,87,1,1,0,,355,382,388
+datasets/sepsis.txt,"[0,3]",300,"[[4, 9, 1, 9]]",p30,none,"[4, 9, 1, 9]",388,388,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[4, 9, 1, 9]]",p30,hha-original,"[4, 9, 1, 9]",388,388,299,299,1,0,89,,412,432,466
+datasets/sepsis.txt,"[0,3]",300,"[[4, 9, 1, 9]]",p30,dbsh-original,"[4, 9, 1, 9]",388,388,299,299,1,0,89,,412,432,466
+datasets/sepsis.txt,"[0,3]",300,"[[4, 9, 1, 9]]",p30,sbsh-original-r1,"[4, 9, 1, 9]",388,388,299,299,1,0,89,,412,433,467
+datasets/sepsis.txt,"[0,3]",300,"[[4, 9, 1, 9]]",p30,sbsh-original-rmax,"[4, 9, 1, 9]",388,388,299,299,1,0,90,,412,432,466
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2, 9]]",p30,none,"[1, 2, 2, 9]",384,317,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2, 9]]",p30,hha-original,"[1, 2, 2, 9]",384,317,366,299,1,1,18,,382,394,398
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2, 9]]",p30,dbsh-original,"[1, 2, 2, 9]",384,317,366,299,1,1,18,,382,394,398
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2, 9]]",p30,sbsh-original-r1,"[1, 2, 2, 9]",384,317,362,299,1,1,24,,378,390,394
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2, 9]]",p30,sbsh-original-rmax,"[1, 2, 2, 9]",384,317,362,299,1,1,30,,380,392,396
+datasets/sepsis.txt,"[0,3]",300,"[[2, 6, 9, 2]]",p30,none,"[2, 6, 9, 2]",379,379,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[2, 6, 9, 2]]",p30,hha-original,"[2, 6, 9, 2]",379,379,299,299,1,0,80,,349,365,366
+datasets/sepsis.txt,"[0,3]",300,"[[2, 6, 9, 2]]",p30,dbsh-original,"[2, 6, 9, 2]",379,379,299,299,1,0,80,,349,365,365
+datasets/sepsis.txt,"[0,3]",300,"[[2, 6, 9, 2]]",p30,sbsh-original-r1,"[2, 6, 9, 2]",379,379,299,299,1,0,81,,354,372,374
+datasets/sepsis.txt,"[0,3]",300,"[[2, 6, 9, 2]]",p30,sbsh-original-rmax,"[2, 6, 9, 2]",379,379,299,299,1,0,81,,354,372,374
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 9, 9]]",p30,none,"[1, 2, 9, 9]",384,311,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 9, 9]]",p30,hha-original,"[1, 2, 9, 9]",384,311,372,299,1,1,12,,383,390,395
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 9, 9]]",p30,dbsh-original,"[1, 2, 9, 9]",384,311,372,299,1,1,12,,383,390,395
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 9, 9]]",p30,sbsh-original-r1,"[1, 2, 9, 9]",384,311,369,299,1,1,16,,380,387,392
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 9, 9]]",p30,sbsh-original-rmax,"[1, 2, 9, 9]",384,311,369,299,1,1,16,,380,387,392
+datasets/sepsis.txt,"[0,3]",300,"[[8, 2, 2, 2]]",p50,none,"[8, 2, 2, 2]",394,188,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[8, 2, 2, 2]]",p50,hha-original,"[8, 2, 2, 2]",394,188,394,188,1,1,0,,565,673,697
+datasets/sepsis.txt,"[0,3]",300,"[[8, 2, 2, 2]]",p50,dbsh-original,"[8, 2, 2, 2]",394,188,394,188,1,1,0,,565,673,697
+datasets/sepsis.txt,"[0,3]",300,"[[8, 2, 2, 2]]",p50,sbsh-original-r1,"[8, 2, 2, 2]",394,188,394,188,1,1,0,,565,673,697
+datasets/sepsis.txt,"[0,3]",300,"[[8, 2, 2, 2]]",p50,sbsh-original-rmax,"[8, 2, 2, 2]",394,188,394,188,1,1,0,,565,673,697
+datasets/sepsis.txt,"[0,3]",300,"[[4, 2, 1, 2]]",p50,none,"[4, 2, 1, 2]",412,412,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[4, 2, 1, 2]]",p50,hha-original,"[4, 2, 1, 2]",412,412,299,299,1,0,113,,407,423,459
+datasets/sepsis.txt,"[0,3]",300,"[[4, 2, 1, 2]]",p50,dbsh-original,"[4, 2, 1, 2]",412,412,299,299,1,0,113,,407,423,459
+datasets/sepsis.txt,"[0,3]",300,"[[4, 2, 1, 2]]",p50,sbsh-original-r1,"[4, 2, 1, 2]",412,412,299,299,1,0,113,,407,423,459
+datasets/sepsis.txt,"[0,3]",300,"[[4, 2, 1, 2]]",p50,sbsh-original-rmax,"[4, 2, 1, 2]",412,412,299,299,1,0,114,,407,423,460
+datasets/sepsis.txt,"[0,3]",300,"[[5, 2, 1, 2]]",p50,none,"[5, 2, 1, 2]",393,393,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[5, 2, 1, 2]]",p50,hha-original,"[5, 2, 1, 2]",393,393,299,299,1,0,94,,442,497,540
+datasets/sepsis.txt,"[0,3]",300,"[[5, 2, 1, 2]]",p50,dbsh-original,"[5, 2, 1, 2]",393,393,299,299,1,0,94,,442,497,540
+datasets/sepsis.txt,"[0,3]",300,"[[5, 2, 1, 2]]",p50,sbsh-original-r1,"[5, 2, 1, 2]",393,393,299,299,1,0,94,,442,497,540
+datasets/sepsis.txt,"[0,3]",300,"[[5, 2, 1, 2]]",p50,sbsh-original-rmax,"[5, 2, 1, 2]",393,393,299,299,1,0,95,,442,497,540
+datasets/sepsis.txt,"[0,3]",300,"[[6, 2, 2]]",p50,none,"[6, 2, 2]",396,396,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[6, 2, 2]]",p50,hha-original,"[6, 2, 2]",396,396,299,299,1,0,97,,347,369,371
+datasets/sepsis.txt,"[0,3]",300,"[[6, 2, 2]]",p50,dbsh-original,"[6, 2, 2]",396,396,299,299,1,0,97,,347,369,371
+datasets/sepsis.txt,"[0,3]",300,"[[6, 2, 2]]",p50,sbsh-original-r1,"[6, 2, 2]",396,396,299,299,1,0,99,,349,371,373
+datasets/sepsis.txt,"[0,3]",300,"[[6, 2, 2]]",p50,sbsh-original-rmax,"[6, 2, 2]",396,396,299,299,1,0,99,,349,371,373
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2]]",p70,none,"[1, 2, 2]",555,436,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2]]",p70,hha-original,"[1, 2, 2]",555,436,418,299,1,1,137,,439,451,456
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2]]",p70,dbsh-original,"[1, 2, 2]",555,436,418,299,1,1,137,,438,450,455
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2]]",p70,sbsh-original-r1,"[1, 2, 2]",555,436,381,299,1,1,196,,401,412,417
+datasets/sepsis.txt,"[0,3]",300,"[[1, 2, 2]]",p70,sbsh-original-rmax,"[1, 2, 2]",555,436,381,299,1,1,196,,401,412,417
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 10]]",p70,none,"[2, 2, 10]",449,449,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 10]]",p70,hha-original,"[2, 2, 10]",449,449,299,299,1,0,150,,352,462,540
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 10]]",p70,dbsh-original,"[2, 2, 10]",449,449,299,299,1,0,150,,347,416,428
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 10]]",p70,sbsh-original-r1,"[2, 2, 10]",449,449,299,299,1,0,150,,347,416,428
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 10]]",p70,sbsh-original-rmax,"[2, 2, 10]",449,449,299,299,1,0,150,,347,416,428
+datasets/sepsis.txt,"[0,3]",300,"[[8, 9, 2, 9]]",p70,none,"[8, 9, 2, 9]",601,304,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[8, 9, 2, 9]]",p70,hha-original,"[8, 9, 2, 9]",601,304,596,299,1,1,5,,745,833,849
+datasets/sepsis.txt,"[0,3]",300,"[[8, 9, 2, 9]]",p70,dbsh-original,"[8, 9, 2, 9]",601,304,596,299,1,1,5,,745,833,849
+datasets/sepsis.txt,"[0,3]",300,"[[8, 9, 2, 9]]",p70,sbsh-original-r1,"[8, 9, 2, 9]",601,304,571,299,1,1,36,,715,803,819
+datasets/sepsis.txt,"[0,3]",300,"[[8, 9, 2, 9]]",p70,sbsh-original-rmax,"[8, 9, 2, 9]",601,304,571,299,1,1,36,,715,803,819
+datasets/sepsis.txt,"[0,3]",300,"[[2, 8, 9, 9]]",p70,none,"[2, 8, 9, 9]",480,224,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[2, 8, 9, 9]]",p70,hha-original,"[2, 8, 9, 9]",480,224,480,224,1,1,0,,610,672,680
+datasets/sepsis.txt,"[0,3]",300,"[[2, 8, 9, 9]]",p70,dbsh-original,"[2, 8, 9, 9]",480,224,480,224,1,1,0,,610,672,680
+datasets/sepsis.txt,"[0,3]",300,"[[2, 8, 9, 9]]",p70,sbsh-original-r1,"[2, 8, 9, 9]",480,224,480,224,1,1,0,,610,672,680
+datasets/sepsis.txt,"[0,3]",300,"[[2, 8, 9, 9]]",p70,sbsh-original-rmax,"[2, 8, 9, 9]",480,224,480,224,1,1,0,,610,672,680
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 2, 2]]",p90,none,"[9, 9, 2, 2]",845,265,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 2, 2]]",p90,hha-original,"[9, 9, 2, 2]",845,265,845,265,1,1,0,,1004,1146,1182
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 2, 2]]",p90,dbsh-original,"[9, 9, 2, 2]",845,265,845,265,1,1,0,,1004,1146,1182
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 2, 2]]",p90,sbsh-original-r1,"[9, 9, 2, 2]",845,265,845,265,1,1,0,,1004,1146,1182
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 2, 2]]",p90,sbsh-original-rmax,"[9, 9, 2, 2]",845,265,845,265,1,1,0,,1004,1146,1182
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 2, 9]]",p90,none,"[2, 2, 2, 9]",756,236,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 2, 9]]",p90,hha-original,"[2, 2, 2, 9]",756,236,756,236,1,1,0,,924,1087,1137
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 2, 9]]",p90,dbsh-original,"[2, 2, 2, 9]",756,236,756,236,1,1,0,,924,1087,1137
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 2, 9]]",p90,sbsh-original-r1,"[2, 2, 2, 9]",756,236,756,236,1,1,0,,924,1087,1137
+datasets/sepsis.txt,"[0,3]",300,"[[2, 2, 2, 9]]",p90,sbsh-original-rmax,"[2, 2, 2, 9]",756,236,756,236,1,1,0,,924,1087,1137
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 9, 2]]",p90,none,"[9, 9, 9, 2]",837,253,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 9, 2]]",p90,hha-original,"[9, 9, 9, 2]",837,253,837,253,1,1,0,,996,1134,1174
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 9, 2]]",p90,dbsh-original,"[9, 9, 9, 2]",837,253,837,253,1,1,0,,996,1134,1174
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 9, 2]]",p90,sbsh-original-r1,"[9, 9, 9, 2]",837,253,837,253,1,1,0,,996,1134,1174
+datasets/sepsis.txt,"[0,3]",300,"[[9, 9, 9, 2]]",p90,sbsh-original-rmax,"[9, 9, 9, 2]",837,253,837,253,1,1,0,,996,1134,1174
+datasets/sepsis.txt,"[0,3]",300,"[[9, 2, 2, 9]]",p90,none,"[9, 2, 2, 9]",985,372,,,,,,,,,
+datasets/sepsis.txt,"[0,3]",300,"[[9, 2, 2, 9]]",p90,hha-original,"[9, 2, 2, 9]",985,372,912,299,1,1,73,,1075,1198,1224
+datasets/sepsis.txt,"[0,3]",300,"[[9, 2, 2, 9]]",p90,dbsh-original,"[9, 2, 2, 9]",985,372,912,299,1,1,79,,1064,1182,1207
+datasets/sepsis.txt,"[0,3]",300,"[[9, 2, 2, 9]]",p90,sbsh-original-r1,"[9, 2, 2, 9]",985,372,805,299,1,1,210,,949,1060,1097
+datasets/sepsis.txt,"[0,3]",300,"[[9, 2, 2, 9]]",p90,sbsh-original-rmax,"[9, 2, 2, 9]",985,372,805,299,1,1,208,,949,1058,1095

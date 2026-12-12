@@ -1,0 +1,113 @@
+# run 20261212-142500-787_ADMIN-PC_1d695c868171_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario EXPOSE
+# options {machine=ADMIN-PC, dataset=datasets/hospital_billing.txt, format=SPMF, sigma=600, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, methods=hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax, timeLimit=1800, closure=necessary}
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,pattern,sup_no_before,sup_seq_before,sup_no_after,sup_seq_after,hidden_by_sequence_count,exposed,mask_count,status,sup_no_after_gplus1,sup_no_after_2gplus,sup_no_after_inf
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 0, 5]]",p10,none,"[8, 5, 0, 5]",851,851,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 0, 5]]",p10,hha-original,"[8, 5, 0, 5]",851,851,599,599,1,0,252,,627,627,1420
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 0, 5]]",p10,dbsh-original,"[8, 5, 0, 5]",851,851,599,599,1,0,252,,627,627,1387
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 0, 5]]",p10,sbsh-original-r1,"[8, 5, 0, 5]",851,851,599,599,1,0,252,,627,627,1387
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 0, 5]]",p10,sbsh-original-rmax,"[8, 5, 0, 5]",851,851,599,599,1,0,252,,627,627,1387
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 0, 12, 0]]",p10,none,"[5, 0, 12, 0]",615,614,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 0, 12, 0]]",p10,hha-original,"[5, 0, 12, 0]",615,614,600,599,1,1,15,,855,855,1388
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 0, 12, 0]]",p10,dbsh-original,"[5, 0, 12, 0]",615,614,600,599,1,1,15,,855,855,1386
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 0, 12, 0]]",p10,sbsh-original-r1,"[5, 0, 12, 0]",615,614,600,599,1,1,15,,855,855,1386
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 0, 12, 0]]",p10,sbsh-original-rmax,"[5, 0, 12, 0]",615,614,600,599,1,1,15,,855,855,1386
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 0, 0]]",p10,none,"[8, 13, 0, 0]",802,802,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 0, 0]]",p10,hha-original,"[8, 13, 0, 0]",802,802,599,599,1,0,203,,1286,1286,2074
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 0, 0]]",p10,dbsh-original,"[8, 13, 0, 0]",802,802,599,599,1,0,203,,1270,1270,2056
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 0, 0]]",p10,sbsh-original-r1,"[8, 13, 0, 0]",802,802,599,599,1,0,203,,1317,1317,2097
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 0, 0]]",p10,sbsh-original-rmax,"[8, 13, 0, 0]",802,802,599,599,1,0,203,,1317,1317,2097
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 0, 0]]",p10,none,"[13, 5, 0, 0]",792,792,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 0, 0]]",p10,hha-original,"[13, 5, 0, 0]",792,792,599,599,1,0,193,,1220,1220,1975
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 0, 0]]",p10,dbsh-original,"[13, 5, 0, 0]",792,792,599,599,1,0,193,,1220,1220,1968
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 0, 0]]",p10,sbsh-original-r1,"[13, 5, 0, 0]",792,792,599,599,1,0,193,,1220,1220,1968
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 0, 0]]",p10,sbsh-original-rmax,"[13, 5, 0, 0]",792,792,599,599,1,0,193,,1220,1220,1968
+datasets/hospital_billing.txt,"[0,1]",600,"[[0, 0]]",p30,none,"[0, 0]",984,839,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[0, 0]]",p30,hha-original,"[0, 0]",984,839,744,599,1,1,240,,1553,1553,2354
+datasets/hospital_billing.txt,"[0,1]",600,"[[0, 0]]",p30,dbsh-original,"[0, 0]",984,839,744,599,1,1,240,,1556,1556,2354
+datasets/hospital_billing.txt,"[0,1]",600,"[[0, 0]]",p30,sbsh-original-r1,"[0, 0]",984,839,727,599,1,1,257,,1535,1535,2337
+datasets/hospital_billing.txt,"[0,1]",600,"[[0, 0]]",p30,sbsh-original-rmax,"[0, 0]",984,839,727,599,1,1,257,,1535,1535,2337
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 8, 5, 5]]",p30,none,"[11, 8, 5, 5]",1158,1158,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 8, 5, 5]]",p30,hha-original,"[11, 8, 5, 5]",1158,1158,599,599,1,0,559,,711,711,3091
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 8, 5, 5]]",p30,dbsh-original,"[11, 8, 5, 5]",1158,1158,599,599,1,0,559,,711,711,3091
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 8, 5, 5]]",p30,sbsh-original-r1,"[11, 8, 5, 5]",1158,1158,599,599,1,0,559,,711,711,3091
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 8, 5, 5]]",p30,sbsh-original-rmax,"[11, 8, 5, 5]",1158,1158,599,599,1,0,559,,711,711,3091
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 11, 11]]",p30,none,"[11, 11, 11]",1095,60,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 11, 11]]",p30,hha-original,"[11, 11, 11]",1095,60,1095,60,1,1,0,,1095,1095,1095
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 11, 11]]",p30,dbsh-original,"[11, 11, 11]",1095,60,1095,60,1,1,0,,1095,1095,1095
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 11, 11]]",p30,sbsh-original-r1,"[11, 11, 11]",1095,60,1095,60,1,1,0,,1095,1095,1095
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 11, 11]]",p30,sbsh-original-rmax,"[11, 11, 11]",1095,60,1095,60,1,1,0,,1095,1095,1095
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 13, 5, 5]]",p30,none,"[11, 13, 5, 5]",903,903,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 13, 5, 5]]",p30,hha-original,"[11, 13, 5, 5]",903,903,599,599,1,0,304,,924,924,3338
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 13, 5, 5]]",p30,dbsh-original,"[11, 13, 5, 5]",903,903,599,599,1,0,304,,924,924,3338
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 13, 5, 5]]",p30,sbsh-original-r1,"[11, 13, 5, 5]",903,903,599,599,1,0,304,,924,924,3338
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 13, 5, 5]]",p30,sbsh-original-rmax,"[11, 13, 5, 5]",903,903,599,599,1,0,304,,924,924,3338
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 5]]",p50,none,"[5, 5]",1369,1291,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 5]]",p50,hha-original,"[5, 5]",1369,1291,677,599,1,1,692,,807,807,3494
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 5]]",p50,dbsh-original,"[5, 5]",1369,1291,677,599,1,1,692,,811,811,3494
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 5]]",p50,sbsh-original-r1,"[5, 5]",1369,1291,654,599,1,1,715,,787,787,3471
+datasets/hospital_billing.txt,"[0,1]",600,"[[5, 5]]",p50,sbsh-original-rmax,"[5, 5]",1369,1291,654,599,1,1,715,,787,787,3471
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 0, 16, 0]]",p50,none,"[13, 0, 16, 0]",1413,1412,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 0, 16, 0]]",p50,hha-original,"[13, 0, 16, 0]",1413,1412,600,599,1,1,813,,629,629,1459
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 0, 16, 0]]",p50,dbsh-original,"[13, 0, 16, 0]",1413,1412,600,599,1,1,813,,628,628,1416
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 0, 16, 0]]",p50,sbsh-original-r1,"[13, 0, 16, 0]",1413,1412,600,599,1,1,813,,628,628,1417
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 0, 16, 0]]",p50,sbsh-original-rmax,"[13, 0, 16, 0]",1413,1412,600,599,1,1,813,,747,747,1539
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 13]]",p50,none,"[8, 5, 8, 13]",1704,1559,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 13]]",p50,hha-original,"[8, 5, 8, 13]",1704,1559,744,599,1,1,960,,877,877,1478
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 13]]",p50,dbsh-original,"[8, 5, 8, 13]",1704,1559,744,599,1,1,960,,882,882,1445
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 13]]",p50,sbsh-original-r1,"[8, 5, 8, 13]",1704,1559,706,599,1,1,998,,839,839,1408
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 13]]",p50,sbsh-original-rmax,"[8, 5, 8, 13]",1704,1559,706,599,1,1,998,,842,842,1416
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 5]]",p50,none,"[8, 5, 8, 5]",1698,1549,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 5]]",p50,hha-original,"[8, 5, 8, 5]",1698,1549,748,599,1,1,950,,864,864,1482
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 5]]",p50,dbsh-original,"[8, 5, 8, 5]",1698,1549,748,599,1,1,950,,870,870,1452
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 5]]",p50,sbsh-original-r1,"[8, 5, 8, 5]",1698,1549,708,599,1,1,990,,824,824,1413
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 8, 5]]",p50,sbsh-original-rmax,"[8, 5, 8, 5]",1698,1549,708,599,1,1,990,,824,824,1413
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13, 0]]",p70,none,"[13, 14, 13, 0]",1910,1905,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13, 0]]",p70,hha-original,"[13, 14, 13, 0]",1910,1905,604,599,1,1,1306,,842,842,1591
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13, 0]]",p70,dbsh-original,"[13, 14, 13, 0]",1910,1905,604,599,1,1,1306,,841,841,1423
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13, 0]]",p70,sbsh-original-r1,"[13, 14, 13, 0]",1910,1905,604,599,1,1,1306,,841,841,1423
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13, 0]]",p70,sbsh-original-rmax,"[13, 14, 13, 0]",1910,1905,604,599,1,1,1306,,841,841,1423
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13]]",p70,none,"[13, 14, 13]",2268,2037,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13]]",p70,hha-original,"[13, 14, 13]",2268,2037,830,599,1,1,1438,,1094,1094,1736
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13]]",p70,dbsh-original,"[13, 14, 13]",2268,2037,830,599,1,1,1438,,1106,1106,1708
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13]]",p70,sbsh-original-r1,"[13, 14, 13]",2268,2037,719,599,1,1,1549,,991,991,1604
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 14, 13]]",p70,sbsh-original-rmax,"[13, 14, 13]",2268,2037,719,599,1,1,1549,,991,991,1604
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 14, 8]]",p70,none,"[8, 5, 14, 8]",1834,1665,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 14, 8]]",p70,hha-original,"[8, 5, 14, 8]",1834,1665,768,599,1,1,1066,,794,794,1379
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 14, 8]]",p70,dbsh-original,"[8, 5, 14, 8]",1834,1665,768,599,1,1,1066,,795,795,1347
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 14, 8]]",p70,sbsh-original-r1,"[8, 5, 14, 8]",1834,1665,718,599,1,1,1116,,746,746,1298
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 5, 14, 8]]",p70,sbsh-original-rmax,"[8, 5, 14, 8]",1834,1665,718,599,1,1,1116,,746,746,1298
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 8, 13]]",p70,none,"[13, 5, 8, 13]",1748,1591,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 8, 13]]",p70,hha-original,"[13, 5, 8, 13]",1748,1591,756,599,1,1,992,,877,877,1453
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 8, 13]]",p70,dbsh-original,"[13, 5, 8, 13]",1748,1591,756,599,1,1,992,,877,877,1407
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 8, 13]]",p70,sbsh-original-r1,"[13, 5, 8, 13]",1748,1591,713,599,1,1,1033,,834,834,1371
+datasets/hospital_billing.txt,"[0,1]",600,"[[13, 5, 8, 13]]",p70,sbsh-original-rmax,"[13, 5, 8, 13]",1748,1591,713,599,1,1,1035,,832,832,1365
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 13]]",p90,none,"[1, 1, 8, 13]",2587,2587,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 13]]",p90,hha-original,"[1, 1, 8, 13]",2587,2587,599,599,1,0,1988,,632,632,833
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 13]]",p90,dbsh-original,"[1, 1, 8, 13]",2587,2587,599,599,1,0,1988,,632,632,832
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 13]]",p90,sbsh-original-r1,"[1, 1, 8, 13]",2587,2587,599,599,1,0,1988,,634,634,836
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 13]]",p90,sbsh-original-rmax,"[1, 1, 8, 13]",2587,2587,599,599,1,0,1988,,634,634,836
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 14, 8]]",p90,none,"[8, 13, 14, 8]",2495,2230,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 14, 8]]",p90,hha-original,"[8, 13, 14, 8]",2495,2230,864,599,1,1,1631,,955,955,1559
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 14, 8]]",p90,dbsh-original,"[8, 13, 14, 8]",2495,2230,864,599,1,1,1631,,940,940,1537
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 14, 8]]",p90,sbsh-original-r1,"[8, 13, 14, 8]",2495,2230,722,599,1,1,1761,,799,799,1409
+datasets/hospital_billing.txt,"[0,1]",600,"[[8, 13, 14, 8]]",p90,sbsh-original-rmax,"[8, 13, 14, 8]",2495,2230,722,599,1,1,1773,,798,798,1396
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 5]]",p90,none,"[1, 1, 8, 5]",2507,2507,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 5]]",p90,hha-original,"[1, 1, 8, 5]",2507,2507,599,599,1,0,1908,,649,649,879
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 5]]",p90,dbsh-original,"[1, 1, 8, 5]",2507,2507,599,599,1,0,1908,,649,649,878
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 5]]",p90,sbsh-original-r1,"[1, 1, 8, 5]",2507,2507,599,599,1,0,1908,,649,649,878
+datasets/hospital_billing.txt,"[0,1]",600,"[[1, 1, 8, 5]]",p90,sbsh-original-rmax,"[1, 1, 8, 5]",2507,2507,599,599,1,0,1908,,649,649,878
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 1, 1, 8]]",p90,none,"[11, 1, 1, 8]",2614,2614,,,,,,,,,
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 1, 1, 8]]",p90,hha-original,"[11, 1, 1, 8]",2614,2614,599,599,1,0,2015,,613,613,774
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 1, 1, 8]]",p90,dbsh-original,"[11, 1, 1, 8]",2614,2614,599,599,1,0,2015,,613,613,774
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 1, 1, 8]]",p90,sbsh-original-r1,"[11, 1, 1, 8]",2614,2614,599,599,1,0,2016,,613,613,774
+datasets/hospital_billing.txt,"[0,1]",600,"[[11, 1, 1, 8]]",p90,sbsh-original-rmax,"[11, 1, 1, 8]",2614,2614,599,599,1,0,2016,,613,613,774

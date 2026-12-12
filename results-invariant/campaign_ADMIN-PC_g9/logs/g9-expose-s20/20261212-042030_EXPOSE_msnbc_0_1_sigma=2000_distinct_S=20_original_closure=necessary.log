@@ -1,0 +1,30 @@
+# cell EXPOSE msnbc [0,1] sigma=2000 distinct S=20 original closure=necessary
+# machine ADMIN-PC
+# exit 0 after 174 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 5690de2d86be
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+EXPOSE patterns left exposed under non-overlapping support by the published sequence-hiding methods
+# run 20261212-042032-996_ADMIN-PC_5690de2d86be_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 20, pool 98 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 19 -> 0, p30: 20 -> 1, p50: 19 -> 0, p70: 20 -> 1, p90: 20 -> 1
+set 0  hha-original           |R| 28501 exposed 0 of 20  16.3 s
+set 0  dbsh-original          |R| 1789 exposed 20 of 20  11.5 s
+set 0  sbsh-original-r1       |R| 2244 exposed 20 of 20  14.0 s
+set 0  sbsh-original-rmax     |R| 2245 exposed 20 of 20  13.8 s
+set 1  hha-original           |R| 49580 exposed 0 of 20  11.7 s
+set 1  dbsh-original          |R| 30172 exposed 19 of 20  9.6 s
+set 1  sbsh-original-r1       |R| 32278 exposed 15 of 20  12.2 s
+set 1  sbsh-original-rmax     |R| 32278 exposed 15 of 20  12.3 s
+set 2  hha-original           |R| 104951 exposed 14 of 20  7.6 s
+set 2  dbsh-original          |R| 100420 exposed 14 of 20  5.5 s
+set 2  sbsh-original-r1       |R| 99563 exposed 17 of 20  6.5 s
+set 2  sbsh-original-rmax     |R| 99563 exposed 17 of 20  6.4 s
+done in 172.0 s

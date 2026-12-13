@@ -1,0 +1,81 @@
+# run 20261213-152404-983_ADMIN-PC_4b7473167e03_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC3GAPS
+# options {machine=ADMIN-PC, dataset=datasets/protein_sdb1.txt, format=SPMF, sigma=400, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, hideGmax=4, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 11 candidates, 11 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 2 -> 2, p50: 2 -> 2, p70: 2 -> 2, p90: 3 -> 3
+# closure necessary
+# hide gap [0,4]
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,3,0.014218,0,0.007282,0.009005,669,669,1.000000,276,276,0,,212,211,208,3,0.014218,0.009005,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,3,0.014218,0,0.007282,0.009005,669,669,1.000000,0,0,0,,212,211,208,3,0.014218,0.009005,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,hha,HHA,,0.000000,6,0.028436,0,0.008000,0.011581,735,669,1.098655,0,0,0,,212,211,205,6,0.028436,0.011581,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,dbsh,DBSH,,0.000000,6,0.028436,0,0.008893,0.012999,817,669,1.221226,0,0,0,,212,211,205,6,0.028436,0.012999,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,sbsh-r1,SBSH-r1,,0.000000,5,0.023697,0,0.008893,0.012702,817,669,1.221226,0,0,0,,212,211,206,5,0.023697,0.012702,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,sbsh-rmax,SBSH-r2,,0.000000,5,0.023697,0,0.008893,0.012702,817,669,1.221226,0,0,0,,212,211,206,5,0.023697,0.012702,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,1,0.004739,0,0.007467,0.009207,686,686,1.000000,282,282,0,,212,211,210,1,0.004739,0.009207,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.004739,0,0.007467,0.009207,686,686,1.000000,0,0,0,,212,211,210,1,0.004739,0.009207,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,hha,HHA,,0.000000,3,0.014218,0,0.008185,0.011681,752,686,1.096210,0,0,0,,212,211,208,3,0.014218,0.011681,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,dbsh,DBSH,,0.000000,3,0.014218,0,0.009088,0.013067,835,686,1.217201,0,0,0,,212,211,208,3,0.014218,0.013067,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,sbsh-r1,SBSH-r1,,0.000000,3,0.014218,0,0.009067,0.012997,833,686,1.214286,0,0,0,,212,211,208,3,0.014218,0.012997,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,sbsh-rmax,SBSH-r2,,0.000000,3,0.014218,0,0.009067,0.012997,833,686,1.214286,0,0,0,,212,211,208,3,0.014218,0.012997,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,1,0.004739,0,0.007358,0.009181,676,676,1.000000,310,310,0,,212,211,210,1,0.004739,0.009181,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.004739,0,0.007358,0.009181,676,676,1.000000,0,0,0,,212,211,210,1,0.004739,0.009181,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,hha,HHA,,0.000000,4,0.018957,0,0.007967,0.011608,732,676,1.082840,0,0,0,,212,211,207,4,0.018957,0.011608,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,dbsh,DBSH,,0.000000,6,0.028436,0,0.008849,0.012910,813,676,1.202663,0,0,0,,212,211,205,6,0.028436,0.012910,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,sbsh-r1,SBSH-r1,,0.000000,5,0.023697,0,0.008816,0.012687,810,676,1.198225,0,0,0,,212,211,206,5,0.023697,0.012687,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,sbsh-rmax,SBSH-r2,,0.000000,5,0.023697,0,0.008816,0.012687,810,676,1.198225,0,0,0,,212,211,206,5,0.023697,0.012687,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,4,0.018957,0,0.008501,0.010792,781,781,1.000000,307,307,0,,212,211,207,4,0.018957,0.010792,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,4,0.018957,0,0.008501,0.010792,781,781,1.000000,0,0,0,,212,211,207,4,0.018957,0.010792,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,hha,HHA,,0.000000,6,0.028436,0,0.009317,0.013652,856,781,1.096031,0,0,0,,212,211,205,6,0.028436,0.013652,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,dbsh,DBSH,,0.000000,8,0.037915,0,0.010601,0.015708,974,781,1.247119,0,0,0,,212,211,203,8,0.037915,0.015708,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,sbsh-r1,SBSH-r1,,0.000000,7,0.033175,0,0.010601,0.015499,974,781,1.247119,0,0,0,,212,211,204,7,0.033175,0.015499,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,sbsh-rmax,SBSH-r2,,0.000000,7,0.033175,0,0.010601,0.015499,974,781,1.247119,0,0,0,,212,211,204,7,0.033175,0.015499,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,0,0.000000,0,0.008707,0.010848,800,800,1.000000,337,337,0,,212,211,211,0,0.000000,0.010848,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,0,0.000000,0,0.008707,0.010848,800,800,1.000000,0,0,0,,212,211,211,0,0.000000,0.010848,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,hha,HHA,,0.000000,5,0.023697,0,0.009513,0.013467,874,800,1.092500,0,0,0,,212,211,206,5,0.023697,0.013467,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,dbsh,DBSH,,0.000000,5,0.023697,0,0.010873,0.015482,999,800,1.248750,0,0,0,,212,211,206,5,0.023697,0.015482,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,sbsh-r1,SBSH-r1,,0.000000,6,0.028436,0,0.010841,0.015370,996,800,1.245000,0,0,0,,212,211,205,6,0.028436,0.015370,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,sbsh-rmax,SBSH-r2,,0.000000,6,0.028436,0,0.010841,0.015370,996,800,1.245000,0,0,0,,212,211,205,6,0.028436,0.015370,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,2,0.009479,0,0.008925,0.010515,820,820,1.000000,299,299,0,,212,211,209,2,0.009479,0.010515,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,2,0.009479,0,0.008925,0.010515,820,820,1.000000,0,0,0,,212,211,209,2,0.009479,0.010515,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,hha,HHA,,0.000000,2,0.009479,0,0.009785,0.013199,899,820,1.096341,0,0,0,,212,211,209,2,0.009479,0.013199,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,dbsh,DBSH,,0.000000,3,0.014218,0,0.011124,0.015209,1022,820,1.246341,0,0,0,,212,211,208,3,0.014218,0.015209,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,sbsh-r1,SBSH-r1,,0.000000,3,0.014218,0,0.011091,0.015083,1019,820,1.242683,0,0,0,,212,211,208,3,0.014218,0.015083,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,sbsh-rmax,SBSH-r2,,0.000000,3,0.014218,0,0.011091,0.015083,1019,820,1.242683,0,0,0,,212,211,208,3,0.014218,0.015083,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,1,0.004739,0,0.010253,0.014559,942,942,1.000000,359,359,0,,212,211,210,1,0.004739,0.014559,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.004739,0,0.010253,0.014559,942,942,1.000000,0,0,0,,212,211,210,1,0.004739,0.014559,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,hha,HHA,,0.000000,4,0.018957,0,0.011059,0.016755,1016,942,1.078556,0,0,0,,212,211,207,4,0.018957,0.016755,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,dbsh,DBSH,,0.000000,4,0.018957,0,0.012430,0.018934,1142,942,1.212314,0,0,0,,212,211,207,4,0.018957,0.018934,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,sbsh-r1,SBSH-r1,,0.000000,4,0.018957,0,0.012408,0.018841,1140,942,1.210191,0,0,0,,212,211,207,4,0.018957,0.018841,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,sbsh-rmax,SBSH-r2,,0.000000,4,0.018957,0,0.012408,0.018841,1140,942,1.210191,0,0,0,,212,211,207,4,0.018957,0.018841,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,2,0.009479,0,0.013780,0.018304,1266,1266,1.000000,401,401,0,,212,211,209,2,0.009479,0.018304,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.004739,0,0.013780,0.017573,1266,1266,1.000000,0,0,0,,212,211,210,1,0.004739,0.017573,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,hha,HHA,,0.000000,3,0.014218,0,0.014552,0.021206,1337,1266,1.056082,0,0,0,,212,211,208,3,0.014218,0.021206,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,dbsh,DBSH,,0.000000,3,0.014218,0,0.016686,0.024630,1533,1266,1.210900,0,0,0,,212,211,208,3,0.014218,0.024630,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,sbsh-r1,SBSH-r1,,0.000000,3,0.014218,0,0.016566,0.024486,1522,1266,1.202212,0,0,0,,212,211,208,3,0.014218,0.024486,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,sbsh-rmax,SBSH-r2,,0.000000,3,0.014218,0,0.016566,0.024486,1522,1266,1.202212,0,0,0,,212,211,208,3,0.014218,0.024486,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,3,0.014218,0,0.017459,0.024692,1604,1604,1.000000,382,382,0,,212,211,208,3,0.014218,0.024692,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,2,0.009479,0,0.017459,0.023998,1604,1604,1.000000,0,0,0,,212,211,209,2,0.009479,0.023998,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,hha,HHA,,0.000000,3,0.014218,0,0.018188,0.027526,1671,1604,1.041771,0,0,0,,212,211,208,3,0.014218,0.027526,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,dbsh,DBSH,,0.000000,4,0.018957,0,0.021301,0.033022,1957,1604,1.220075,0,0,0,,212,211,207,4,0.018957,0.033022,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,sbsh-r1,SBSH-r1,,0.000000,4,0.018957,0,0.021116,0.032342,1940,1604,1.209476,0,0,0,,212,211,207,4,0.018957,0.032342,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,sbsh-rmax,SBSH-r2,,0.000000,4,0.018957,0,0.021116,0.032342,1940,1604,1.209476,0,0,0,,212,211,207,4,0.018957,0.032342,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,1,0.004739,0,0.022073,0.032779,2028,2028,1.000000,441,441,0,,212,211,210,1,0.004739,0.032779,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.004739,0,0.022073,0.032779,2028,2028,1.000000,0,0,0,,212,211,210,1,0.004739,0.032779,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,hha,HHA,,0.000000,1,0.004739,0,0.023380,0.036348,2148,2028,1.059172,0,0,0,,212,211,210,1,0.004739,0.036348,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,dbsh,DBSH,,0.000000,3,0.014218,0,0.029094,0.046834,2673,2028,1.318047,0,0,0,,212,211,208,3,0.014218,0.046834,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,sbsh-r1,SBSH-r1,,0.000000,2,0.009479,0,0.028778,0.045752,2644,2028,1.303748,0,0,0,,212,211,209,2,0.009479,0.045752,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,sbsh-rmax,SBSH-r2,,0.000000,2,0.009479,0,0.028778,0.045752,2644,2028,1.303748,0,0,0,,212,211,209,2,0.009479,0.045752,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,0,0.000000,0,0.025437,0.034420,2337,2337,1.000000,450,450,0,,212,211,211,0,0.000000,0.034420,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,0,0.000000,0,0.025437,0.034420,2337,2337,1.000000,0,0,0,,212,211,211,0,0.000000,0.034420,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,hha,HHA,,0.000000,3,0.014218,0,0.026525,0.037772,2437,2337,1.042790,0,0,0,,212,211,208,3,0.014218,0.037772,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,dbsh,DBSH,,0.000000,5,0.023697,0,0.031815,0.046623,2923,2337,1.250749,0,0,0,,212,211,206,5,0.023697,0.046623,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,sbsh-r1,SBSH-r1,,0.000000,5,0.023697,0,0.031815,0.046819,2923,2337,1.250749,0,0,0,,212,211,206,5,0.023697,0.046819,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,sbsh-rmax,SBSH-r2,,0.000000,5,0.023697,0,0.031815,0.046819,2923,2337,1.250749,0,0,0,,212,211,206,5,0.023697,0.046819,211,

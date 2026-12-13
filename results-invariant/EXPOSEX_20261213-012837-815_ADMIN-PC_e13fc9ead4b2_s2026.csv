@@ -1,0 +1,18 @@
+# run 20261213-012837-815_ADMIN-PC_e13fc9ead4b2_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario EXPOSEX
+# options {machine=ADMIN-PC, dataset=datasets/foursquare_nyc.txt, format=SPMF, sigma=400, gmin=0, gmax=3, maxPatternLength=3, sensitiveItems=75,141, methods=hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax,cut-hide-rw-ls, timeLimit=1800, closure=necessary}
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,sensitive,still_seq_frequent,fseq_before,fseq_watched,lost_seq,fseq_after,ghost_seq,lost_paper,watched_paper,status
+datasets/foursquare_nyc.txt,"[0,3]",400,"[[75], [141], [75, 94], [75, 121], [121, 75], [121, 141], [141, 121], [141, 141], [141, 141, 141]]",items,hha-original,480,9,0,51,49,0,49,0,0,381,
+datasets/foursquare_nyc.txt,"[0,3]",400,"[[75], [141], [75, 94], [75, 121], [121, 75], [121, 141], [141, 121], [141, 141], [141, 141, 141]]",items,dbsh-original,213,9,0,51,49,0,49,0,0,381,
+datasets/foursquare_nyc.txt,"[0,3]",400,"[[75], [141], [75, 94], [75, 121], [121, 75], [121, 141], [141, 121], [141, 141], [141, 141, 141]]",items,sbsh-original-r1,1558,9,0,51,49,0,49,0,0,381,
+datasets/foursquare_nyc.txt,"[0,3]",400,"[[75], [141], [75, 94], [75, 121], [121, 75], [121, 141], [141, 121], [141, 141], [141, 141, 141]]",items,sbsh-original-rmax,1558,9,0,51,49,0,49,0,0,381,
+datasets/foursquare_nyc.txt,"[0,3]",400,"[[75], [141], [75, 94], [75, 121], [121, 75], [121, 141], [141, 121], [141, 141], [141, 141, 141]]",items,cut-hide-rw-ls,5058,9,0,51,49,0,49,0,0,381,

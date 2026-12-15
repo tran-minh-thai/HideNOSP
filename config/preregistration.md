@@ -1775,3 +1775,24 @@ nothing and said so.
 
 **Unchanged:** all of sections 1–26; section 27 except its cell list and its statement that several sensitive patterns
 are unaffected.
+
+## 29. Addendum of 2026-12-15 — batch g9-gaps-inf dropped (decision of the author, before its results were read)
+
+**What changes.** Batch `g9-gaps-inf` (SC3GAPS and SC3GAPSX, every method hiding under [g⁻, ∞]) is not run. It was
+stopped on the measuring machine after 2 of its 54 cells; the files of those 2 cells are not read by any analysis. Of
+these cells only the running time printed on the status channel was seen, no result column.
+
+**Why.** No reviewer comment and no related work asks for hiding under an unbounded gap. The recipient's unbounded gap is
+still measured where the reviewers asked for it: EXPOSE reports the support after masking under G = ∞
+(`sup_no_after_inf`, section 24.2). Hiding under [g⁻, ∞], with |R| and Lost under the gap of the run, is already reported
+from `g8-wide-inf` (SC3WIDE, the same 54 cells of `sc3-s1`, section 23.10). The batch cost several hours per cell on the
+protein datasets at gap [0, 3] in `g9-gaps-4x`, and grows with G.
+
+**Sections changed.**
+- 24.1: the monotone check of SC3GAPSX runs over the batches `g9-gaps-2x` and `g9-gaps-4x`.
+- 24.2: the share frequent again after deletion (SC3GAPSX) is reported for G = 2g⁺ and 4g⁺.
+- 24.3: SC3GAPS is reported for G ∈ {2g⁺, 4g⁺}; `g9-gaps-g` stays the control.
+- 24.4: SC3GAPS, descriptive, for G ∈ {2g⁺, 4g⁺}.
+
+**Unchanged:** all of sections 1–28 apart from the lists above; the batch definition in `tools/campaign.py` stays, so
+the files already written can still be traced.

@@ -1,0 +1,43 @@
+# cell SC4Z protein_sdb1 [0,1] sigma=800 repeated S=1 r=1 zhao closure=necessary
+# machine ADMIN-PC
+# exit 0 after 21 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = b12c02cc0b1b
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC4Z the comparison under HIDE-SEQ with r = 1 against the methods of Zhao, Chen and Zhang (2025)
+# run 20261215-083043-111_ADMIN-PC_b12c02cc0b1b_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+WARNING: the pool gives 4 distinct sets, not 20; the cell runs with these and the result file header says so. No set is repeated to make up the number.
+set 0  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R|  824  lost    1 (0.0185)  supDist 0.0088  1.0 s
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R|  824  lost    1 (0.0185)  supDist 0.0088  0.1 s
+set 0  fph                                |R|  824  lost    2 (0.0370)  supDist 0.0102  0.0 s
+set 0  dbph                               |R|  824  lost    1 (0.0185)  supDist 0.0099  0.0 s
+set 0  ssph                               |R|  916  lost    1 (0.0185)  supDist 0.0113  0.1 s
+set 0  ssph-watched                       |R|  876  lost    1 (0.0185)  supDist 0.0094  1.1 s
+set 1  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R|  933  lost    1 (0.0185)  supDist 0.0116  0.5 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R|  933  lost    1 (0.0185)  supDist 0.0116  0.1 s
+set 1  fph                                |R|  933  lost    4 (0.0741)  supDist 0.0135  0.0 s
+set 1  dbph                               |R|  933  lost    2 (0.0370)  supDist 0.0122  0.0 s
+set 1  ssph                               |R| 1047  lost    2 (0.0370)  supDist 0.0141  0.0 s
+set 1  ssph-watched                       |R| 1008  lost    1 (0.0185)  supDist 0.0120  1.5 s
+set 2  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1056  lost    1 (0.0185)  supDist 0.0148  0.5 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1056  lost    1 (0.0185)  supDist 0.0148  0.1 s
+set 2  fph                                |R| 1056  lost    3 (0.0556)  supDist 0.0166  0.0 s
+set 2  dbph                               |R| 1056  lost    3 (0.0556)  supDist 0.0163  0.0 s
+set 2  ssph                               |R| 1197  lost    3 (0.0556)  supDist 0.0191  0.0 s
+set 2  ssph-watched                       |R| 1121  lost    0 (0.0000)  supDist 0.0157  1.9 s
+set 3  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1437  lost    0 (0.0000)  supDist 0.0171  0.5 s
+set 3  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1437  lost    0 (0.0000)  supDist 0.0171  0.1 s
+set 3  fph                                |R| 1437  lost    2 (0.0370)  supDist 0.0186  0.0 s
+set 3  dbph                               |R| 1437  lost    3 (0.0556)  supDist 0.0193  0.0 s
+set 3  ssph                               |R| 1682  lost    3 (0.0556)  supDist 0.0237  0.1 s
+set 3  ssph-watched                       |R| 1570  lost    0 (0.0000)  supDist 0.0180  4.8 s
+done in 18.1 s

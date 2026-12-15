@@ -1,0 +1,33 @@
+# run 20261215-080306-404_ADMIN-PC_363548bd52f7_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=ADMIN-PC, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, methods=cut-hide-rw-ls,cut-hide,fph,dbph,ssph,ssph-watched, r=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,1,0.066667,0,0.058038,0.078469,1733,1733,1.000000,0,0,0,,16,15,14,1,0.066667,0.078469,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,1,0.066667,0,0.058038,0.078469,1733,1733,1.000000,484,484,0,,16,15,14,1,0.066667,0.078469,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,fph,fph,,0.000000,1,0.066667,0,0.059645,0.088680,1781,1733,1.027698,0,0,0,,16,15,14,1,0.066667,0.088680,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,dbph,dbph,,0.000000,2,0.133333,0,0.058640,0.087287,1751,1733,1.010387,0,0,0,,16,15,13,2,0.133333,0.087287,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,ssph,ssph,,0.000000,4,0.266667,0,0.092029,0.133671,2748,1733,1.585690,0,0,0,,16,15,11,4,0.266667,0.133671,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,ssph-watched,ssph-watched,,0.000000,1,0.066667,0,0.069893,0.101062,2087,1733,1.204270,0,0,0,,16,15,14,1,0.066667,0.101062,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,3,0.200000,0,0.113865,0.093557,3400,3400,1.000000,0,0,0,,16,15,12,3,0.200000,0.093557,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,3,0.200000,0,0.113865,0.093557,3400,3400,1.000000,498,498,0,,16,15,12,3,0.200000,0.093557,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,fph,fph,,0.000000,3,0.200000,0,0.113865,0.105266,3400,3400,1.000000,0,0,0,,16,15,12,3,0.200000,0.105266,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,dbph,dbph,,0.000000,3,0.200000,0,0.114166,0.097763,3409,3400,1.002647,0,0,0,,16,15,12,3,0.200000,0.097763,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,ssph,ssph,,0.000000,4,0.266667,0,0.154956,0.151266,4627,3400,1.360882,0,0,0,,16,15,11,4,0.266667,0.151266,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,ssph-watched,ssph-watched,,0.000000,3,0.200000,0,0.132686,0.113076,3962,3400,1.165294,0,0,0,,16,15,12,3,0.200000,0.113076,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",,0.000000,3,0.200000,0,0.123275,0.150591,3681,3681,1.000000,0,0,0,,16,15,12,2,0.142857,0.112747,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,3,0.200000,0,0.123275,0.150591,3681,3681,1.000000,498,498,0,,16,15,12,2,0.142857,0.112747,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,fph,fph,,0.000000,4,0.266667,0,0.123275,0.159361,3681,3681,1.000000,0,0,0,,16,15,11,3,0.214286,0.121907,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,dbph,dbph,,0.000000,4,0.266667,0,0.123610,0.155651,3691,3681,1.002717,0,0,0,,16,15,11,3,0.214286,0.118032,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,ssph,ssph,,0.000000,6,0.400000,0,0.171232,0.226461,5113,3681,1.389025,0,0,0,,16,15,9,5,0.357143,0.191997,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,ssph-watched,ssph-watched,,0.000000,5,0.333333,0,0.141326,0.173051,4220,3681,1.146428,0,0,0,,16,15,10,4,0.285714,0.136207,14,

@@ -1,0 +1,138 @@
+# cell SC4Z msnbc [0,3] sigma=1000 repeated S=1 r=1 zhao closure=necessary
+# machine ADMIN-PC
+# exit 0 after 6772 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 29e71945eff6
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC4Z the comparison under HIDE-SEQ with r = 1 against the methods of Zhao, Chen and Zhang (2025)
+# run 20261217-132124-240_ADMIN-PC_29e71945eff6_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, repeated-item pool 885 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 177 -> 4, p30: 177 -> 4, p50: 177 -> 4, p70: 177 -> 4, p90: 177 -> 4
+set 0  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1084  lost   11 (0.0082)  supDist 0.0101  35.0 s
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1084  lost   12 (0.0090)  supDist 0.0101  28.5 s
+set 0  fph                                |R| 1353  lost   30 (0.0225)  supDist 0.0131  0.1 s
+set 0  dbph                               |R| 1084  lost   27 (0.0202)  supDist 0.0112  0.0 s
+set 0  ssph                               |R| 1399  lost   31 (0.0232)  supDist 0.0137  0.3 s
+set 0  ssph-watched                       |R| 1459  lost   14 (0.0105)  supDist 0.0138  15.5 s
+set 1  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1049  lost   14 (0.0105)  supDist 0.0114  33.0 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1049  lost   14 (0.0105)  supDist 0.0114  28.5 s
+set 1  fph                                |R| 1251  lost   17 (0.0127)  supDist 0.0125  0.0 s
+set 1  dbph                               |R| 1055  lost   21 (0.0157)  supDist 0.0130  0.0 s
+set 1  ssph                               |R| 1276  lost   31 (0.0232)  supDist 0.0152  0.4 s
+set 1  ssph-watched                       |R| 1658  lost   13 (0.0097)  supDist 0.0158  21.8 s
+set 2  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R|  993  lost    6 (0.0045)  supDist 0.0027  30.8 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R|  993  lost    7 (0.0052)  supDist 0.0027  28.6 s
+set 2  fph                                |R| 1170  lost   13 (0.0097)  supDist 0.0053  0.0 s
+set 2  dbph                               |R|  996  lost    7 (0.0052)  supDist 0.0025  0.0 s
+set 2  ssph                               |R| 1327  lost   12 (0.0090)  supDist 0.0030  0.1 s
+set 2  ssph-watched                       |R| 1234  lost    2 (0.0015)  supDist 0.0036  3.0 s
+set 3  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1032  lost   12 (0.0090)  supDist 0.0071  32.6 s
+set 3  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1032  lost   14 (0.0105)  supDist 0.0072  28.6 s
+set 3  fph                                |R| 1557  lost   16 (0.0120)  supDist 0.0113  0.0 s
+set 3  dbph                               |R| 1047  lost   28 (0.0210)  supDist 0.0087  0.0 s
+set 3  ssph                               |R| 1188  lost   29 (0.0217)  supDist 0.0095  0.3 s
+set 3  ssph-watched                       |R| 1684  lost   14 (0.0105)  supDist 0.0106  16.5 s
+set 4  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1281  lost   19 (0.0142)  supDist 0.0101  34.0 s
+set 4  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1281  lost   19 (0.0142)  supDist 0.0101  28.6 s
+set 4  fph                                |R| 1782  lost   27 (0.0202)  supDist 0.0163  0.0 s
+set 4  dbph                               |R| 1283  lost   23 (0.0172)  supDist 0.0098  0.0 s
+set 4  ssph                               |R| 1426  lost   26 (0.0195)  supDist 0.0099  0.3 s
+set 4  ssph-watched                       |R| 1822  lost   17 (0.0127)  supDist 0.0135  22.1 s
+set 5  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1305  lost   10 (0.0075)  supDist 0.0104  33.4 s
+set 5  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1305  lost   11 (0.0082)  supDist 0.0105  28.7 s
+set 5  fph                                |R| 1624  lost   26 (0.0195)  supDist 0.0130  0.0 s
+set 5  dbph                               |R| 1313  lost   30 (0.0225)  supDist 0.0127  0.0 s
+set 5  ssph                               |R| 1566  lost   39 (0.0292)  supDist 0.0150  0.3 s
+set 5  ssph-watched                       |R| 1913  lost    9 (0.0067)  supDist 0.0140  23.9 s
+set 6  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1161  lost    8 (0.0060)  supDist 0.0043  31.7 s
+set 6  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1161  lost    8 (0.0060)  supDist 0.0043  28.7 s
+set 6  fph                                |R| 1469  lost   17 (0.0127)  supDist 0.0074  0.0 s
+set 6  dbph                               |R| 1168  lost   15 (0.0112)  supDist 0.0044  0.0 s
+set 6  ssph                               |R| 1486  lost   17 (0.0127)  supDist 0.0054  0.1 s
+set 6  ssph-watched                       |R| 1461  lost    9 (0.0067)  supDist 0.0058  5.1 s
+set 7  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1189  lost    9 (0.0067)  supDist 0.0107  33.7 s
+set 7  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1189  lost   10 (0.0075)  supDist 0.0108  28.6 s
+set 7  fph                                |R| 1683  lost   29 (0.0217)  supDist 0.0158  0.0 s
+set 7  dbph                               |R| 1192  lost   28 (0.0210)  supDist 0.0133  0.0 s
+set 7  ssph                               |R| 1459  lost   32 (0.0240)  supDist 0.0152  0.2 s
+set 7  ssph-watched                       |R| 1708  lost   14 (0.0105)  supDist 0.0141  19.3 s
+set 8  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1608  lost   17 (0.0127)  supDist 0.0126  34.3 s
+set 8  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1608  lost   18 (0.0135)  supDist 0.0128  28.8 s
+set 8  fph                                |R| 2119  lost   34 (0.0255)  supDist 0.0183  0.0 s
+set 8  dbph                               |R| 1616  lost   26 (0.0195)  supDist 0.0146  0.0 s
+set 8  ssph                               |R| 1980  lost   29 (0.0217)  supDist 0.0166  0.4 s
+set 8  ssph-watched                       |R| 2369  lost   19 (0.0142)  supDist 0.0165  31.4 s
+set 9  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1536  lost   15 (0.0112)  supDist 0.0074  31.4 s
+set 9  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1536  lost   15 (0.0112)  supDist 0.0074  28.7 s
+set 9  fph                                |R| 1573  lost   15 (0.0112)  supDist 0.0074  0.0 s
+set 9  dbph                               |R| 1582  lost   22 (0.0165)  supDist 0.0089  0.0 s
+set 9  ssph                               |R| 2114  lost   25 (0.0187)  supDist 0.0112  1.4 s
+set 9  ssph-watched                       |R| 2336  lost   17 (0.0127)  supDist 0.0095  14.3 s
+set 10  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1446  lost   14 (0.0105)  supDist 0.0063  32.3 s
+set 10  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1446  lost   17 (0.0127)  supDist 0.0064  28.7 s
+set 10  fph                                |R| 1588  lost   21 (0.0157)  supDist 0.0063  0.0 s
+set 10  dbph                               |R| 1454  lost   23 (0.0172)  supDist 0.0090  0.0 s
+set 10  ssph                               |R| 1767  lost   27 (0.0202)  supDist 0.0112  0.2 s
+set 10  ssph-watched                       |R| 1739  lost   17 (0.0127)  supDist 0.0088  9.9 s
+set 11  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 1601  lost   12 (0.0090)  supDist 0.0067  32.3 s
+set 11  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 1601  lost   14 (0.0105)  supDist 0.0067  28.9 s
+set 11  fph                                |R| 1886  lost   27 (0.0202)  supDist 0.0069  0.0 s
+set 11  dbph                               |R| 1605  lost   23 (0.0172)  supDist 0.0079  0.0 s
+set 11  ssph                               |R| 2064  lost   35 (0.0262)  supDist 0.0095  0.2 s
+set 11  ssph-watched                       |R| 2109  lost   19 (0.0142)  supDist 0.0086  13.7 s
+set 12  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 2913  lost   10 (0.0075)  supDist 0.0167  36.0 s
+set 12  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 2913  lost   12 (0.0090)  supDist 0.0170  28.9 s
+set 12  fph                                |R| 3594  lost   22 (0.0165)  supDist 0.0216  0.0 s
+set 12  dbph                               |R| 2950  lost   26 (0.0195)  supDist 0.0187  0.0 s
+set 12  ssph                               |R| 4014  lost   32 (0.0240)  supDist 0.0224  6.0 s
+set 12  ssph-watched                       |R| 4518  lost   13 (0.0097)  supDist 0.0231  97.5 s
+set 13  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 2749  lost   32 (0.0240)  supDist 0.0259  38.4 s
+set 13  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 2749  lost   33 (0.0247)  supDist 0.0263  28.6 s
+set 13  fph                                |R| 4233  lost   56 (0.0420)  supDist 0.0378  0.0 s
+set 13  dbph                               |R| 2754  lost   55 (0.0412)  supDist 0.0286  0.0 s
+set 13  ssph                               |R| 3685  lost   57 (0.0427)  supDist 0.0338  1.7 s
+set 13  ssph-watched                       |R| 4187  lost   30 (0.0225)  supDist 0.0333  109.2 s
+set 14  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 2006  lost   22 (0.0165)  supDist 0.0209  35.2 s
+set 14  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 2006  lost   26 (0.0195)  supDist 0.0213  28.6 s
+set 14  fph                                |R| 2607  lost   54 (0.0405)  supDist 0.0281  0.0 s
+set 14  dbph                               |R| 2027  lost   36 (0.0270)  supDist 0.0233  0.0 s
+set 14  ssph                               |R| 2793  lost   44 (0.0330)  supDist 0.0280  1.2 s
+set 14  ssph-watched                       |R| 2995  lost   26 (0.0195)  supDist 0.0269  63.4 s
+set 15  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 2363  lost   14 (0.0105)  supDist 0.0143  37.0 s
+set 15  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 2363  lost   15 (0.0112)  supDist 0.0145  28.9 s
+set 15  fph                                |R| 3373  lost   48 (0.0360)  supDist 0.0300  0.0 s
+set 15  dbph                               |R| 2369  lost   34 (0.0255)  supDist 0.0149  0.0 s
+set 15  ssph                               |R| 3113  lost   40 (0.0300)  supDist 0.0200  1.2 s
+set 15  ssph-watched                       |R| 3431  lost   14 (0.0105)  supDist 0.0213  68.5 s
+set 16  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 7139  lost   55 (0.0412)  supDist 0.0522  47.4 s
+set 16  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7139  lost   57 (0.0427)  supDist 0.0527  28.7 s
+set 16  fph                                |R| 9467  lost  102 (0.0765)  supDist 0.0709  0.0 s
+set 16  dbph                               |R| 7188  lost   77 (0.0577)  supDist 0.0567  0.1 s
+set 16  ssph                               |R| 11243  lost  114 (0.0855)  supDist 0.0772  13.2 s
+set 16  ssph-watched                       |R| 11966  lost   69 (0.0517)  supDist 0.0723  779.3 s
+set 17  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 9886  lost   92 (0.0690)  supDist 0.0735  52.0 s
+set 17  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 9886  lost  102 (0.0765)  supDist 0.0741  29.1 s
+set 17  fph                                |R| 11469  lost  168 (0.1259)  supDist 0.0899  0.0 s
+set 17  dbph                               |R| 10039  lost  113 (0.0847)  supDist 0.0789  0.0 s
+set 17  ssph                               |R| 14442  lost  160 (0.1199)  supDist 0.1020  13.9 s
+set 17  ssph-watched                       |R| 15516  lost  119 (0.0892)  supDist 0.0966  996.1 s
+set 18  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 7747  lost   65 (0.0487)  supDist 0.0574  50.3 s
+set 18  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7747  lost   65 (0.0487)  supDist 0.0574  29.1 s
+set 18  fph                                |R| 8245  lost  126 (0.0945)  supDist 0.0691  0.0 s
+set 18  dbph                               |R| 7910  lost   77 (0.0577)  supDist 0.0618  0.0 s
+set 18  ssph                               |R| 11764  lost  124 (0.0930)  supDist 0.0820  35.4 s
+set 18  ssph-watched                       |R| 12275  lost   63 (0.0472)  supDist 0.0740  851.8 s
+set 19  CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers) |R| 22061  lost  248 (0.1859)  supDist 0.1737  67.4 s
+set 19  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 22061  lost  256 (0.1919)  supDist 0.1747  29.1 s
+set 19  fph                                |R| 27265  lost  281 (0.2106)  supDist 0.2089  0.0 s
+set 19  dbph                               |R| 22579  lost  284 (0.2129)  supDist 0.1854  0.0 s
+set 19  ssph                               |R| 31162  lost  333 (0.2496)  supDist 0.2183  181.3 s
+set 19  ssph-watched                       OT after 1800.0 s (limit 1800.0 s)
+done in 6769.6 s

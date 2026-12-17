@@ -1,0 +1,37 @@
+# cell SC4Z dna_mt745584 [0,3] sigma=2500 distinct S=5 r=1 zhao closure=necessary
+# machine ADMIN-PC
+# exit 0 after 3284 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 86c5101297c0
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC4Z the comparison under HIDE-SEQ with r = 1 against the methods of Zhao, Chen and Zhang (2025)
+# run 20261217-172804-141_ADMIN-PC_86c5101297c0_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 5, pool 23 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 4 -> 0, p30: 5 -> 1, p50: 4 -> 0, p70: 5 -> 1, p90: 5 -> 1
+WARNING: the pool gives 3 distinct sets, not 20; the cell runs with these and the result file header says so. No set is repeated to make up the number.
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6653  lost   51 (0.8226)  supDist 0.4424  4.2 s
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6653  lost   51 (0.8226)  supDist 0.4424  4.0 s
+set 0  fph                                |R| 8199  lost   48 (0.7742)  supDist 0.6177  0.0 s
+set 0  dbph                               |R| 6238  lost   51 (0.8226)  supDist 0.4684  0.0 s
+set 0  ssph                               |R| 17222  lost   58 (0.9355)  supDist 0.8052  27.4 s
+set 0  ssph-watched                       |R| 10929  lost   49 (0.7903)  supDist 0.5279  999.1 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10043  lost   46 (0.7419)  supDist 0.4920  4.0 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10043  lost   46 (0.7419)  supDist 0.4920  4.0 s
+set 1  fph                                |R| 10598  lost   47 (0.7581)  supDist 0.5063  0.0 s
+set 1  dbph                               |R| 9903  lost   52 (0.8387)  supDist 0.5339  0.0 s
+set 1  ssph                               |R| 20992  lost   60 (0.9677)  supDist 0.8865  26.1 s
+set 1  ssph-watched                       |R| 12258  lost   40 (0.6452)  supDist 0.4915  835.7 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10684  lost   50 (0.8065)  supDist 0.6820  5.0 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10684  lost   50 (0.8065)  supDist 0.6820  5.0 s
+set 2  fph                                |R| 9762  lost   46 (0.7419)  supDist 0.6621  0.0 s
+set 2  dbph                               |R| 9660  lost   49 (0.7903)  supDist 0.6588  0.0 s
+set 2  ssph                               |R| 23806  lost   61 (0.9839)  supDist 0.9324  31.7 s
+set 2  ssph-watched                       |R| 14301  lost   50 (0.8065)  supDist 0.7318  1330.9 s
+done in 3282.1 s

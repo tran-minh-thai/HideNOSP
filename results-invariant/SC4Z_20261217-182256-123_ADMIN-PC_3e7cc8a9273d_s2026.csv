@@ -1,0 +1,45 @@
+# run 20261217-182256-123_ADMIN-PC_3e7cc8a9273d_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=ADMIN-PC, dataset=datasets/sepsis.txt, format=SPMF, sigma=300, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=repeated, timeLimit=1800, methods=cut-hide-rw-ls,cut-hide,fph,dbph,ssph,ssph-watched, r=1, closure=necessary}
+# sensitive sets: size 5, repeated-item pool 25 candidates, 5 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 5 -> 1, p30: 5 -> 1, p50: 5 -> 1, p70: 5 -> 1, p90: 5 -> 1
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,cut-hide-rw-ls,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,13,0.144444,0,0.052123,0.162828,793,0,,0,0,0,,95,90,77,12,0.134831,0.160042,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,13,0.144444,0,0.052123,0.162828,793,0,,0,0,0,,95,90,77,12,0.134831,0.160042,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,fph,fph,,0.000000,18,0.200000,0,0.057447,0.178877,874,0,,0,0,0,,95,90,72,17,0.191011,0.176064,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,dbph,dbph,,0.000000,18,0.200000,0,0.051794,0.155117,788,0,,0,0,0,,95,90,72,17,0.191011,0.151793,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,ssph,ssph,,0.000000,23,0.255556,0,0.094124,0.213653,1432,0,,0,0,0,,95,90,67,22,0.247191,0.209862,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,ssph-watched,ssph-watched,,0.000000,20,0.222222,0,0.090903,0.218228,1383,0,,0,0,0,,95,90,70,19,0.213483,0.215111,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,cut-hide-rw-ls,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,16,0.177778,0,0.044433,0.145739,676,0,,0,0,0,,95,90,74,16,0.177778,0.145739,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,16,0.177778,0,0.044433,0.145739,676,0,,0,0,0,,95,90,74,16,0.177778,0.145739,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,fph,fph,,0.000000,16,0.177778,0,0.043447,0.142692,661,0,,0,0,0,,95,90,74,16,0.177778,0.142692,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,dbph,dbph,,0.000000,16,0.177778,0,0.044104,0.147373,671,0,,0,0,0,,95,90,74,16,0.177778,0.147373,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,ssph,ssph,,0.000000,24,0.266667,0,0.098330,0.228208,1496,0,,0,0,0,,95,90,66,24,0.266667,0.228208,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,ssph-watched,ssph-watched,,0.000000,18,0.200000,0,0.069607,0.188378,1059,0,,0,0,0,,95,90,72,18,0.200000,0.188378,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,cut-hide-rw-ls,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,15,0.166667,0,0.060799,0.169194,925,0,,0,0,0,,95,90,75,13,0.147727,0.160174,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,15,0.166667,0,0.060799,0.169194,925,0,,0,0,0,,95,90,75,13,0.147727,0.160174,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,fph,fph,,0.000000,20,0.222222,0,0.062771,0.183807,955,0,,0,0,0,,95,90,70,18,0.204545,0.174946,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,dbph,dbph,,0.000000,19,0.211111,0,0.059090,0.180692,899,0,,0,0,0,,95,90,71,17,0.193182,0.171796,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,ssph,ssph,,0.000000,30,0.333333,0,0.118115,0.266252,1797,0,,0,0,0,,95,90,60,28,0.318182,0.258286,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,ssph-watched,ssph-watched,,0.000000,19,0.211111,0,0.092349,0.218851,1405,0,,0,0,0,,95,90,71,17,0.193182,0.210370,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,cut-hide-rw-ls,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,23,0.255556,0,0.082293,0.230683,1252,0,,0,0,0,,95,90,67,15,0.182927,0.182885,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,23,0.255556,0,0.082293,0.230683,1252,0,,0,0,0,,95,90,67,15,0.182927,0.182885,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,fph,fph,,0.000000,23,0.255556,0,0.086565,0.232134,1317,0,,0,0,0,,95,90,67,15,0.182927,0.184425,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,dbph,dbph,,0.000000,28,0.311111,0,0.082227,0.242271,1251,0,,0,0,0,,95,90,62,20,0.243902,0.195192,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,ssph,ssph,,0.000000,35,0.388889,0,0.154660,0.327158,2353,0,,0,0,0,,95,90,55,27,0.329268,0.285354,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,ssph-watched,ssph-watched,,0.000000,28,0.311111,0,0.125477,0.280773,1909,0,,0,0,0,,95,90,62,20,0.243902,0.236087,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,cut-hide-rw-ls,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,31,0.344444,0,0.127448,0.292434,1939,0,,0,0,0,,95,90,59,11,0.157143,0.150963,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,31,0.344444,0,0.127448,0.292434,1939,0,,0,0,0,,95,90,59,11,0.157143,0.150963,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,fph,fph,,0.000000,28,0.311111,0,0.119955,0.288234,1825,0,,0,0,0,,95,90,62,8,0.114286,0.145924,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,dbph,dbph,,0.000000,35,0.388889,0,0.121927,0.299564,1855,0,,0,0,0,,95,90,55,15,0.214286,0.159519,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,ssph,ssph,,0.000000,38,0.422222,0,0.190943,0.366275,2905,0,,0,0,0,,95,90,52,18,0.257143,0.239568,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,ssph-watched,ssph-watched,,0.000000,31,0.344444,0,0.173393,0.334340,2638,0,,0,0,0,,95,90,59,11,0.157143,0.201248,70,

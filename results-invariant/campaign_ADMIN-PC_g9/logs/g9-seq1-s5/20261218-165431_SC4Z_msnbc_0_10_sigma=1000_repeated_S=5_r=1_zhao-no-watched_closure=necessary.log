@@ -1,0 +1,118 @@
+# cell SC4Z msnbc [0,10] sigma=1000 repeated S=5 r=1 zhao-no-watched closure=necessary
+# machine ADMIN-PC
+# exit 0 after 3819 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 9ced990d3a7c
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC4Z the comparison under HIDE-SEQ with r = 1 against the methods of Zhao, Chen and Zhang (2025)
+# run 20261218-165433-420_ADMIN-PC_9ced990d3a7c_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 5, repeated-item pool 1450 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 290 -> 4, p30: 290 -> 4, p50: 290 -> 4, p70: 290 -> 4, p90: 290 -> 4
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5383  lost  175 (0.0746)  supDist 0.0372  42.3 s
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5383  lost  175 (0.0746)  supDist 0.0372  42.5 s
+set 0  fph                                |R| 7692  lost  212 (0.0903)  supDist 0.0499  0.2 s
+set 0  dbph                               |R| 5339  lost  211 (0.0899)  supDist 0.0420  0.1 s
+set 0  ssph                               |R| 7653  lost  248 (0.1057)  supDist 0.0490  1.4 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5181  lost  187 (0.0797)  supDist 0.0387  41.7 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5181  lost  187 (0.0797)  supDist 0.0387  42.1 s
+set 1  fph                                |R| 7234  lost  275 (0.1172)  supDist 0.0537  0.1 s
+set 1  dbph                               |R| 5182  lost  214 (0.0912)  supDist 0.0430  0.1 s
+set 1  ssph                               |R| 7640  lost  251 (0.1069)  supDist 0.0523  1.0 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 4986  lost  248 (0.1057)  supDist 0.0467  42.2 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 4986  lost  248 (0.1057)  supDist 0.0467  43.6 s
+set 2  fph                                |R| 8150  lost  331 (0.1410)  supDist 0.0814  0.1 s
+set 2  dbph                               |R| 4984  lost  283 (0.1206)  supDist 0.0495  0.1 s
+set 2  ssph                               |R| 6698  lost  311 (0.1325)  supDist 0.0528  1.3 s
+set 3  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5351  lost  190 (0.0810)  supDist 0.0386  41.7 s
+set 3  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 5351  lost  190 (0.0810)  supDist 0.0386  43.2 s
+set 3  fph                                |R| 7967  lost  252 (0.1074)  supDist 0.0620  0.1 s
+set 3  dbph                               |R| 5346  lost  239 (0.1018)  supDist 0.0475  0.1 s
+set 3  ssph                               |R| 8334  lost  322 (0.1372)  supDist 0.0689  1.0 s
+set 4  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6812  lost  240 (0.1023)  supDist 0.0577  43.3 s
+set 4  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6812  lost  240 (0.1023)  supDist 0.0577  44.1 s
+set 4  fph                                |R| 10459  lost  362 (0.1542)  supDist 0.0878  0.1 s
+set 4  dbph                               |R| 6744  lost  299 (0.1274)  supDist 0.0705  0.0 s
+set 4  ssph                               |R| 10407  lost  368 (0.1568)  supDist 0.0886  2.9 s
+set 5  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6064  lost  235 (0.1001)  supDist 0.0548  42.6 s
+set 5  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6064  lost  235 (0.1001)  supDist 0.0548  44.2 s
+set 5  fph                                |R| 10256  lost  280 (0.1193)  supDist 0.0843  0.1 s
+set 5  dbph                               |R| 5929  lost  302 (0.1287)  supDist 0.0663  0.0 s
+set 5  ssph                               |R| 9440  lost  362 (0.1542)  supDist 0.0863  3.4 s
+set 6  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6521  lost  230 (0.0980)  supDist 0.0497  42.5 s
+set 6  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6521  lost  230 (0.0980)  supDist 0.0497  44.6 s
+set 6  fph                                |R| 10246  lost  286 (0.1219)  supDist 0.0730  0.1 s
+set 6  dbph                               |R| 6521  lost  317 (0.1351)  supDist 0.0601  0.0 s
+set 6  ssph                               |R| 8553  lost  371 (0.1581)  supDist 0.0774  2.1 s
+set 7  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6409  lost  189 (0.0805)  supDist 0.0410  42.4 s
+set 7  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6409  lost  189 (0.0805)  supDist 0.0410  44.3 s
+set 7  fph                                |R| 8792  lost  309 (0.1317)  supDist 0.0671  0.1 s
+set 7  dbph                               |R| 6420  lost  219 (0.0933)  supDist 0.0455  0.0 s
+set 7  ssph                               |R| 9617  lost  317 (0.1351)  supDist 0.0677  1.2 s
+set 8  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7788  lost  284 (0.1210)  supDist 0.0670  44.0 s
+set 8  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7788  lost  284 (0.1210)  supDist 0.0670  46.0 s
+set 8  fph                                |R| 11373  lost  340 (0.1449)  supDist 0.0993  0.1 s
+set 8  dbph                               |R| 7511  lost  334 (0.1423)  supDist 0.0738  0.0 s
+set 8  ssph                               |R| 10657  lost  433 (0.1845)  supDist 0.0968  3.8 s
+set 9  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 8034  lost  247 (0.1052)  supDist 0.0693  44.2 s
+set 9  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 8034  lost  247 (0.1052)  supDist 0.0693  46.4 s
+set 9  fph                                |R| 11235  lost  324 (0.1380)  supDist 0.0952  0.1 s
+set 9  dbph                               |R| 8018  lost  306 (0.1304)  supDist 0.0804  0.0 s
+set 9  ssph                               |R| 12430  lost  397 (0.1692)  supDist 0.1058  5.5 s
+set 10  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7900  lost  312 (0.1329)  supDist 0.0764  44.7 s
+set 10  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7900  lost  312 (0.1329)  supDist 0.0764  47.6 s
+set 10  fph                                |R| 11495  lost  429 (0.1828)  supDist 0.1115  0.1 s
+set 10  dbph                               |R| 7810  lost  357 (0.1521)  supDist 0.0876  0.0 s
+set 10  ssph                               |R| 12997  lost  476 (0.2028)  supDist 0.1249  5.7 s
+set 11  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7747  lost  263 (0.1121)  supDist 0.0667  47.1 s
+set 11  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 7747  lost  263 (0.1121)  supDist 0.0667  49.0 s
+set 11  fph                                |R| 13532  lost  341 (0.1453)  supDist 0.1085  0.1 s
+set 11  dbph                               |R| 7711  lost  313 (0.1334)  supDist 0.0757  0.1 s
+set 11  ssph                               |R| 11815  lost  408 (0.1738)  supDist 0.1016  4.5 s
+set 12  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12601  lost  355 (0.1513)  supDist 0.0846  57.4 s
+set 12  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12601  lost  355 (0.1513)  supDist 0.0846  60.5 s
+set 12  fph                                |R| 16199  lost  396 (0.1687)  supDist 0.1055  0.1 s
+set 12  dbph                               |R| 12399  lost  431 (0.1836)  supDist 0.1017  0.1 s
+set 12  ssph                               |R| 18260  lost  536 (0.2284)  supDist 0.1347  9.2 s
+set 13  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12035  lost  372 (0.1585)  supDist 0.0810  50.2 s
+set 13  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12035  lost  372 (0.1585)  supDist 0.0810  52.0 s
+set 13  fph                                |R| 17664  lost  464 (0.1977)  supDist 0.1210  0.1 s
+set 13  dbph                               |R| 11890  lost  425 (0.1811)  supDist 0.0922  0.0 s
+set 13  ssph                               |R| 16703  lost  471 (0.2007)  supDist 0.1085  10.5 s
+set 14  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12388  lost  309 (0.1317)  supDist 0.0730  60.6 s
+set 14  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 12388  lost  309 (0.1317)  supDist 0.0730  55.3 s
+set 14  fph                                |R| 18487  lost  314 (0.1338)  supDist 0.0962  0.1 s
+set 14  dbph                               |R| 12232  lost  393 (0.1674)  supDist 0.0854  0.0 s
+set 14  ssph                               |R| 17092  lost  426 (0.1815)  supDist 0.1008  8.4 s
+set 15  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 11616  lost  367 (0.1564)  supDist 0.1054  50.6 s
+set 15  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 11616  lost  367 (0.1564)  supDist 0.1054  52.4 s
+set 15  fph                                |R| 18573  lost  509 (0.2169)  supDist 0.1483  0.1 s
+set 15  dbph                               |R| 11579  lost  424 (0.1807)  supDist 0.1147  0.0 s
+set 15  ssph                               |R| 17340  lost  545 (0.2322)  supDist 0.1449  11.7 s
+set 16  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 25743  lost  512 (0.2182)  supDist 0.1824  69.1 s
+set 16  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 25743  lost  512 (0.2182)  supDist 0.1824  72.4 s
+set 16  fph                                |R| 37356  lost  669 (0.2850)  supDist 0.2374  0.1 s
+set 16  dbph                               |R| 25321  lost  591 (0.2518)  supDist 0.1996  0.1 s
+set 16  ssph                               |R| 40384  lost  769 (0.3277)  supDist 0.2643  122.5 s
+set 17  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 79770  lost  824 (0.3511)  supDist 0.3576  95.4 s
+set 17  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 79770  lost  824 (0.3511)  supDist 0.3576  96.9 s
+set 17  fph                                |R| 84725  lost 1055 (0.4495)  supDist 0.3974  0.1 s
+set 17  dbph                               |R| 76840  lost  942 (0.4014)  supDist 0.3864  0.2 s
+set 17  ssph                               |R| 89367  lost 1197 (0.5100)  supDist 0.4506  433.5 s
+set 18  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 18926  lost  423 (0.1802)  supDist 0.1305  54.0 s
+set 18  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 18926  lost  423 (0.1802)  supDist 0.1305  55.6 s
+set 18  fph                                |R| 22932  lost  523 (0.2228)  supDist 0.1601  0.1 s
+set 18  dbph                               |R| 18745  lost  468 (0.1994)  supDist 0.1432  0.1 s
+set 18  ssph                               |R| 30902  lost  602 (0.2565)  supDist 0.1945  49.6 s
+set 19  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 20456  lost  476 (0.2028)  supDist 0.1385  57.6 s
+set 19  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 20456  lost  476 (0.2028)  supDist 0.1385  58.5 s
+set 19  fph                                |R| 29457  lost  538 (0.2292)  supDist 0.1861  0.1 s
+set 19  dbph                               |R| 20290  lost  541 (0.2305)  supDist 0.1541  0.1 s
+set 19  ssph                               |R| 33676  lost  647 (0.2757)  supDist 0.1956  81.6 s
+done in 3816.8 s

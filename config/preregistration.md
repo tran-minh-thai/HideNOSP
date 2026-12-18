@@ -1796,3 +1796,29 @@ protein datasets at gap [0, 3] in `g9-gaps-4x`, and grows with G.
 
 **Unchanged:** all of sections 1–28 apart from the lists above; the batch definition in `tools/campaign.py` stays, so
 the files already written can still be traced.
+
+## 30. Addendum of 2026-12-18 — ssph-watched left out of batches g9-seq1-s5 and g9-seq1-new (decision of the author)
+
+**What changes.** The cells of `g9-seq1-s5` and `g9-seq1-new` (SC4Z) run CUT-HIDE (`cut-hide-rw-ls`, `cut-hide`) and FPH,
+DBPH, SSPH of Zhao et al. (2025); they no longer run `ssph-watched`. `g9-seq1-s1` keeps all six methods. The change is
+in `tools/campaign.py` only: the measured code (`src`, `pom.xml`, bound by the lock of generation 9) is unchanged. The
+cells of `g9-seq1-s5` finished before the change ran `ssph-watched` as well; a file that ran every method a cell asks for
+counts as that cell, and its rows of `ssph-watched` are not read by any analysis. Of those rows only the running time
+and the status (8 of 14 sets at the 1800 s limit on msnbc [0,1], sigma = 5000) were seen, no result column.
+
+**Why.** `ssph-watched` is not an algorithm of Zhao et al.: it runs SSPH with the utility model of this paper, to
+separate the effect of SSPH's selection rule from that of its utility model. No reviewer comment asks for it; the
+reviewers ask for FPH, DBPH and SSPH. It took 51.2 of the 57.3 hours of `g9-seq1-s1` (89%; the other five methods 4.7
+hours), and reached the 1800 s limit on 45 of its 853 sets there. With five sensitive patterns it ran about 4.5 times
+longer per cell, which put `g9-seq1-s5` at several days. The comparison with five sensitive patterns itself stays: Zhao
+et al. vary the number of sensitive patterns, and with more than one pattern CUT-HIDE has no minimality guarantee.
+
+**Sections changed.**
+- 24.3: SC4Z, |R| of FPH, DBPH, SSPH against CUT-HIDE per scope and size of 𝒮, as before; `ssph-watched` is not part of
+  that list.
+- 24.4: SC4Z, tested. FPH, DBPH and SSPH as before (every instance, sizes pooled, the datasets added in the revision
+  reported apart). The test of `ssph-watched` uses the instances of `g9-seq1-s1` only (|𝒮| = 1, the datasets of the main
+  comparison). Holm stays over the four keys.
+
+**Unchanged:** all of sections 1–29 apart from the lists above; the definitions of both batches stay traceable in the
+history of `tools/campaign.py`.

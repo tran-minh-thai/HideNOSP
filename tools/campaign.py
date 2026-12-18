@@ -237,6 +237,9 @@ PASS_CAPS = ("5", "10", "25")    # local-search passes; 0 is cut-hide-rw and 50 
 STEP_METHODS_S1 = ("cut-hide,cut-hide-rw," + ",".join("cut-hide-rw-ls@passes" + p for p in PASS_CAPS)
                    + ",cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax")
 ZHAO_METHODS = "cut-hide-rw-ls,cut-hide,fph,dbph,ssph,ssph-watched"
+# The batches g9-seq1-s5 and g9-seq1-new leave out ssph-watched (preregistration, section 30): it is not an algorithm of
+# Zhao et al. and took 89% of the time of g9-seq1-s1. A result file run with ZHAO_METHODS also counts for these cells.
+ZHAO_METHODS_NO_WATCHED = "cut-hide-rw-ls,cut-hide,fph,dbph,ssph"
 EXPOSE_METHODS = "hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax"
 GAPS_METHODS = "cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax"
 GAP_WIDTHS = (("g9-gaps-g", 1), ("g9-gaps-2x", 2), ("g9-gaps-4x", 4), ("g9-gaps-inf", 0))   # 0: infinity
@@ -445,9 +448,9 @@ def expose_cell(c):
                 extra=[("methods", EXPOSE_METHODS), ("timeLimit", "1800"), CLOSURE_OPTION])
 
 
-def zhao_cell(c):
+def zhao_cell(c, methods=ZHAO_METHODS):
     options = {k: c[k] for k in sc3.IDENTITY if k not in ("pareto", "methods")}
-    options.update({"methods": ZHAO_METHODS, "r": "1"})
+    options.update({"methods": methods, "r": "1"})
     return cell("SC4Z", options, extra=[CLOSURE_OPTION])
 
 
@@ -505,9 +508,9 @@ def g9_cells(root, batch):
     if batch == "g9-seq1-s1":
         return [zhao_cell(c) for c in sc3.planned(root, 1)]
     if batch == "g9-seq1-s5":
-        return [zhao_cell(c) for c in sc3.planned(root, 5)]
+        return [zhao_cell(c, ZHAO_METHODS_NO_WATCHED) for c in sc3.planned(root, 5)]
     if batch == "g9-seq1-new":
-        return [zhao_cell(c) for size in (1, 5) for c in new_cells(root, size)]
+        return [zhao_cell(c, ZHAO_METHODS_NO_WATCHED) for size in (1, 5) for c in new_cells(root, size)]
     if batch == "g9-ilpinst":
         return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION]) for c in sc3.planned(root, 1)]
     if batch == "g9-ilpgap":
@@ -610,7 +613,7 @@ def label(c):
                 value = {"none": "pareto", sc3.REFINE: "refine", sc3.STOP: "stop", UNIFORM: "uniform",
                          CONSTANTS: "constants", ROB_METHODS: "robust",
                          TAU_GRID: "tau-grid", STEP_METHODS: "steps", STEP_METHODS_S1: "steps-passes",
-                         ZHAO_METHODS: "zhao", EXPOSE_METHODS: "original",
+                         ZHAO_METHODS: "zhao", ZHAO_METHODS_NO_WATCHED: "zhao-no-watched", EXPOSE_METHODS: "original",
                          EXPOSE_METHODS + ",cut-hide-rw-ls": "original+cut-hide", GAPS_METHODS: "gaps"}.get(value, "methods")
             parts.append(name + value)
     return " ".join(parts)
@@ -684,6 +687,9 @@ def is_done(c, files):
             given = options.get(key)
             if key == "dataset" and given is not None:
                 given = given.replace("\\", "/")
+            if (key == "methods" and c["scenario"] == "SC4Z" and given is not None
+                    and set(value.split(",")) <= set(given.split(","))):
+                continue    # an SC4Z file that ran every method the cell asks for, and more, holds the cell's rows
             if given != value:
                 same = False
                 break
@@ -1338,6 +1344,30 @@ def self_test():
     check("g9-steps-seq1 times the methods of Zhao et al. under HIDE-SEQ with r = 1 on the sc3-s1 cells",
           len(seq1) == 54 and all(dict(c["options"])["r"] == "1" and dict(c["options"])["methods"] == ZHAO_METHODS
                                   for c in seq1))
+    seq_full = batch_cells(REPO, "g9-seq1-s1")
+    seq_lite = batch_cells(REPO, "g9-seq1-s5") + batch_cells(REPO, "g9-seq1-new")
+    check("g9-seq1-s1 keeps ssph-watched; g9-seq1-s5 and g9-seq1-new leave it out and keep the other five methods",
+          len(seq_full) == 54 and all(dict(c["options"])["methods"] == ZHAO_METHODS for c in seq_full)
+          and len(seq_lite) == 64 and all(dict(c["options"])["methods"] == ZHAO_METHODS_NO_WATCHED for c in seq_lite),
+          "%d and %d cells" % (len(seq_full), len(seq_lite)))
+    lite = seq_lite[0]
+    lite_options = dict(dict(lite["options"]), machine="XPS", **{HEADER_RULE: "necessary"})
+    full_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", dict(lite_options, methods=ZHAO_METHODS), "2026")]
+    lite_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", lite_options, "2026")]
+    less_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z",
+                  dict(lite_options, methods="cut-hide-rw-ls,cut-hide,fph,dbph"), "2026")]
+    full_cell = dict(lite, options=[(k, ZHAO_METHODS if k == "methods" else v) for k, v in lite["options"]])
+    other_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", dict(lite_options, methods=ZHAO_METHODS,
+                                                                       sigma="1"), "2026")]
+    gaps_file = [(Path("results-invariant/SC3GAPS_x.csv"), "SC3GAPS", dict(lite_options, methods=ZHAO_METHODS), "2026")]
+    check("an SC4Z file with every method of the cell and more is done; one with fewer, another sigma or another "
+          "scenario is not; a file without ssph-watched is not done for a cell that asks for it",
+          is_done(lite, full_file) is not None and is_done(lite, lite_file) is not None
+          and is_done(lite, less_file) is None and is_done(lite, other_file) is None
+          and is_done(dict(lite, scenario="SC3GAPS"), gaps_file) is None
+          and is_done(full_cell, lite_file) is None and is_done(full_cell, full_file) is not None)
+    check("the label names the cells without ssph-watched apart", label(lite).endswith("zhao-no-watched closure=necessary")
+          and " zhao " in label(full_cell) + " ", label(lite))
     syn = batch_cells(REPO, "g9-syn")
     moved = [sum(1 for k, v in SYN_BASE if dict(c["options"])[k] != v) for c in syn]
     check("g9-syn is the base point and one parameter moved at a time, 17 distinct points",

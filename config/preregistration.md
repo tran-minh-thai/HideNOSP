@@ -1822,3 +1822,24 @@ et al. vary the number of sensitive patterns, and with more than one pattern CUT
 
 **Unchanged:** all of sections 1–29 apart from the lists above; the definitions of both batches stay traceable in the
 history of `tools/campaign.py`.
+
+## 31. Addendum of 2026-12-19 — the time limit applied to SSPH at analysis time (decision of the author)
+
+**What was found.** The limit of section 14 point 3 is checked cooperatively (`hidenosp.util.Deadline`): a method is
+stopped only when it reaches a check. The checks sit in the Nettree, the max flow, the exact programs, the local search
+and the indexes. FPH, DBPH and SSPH of `hidenosp.baseline.Zhao2025` reach none of them, apart from `ssph-watched`, which
+builds Nettrees. So SSPH was never stopped at 1,800 s. Of the 98 SC4Z cell logs on branch `campaign-admin-pc-g9` read on
+2026-12-19 (9,232 method-set lines), SSPH ran past 1,800 s on 4 sets, all in one cell of `g9-seq1-new`
+(hospital_billing, gap [0,1], sigma = 600, distinct patterns, |𝒮| = 1; 4,496.5, 2,429.1, 3,673.8 and 3,849.8 s), and
+those rows carry an empty status. FPH and DBPH took at most 0.3 s on any set; no CUT-HIDE line passed 1,800 s.
+
+**What changes.** The measured code stays as locked for generation 9. In every SC4Z analysis, a row of FPH, DBPH or SSPH
+whose time in the cell log exceeds the limit of the run (`timeLimit` of the file's options line) is treated as `OT`:
+its result columns are not read, and it is handled as section 5 and section 14 point 3 say (drop the pair, count,
+report). The time is the one the log prints for that method and set: `Sc3MainComparison` takes it from calling the
+method until it returns, before the solution is evaluated, which is the span section 14 point 3 limits. The analysis
+refuses a file whose cell log is missing, or whose log lacks a time for a row it would read.
+
+**Why.** Every method is held to the same limit. Keeping these rows would give SSPH time no other method is allowed.
+
+**Unchanged:** all of sections 1–30.

@@ -1833,6 +1833,14 @@ builds Nettrees. So SSPH was never stopped at 1,800 s. Of the 98 SC4Z cell logs 
 (hospital_billing, gap [0,1], sigma = 600, distinct patterns, |𝒮| = 1; 4,496.5, 2,429.1, 3,673.8 and 3,849.8 s), and
 those rows carry an empty status. FPH and DBPH took at most 0.3 s on any set; no CUT-HIDE line passed 1,800 s.
 
+**Correction of 2026-12-21.** The count above is incomplete: the scan of 2026-12-19 saw only 183 sets of `g9-seq1-new`.
+Read again on 2026-12-21, the 112 SC4Z cell logs on branch `campaign-admin-pc-g9` hold 6,680 FPH, DBPH and SSPH
+method-set lines. SSPH ran past 1,800 s on 15 of the 451 sets of `g9-seq1-new`, in 6 cells, all with distinct patterns:
+hospital_billing gap [0,1] |𝒮| = 1 (4 sets) and |𝒮| = 5 (4 sets, up to 24,436.6 s), hospital_billing gap [0,3] |𝒮| = 1
+(2), bpi2017 gap [0,1] |𝒮| = 1 (2), road_fines gap [0,1] |𝒮| = 1 (2) and road_fines gap [0,3] |𝒮| = 1 (1). It did so on
+0 of 853 sets of `g9-seq1-s1` and 0 of 642 of `g9-seq1-s5`. FPH and DBPH took at most 0.3 s on any set; CUT-HIDE took at
+most 162.1 s. The rule below applies to every row and is unchanged.
+
 **What changes.** The measured code stays as locked for generation 9. In every SC4Z analysis, a row of FPH, DBPH or SSPH
 whose time in the cell log exceeds the limit of the run (`timeLimit` of the file's options line) is treated as `OT`:
 its result columns are not read, and it is handled as section 5 and section 14 point 3 say (drop the pair, count,

@@ -10,6 +10,7 @@ import hidenosp.hide.HideProblem;
 import hidenosp.hide.Sanitization;
 import hidenosp.io.ZipfGenerator;
 import hidenosp.metrics.Metrics;
+import hidenosp.util.Deadline;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -165,6 +166,71 @@ class Zhao2025Test {
         assertEquals(8, checked);
         assertThrows(IllegalArgumentException.class, () -> new Zhao2025(Zhao2025.Variant.FPH)
                 .run(new HideProblem(db, sensitive, gap, HideProblem.Mode.HIDE_DB, 40, 0.5, 3, 40)));
+    }
+
+    @Test
+    @DisplayName("every variant reaches a time-limit check, and a limit that is not reached changes no mask")
+    void timeLimit() {
+        SequenceDatabase db = ZipfGenerator.generate(150, 30, 6, 1.0, 5);
+        GapConstraint gap = new GapConstraint(0, 2);
+        List<Pattern> sensitive = List.of(new Pattern(new int[] {0, 1}), new Pattern(new int[] {2, 2, 0}));
+        Metrics.Context context = Metrics.Context.of(db, gap, 3, 40);
+        HideProblem problem = new HideProblem(db, sensitive, gap, HideProblem.Mode.HIDE_SEQ, 1, 0.5, 3, 40);
+        Map<Pattern, Long> watched = new LinkedHashMap<>(context.frequent());
+        watched.keySet().removeAll(problem.closureOf(context.frequent().keySet()));
+        int checked = 0;
+        for (Zhao2025.Variant v : Zhao2025.Variant.values()) {
+            Map<Integer, Set<Integer>> free = new Zhao2025(v).withWatched(watched).run(problem).masked();
+            Map<Integer, Set<Integer>> limited = Deadline.within(3600,
+                    () -> new Zhao2025(v).withWatched(watched).run(problem)).masked();
+            assertEquals(free, limited, v + ": a limit that is not reached must not change a mask");
+            assertThrows(Deadline.Exceeded.class,
+                    () -> Deadline.within(1e-12, () -> new Zhao2025(v).withWatched(watched).run(problem)),
+                    v + " must reach a check");
+            checked++;
+        }
+        assertEquals(Zhao2025.Variant.values().length, checked);
+        assertEquals(4, checked, "fph, dbph, ssph and ssph-watched");
+
+        // The checks inside SSPH itself, apart from the one that guards the matching sets: its utility model, and its
+        // greedy loop run with a utility that holds no check.
+        int[][] events = new int[db.size()][];
+        List<List<int[]>> sets = new ArrayList<>();
+        List<Zhao2025.Vlg> patterns = new ArrayList<>();
+        for (Pattern p : sensitive) {
+            patterns.add(Zhao2025.Vlg.of(p, gap));
+        }
+        for (int s = 0; s < db.size(); s++) {
+            events[s] = db.get(s).events().clone();
+            sets.add(Zhao2025.matchingSets(events[s], patterns, new long[] {Zhao2025.MAX_MATCHING_SETS}));
+        }
+        Set<Long> candidates = new HashSet<>();
+        for (int s = 0; s < sets.size(); s++) {
+            for (int[] set : sets.get(s)) {
+                for (int e : set) {
+                    candidates.add(Zhao2025.key(s, e));
+                }
+            }
+        }
+        assertTrue(candidates.size() > 1, "the greedy loop has positions to choose from");
+        assertThrows(Deadline.Exceeded.class,
+                () -> Deadline.within(1e-12, () -> new Zhao2025.Substrings(events, 3, 40, candidates)),
+                "the substring model of SSPH must reach a check");
+        Zhao2025.Utility silent = new Zhao2025.Utility() {
+            @Override
+            public double dm(long index) {
+                return 0;
+            }
+
+            @Override
+            public Set<Long> mask(int sequence, int position) {
+                return Set.of();
+            }
+        };
+        assertTrue(!Zhao2025.ssph(events, sets, c -> silent).isEmpty(), "without a limit the greedy loop masks");
+        assertThrows(Deadline.Exceeded.class,
+                () -> Deadline.within(1e-12, () -> Zhao2025.ssph(events, sets, c -> silent)),
+                "the greedy loop of SSPH must reach a check");
     }
 
     // ---------------------------------------------------------------- SSPH against a recomputation from scratch

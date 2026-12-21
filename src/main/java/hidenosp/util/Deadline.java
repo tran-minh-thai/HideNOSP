@@ -11,7 +11,8 @@ import java.util.function.Supplier;
  * running on another thread would keep a core and its memory busy for the rest of the batch. So
  * the limit is checked from inside: {@link #check()} sits in the primitives every hiding method
  * goes through (building a Nettree, masking one position of a sequence, each phase of a max flow, each
- * position of the exact program, each pass of the local search) and throws {@link Exceeded} once the limit has passed. Outside
+ * position of the exact program, each pass of the local search, each step of the methods of Zhao et al.) and throws
+ * {@link Exceeded} once the limit has passed. Outside
  * {@link #within} the check does nothing, so measuring the result after the method is never cut.
  */
 public final class Deadline {

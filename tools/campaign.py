@@ -105,6 +105,14 @@ groups as the paper names them to these batches is doc/EXPERIMENT_GROUPS.md.
                                 Every shape is solved; a further mask (k = 1, 2) only after a proven optimum at
                                 k = 0 (rule of tools/ilp_gap.py), and an instance not closed keeps its status and bound
 
+Generation 11 (preregistration section 32), run with --generation=11: the cells of g9-seq1-new that generation 9 had
+not finished, on the code of generation 9 with time-limit checks added to FPH, DBPH and SSPH of Zhao et al. (only
+src/main/java/hidenosp/baseline/Zhao2025.java differs). Without those checks SSPH ran past the limit of 1800 s per
+method and set, up to about 24,000 s on one set.
+
+    g11-seq1-new                the cells of g9-seq1-new, cell for cell; a cell with a complete file of this machine,
+                                from either generation, is done, so only the unfinished ones run
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -268,6 +276,13 @@ G9_BATCHES = ("g9-steps-s1", "g9-steps-s10", "g9-steps-new", "g9-steps-seq1", "g
 NEW_TABLE_BATCHES = ("g9-steps-new", "g9-expose-new", "g9-seq1-new")
 BATCHES = BATCHES + G9_BATCHES
 GENERATION.update({b: "9" for b in G9_BATCHES})
+# Generation 11 (preregistration section 32): the unfinished cells of g9-seq1-new with time-limit checks in the methods of
+# Zhao et al. Its lock follows the lock of generation 10, whose file this branch carries; only the measured code differs.
+G11_BATCHES = ("g11-seq1-new",)
+BATCHES = BATCHES + G11_BATCHES
+GENERATION.update({b: "11" for b in G11_BATCHES})
+RERUNS["g11-seq1-new"] = "g9-seq1-new"
+NEW_TABLE_BATCHES = NEW_TABLE_BATCHES + G11_BATCHES
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -526,6 +541,8 @@ def ilp_source(c):
 
 
 def batch_cells(root, batch):
+    if batch == "g11-seq1-new":
+        return batch_cells(root, "g9-seq1-new")
     if batch.startswith("g9-"):
         cells = g9_cells(root, batch)
         if cells is not None:
@@ -1328,6 +1345,9 @@ def self_test():
           {b for b in BATCHES if GENERATION[b] == "8"} == set(G8_BATCHES))
     check("the g9 batches belong to generation 9 and nothing else does",
           {b for b in BATCHES if GENERATION[b] == "9"} == set(G9_BATCHES))
+    check("g11-seq1-new alone belongs to generation 11 and is a declared rerun of g9-seq1-new",
+          {b for b in BATCHES if GENERATION[b] == "11"} == {"g11-seq1-new"}
+          and RERUNS.get("g11-seq1-new") == "g9-seq1-new")
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",
@@ -1368,6 +1388,12 @@ def self_test():
           and is_done(full_cell, lite_file) is None and is_done(full_cell, full_file) is not None)
     check("the label names the cells without ssph-watched apart", label(lite).endswith("zhao-no-watched closure=necessary")
           and " zhao " in label(full_cell) + " ", label(lite))
+    g11 = batch_cells(REPO, "g11-seq1-new")
+    g9_new = batch_cells(REPO, "g9-seq1-new")
+    check("g11-seq1-new is g9-seq1-new cell for cell, so a file of generation 9 makes its cell done",
+          g11 == g9_new and len(g11) == 30 and all(is_done(c, [(Path("results-invariant/SC4Z_x.csv"), "SC4Z",
+              dict(dict(c["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is not None for c in g11),
+          "%d and %d cells" % (len(g11), len(g9_new)))
     syn = batch_cells(REPO, "g9-syn")
     moved = [sum(1 for k, v in SYN_BASE if dict(c["options"])[k] != v) for c in syn]
     check("g9-syn is the base point and one parameter moved at a time, 17 distinct points",

@@ -9,6 +9,7 @@ import hidenosp.core.SequenceDatabase;
 import hidenosp.core.SupportNO;
 import hidenosp.hide.HideProblem;
 import hidenosp.hide.Sanitization;
+import hidenosp.util.Deadline;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,6 +54,10 @@ import java.util.TreeSet;
  * this paper (the watched non-sensitive patterns of F_sigma, with sup_NO in place of Freq, and "X contains e" read as "the
  * Nettree of the pattern has a node at e on a full path"). It separates the effect of SSPH's selection rule from that
  * of its utility model, which counts contiguous substrings.
+ *
+ * <p>The time limit of a run ({@link Deadline}) is checked once per sequence while FPH scans, the matching sets are
+ * built and DBPH masks, at each step of the greedy loops of DBPH and SSPH, and while SSPH builds and updates its
+ * deviation metric. A check only throws once the limit is over, so a run that finishes masks the same positions.
  */
 public final class Zhao2025 implements HidingMethod {
 
@@ -186,6 +191,7 @@ public final class Zhao2025 implements HidingMethod {
             int[] pos = new int[v.length()];
             for (int i = 0; i < w.length; i++) {
                 if (w[i] == v.items()[0]) {
+                    Deadline.check();
                     pos[0] = i;
                     extend(w, v, 1, pos, seen, budget);
                 }
@@ -237,6 +243,7 @@ public final class Zhao2025 implements HidingMethod {
         int uncovered = sets.size();
         List<Integer> out = new ArrayList<>();
         while (uncovered > 0) {
+            Deadline.check();
             int best = -1;
             for (int e = 0; e < n; e++) {
                 if (count[e] > 0 && (best < 0 || count[e] > count[best])) {
@@ -297,11 +304,13 @@ public final class Zhao2025 implements HidingMethod {
             this.tau = tau;
             this.candidates = candidates;
             for (int[] w : events) {
+                Deadline.check();
                 for (int j = 0; j + length <= w.length; j++) {
                     freq.merge(window(w, j), 1, Integer::sum);
                 }
             }
             for (long c : candidates) {
+                Deadline.check();
                 int s = sequenceOf(c);
                 int e = positionOf(c);
                 int[] w = events[s];
@@ -506,6 +515,7 @@ public final class Zhao2025 implements HidingMethod {
         Comparator<Long> order = Comparator.<Long>comparingDouble(dm::get).thenComparingLong(k -> k);
         TreeSet<Long> heap = new TreeSet<>(order);
         for (long c : candidates) {
+            Deadline.check();
             dm.put(c, utility.dm(c));
             heap.add(c);
         }
@@ -513,10 +523,12 @@ public final class Zhao2025 implements HidingMethod {
         int uncovered = sets.size();
         List<Long> out = new ArrayList<>();
         while (uncovered > 0) {
+            Deadline.check();
             long e = heap.pollFirst();
             out.add(e);
             for (long c : utility.mask(sequenceOf(e), positionOf(e))) {
                 if (c != e && heap.remove(c)) {
+                    Deadline.check();
                     dm.put(c, utility.dm(c));
                     heap.add(c);
                 }
@@ -556,6 +568,7 @@ public final class Zhao2025 implements HidingMethod {
         }
         if (variant == Variant.FPH) {
             for (int s = 0; s < events.length; s++) {
+                Deadline.check();
                 for (int e : fph(events[s], patterns)) {
                     result.mask(s, e);
                 }
@@ -565,10 +578,12 @@ public final class Zhao2025 implements HidingMethod {
         long[] budget = {MAX_MATCHING_SETS};
         List<List<int[]>> sets = new ArrayList<>();
         for (int[] w : events) {
+            Deadline.check();
             sets.add(matchingSets(w, patterns, budget));
         }
         if (variant == Variant.DBPH) {
             for (int s = 0; s < events.length; s++) {
+                Deadline.check();
                 for (int e : dbph(events[s].length, sets.get(s))) {
                     result.mask(s, e);
                 }

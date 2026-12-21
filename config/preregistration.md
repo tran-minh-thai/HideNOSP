@@ -1843,3 +1843,35 @@ refuses a file whose cell log is missing, or whose log lacks a time for a row it
 **Why.** Every method is held to the same limit. Keeping these rows would give SSPH time no other method is allowed.
 
 **Unchanged:** all of sections 1–30.
+
+## 32. Addendum of 2026-12-21 — time-limit checks in FPH, DBPH and SSPH; the unfinished cells of g9-seq1-new move to generation 11 (decision of the author)
+
+**What was found after section 31.** With five sensitive patterns the cost of SSPH past the limit grew: the cell
+hospital_billing, gap [0,1], sigma = 600, distinct patterns, |𝒮| = 5, took 91,752 s, of which SSPH took 91,506 s, and
+four of its sets 22,529, 19,091, 24,165 and 24,437 s. Section 31 drops exactly those rows, so the machine spent the
+time on rows no analysis reads. Five such cells of `g9-seq1-new` were left.
+
+**What changes.**
+- `hidenosp.baseline.Zhao2025` calls `Deadline.check()` once per sequence while FPH scans, the matching sets are built
+  and DBPH masks, at each step of the greedy loops of DBPH and SSPH, and while SSPH builds and updates its deviation
+  metric. No other class changes. A check only throws once the limit is over, so a run that finishes masks the same
+  positions.
+- Batch `g11-seq1-new` of generation 11 is `g9-seq1-new` cell for cell. A cell with a complete result file of the
+  machine from generation 9 is done, so only the cells generation 9 had not finished run, on the code of generation 9
+  (tree `15f73a91`) with the checks above. Its lock follows the lock of generation 10 (same machine, host name and JDK);
+  the code it runs descends from generation 9, not 10, so CUT-HIDE in these cells is the CUT-HIDE of the other 24
+  cells. `g9-seq1-new` runs no further cell.
+- Over the limit, a row of FPH, DBPH or SSPH now carries `status = OT` in the file, as every other method does. Section
+  31 still applies to the cells of generation 9, which have no such status.
+
+**Evidence that nothing else moves (2026-12-21, development machine, probe).**
+- Compiled without debug information, 134 of 136 classes are identical byte for byte; the two that differ are
+  `Zhao2025` and `Zhao2025$Substrings`, the two classes edited.
+- Two SC4Z cells run with the old and the new code (protein_sdb1 and foursquare_nyc, gap [0,3], sigma = 400, distinct
+  patterns, |𝒮| = 5, the five methods, limit 1,800 s): result rows identical, 100 rows each, 20 of them SSPH.
+- With a limit of 0.02 s on the protein cell, the old code let SSPH run past the limit on 10 of 20 sets with an empty
+  status; the new code gives `OT` on 20 of 20.
+- A unit test fails when the checks are missing: on the old code (FPH reaches no check), with the checks of the SSPH
+  model removed, and with the checks of the SSPH greedy loop removed.
+
+**Unchanged:** all of sections 1–31.

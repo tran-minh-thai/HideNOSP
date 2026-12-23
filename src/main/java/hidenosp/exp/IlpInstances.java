@@ -16,6 +16,7 @@ import hidenosp.io.ResultSink;
 import hidenosp.metrics.FrequentPatterns;
 import hidenosp.metrics.Metrics;
 import hidenosp.util.Cli;
+import hidenosp.util.Deadline;
 
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -49,6 +50,11 @@ import java.util.TreeMap;
  * result ({@link IlpExact#solveExactly}: |R|* and the least Lost among the minimum hiding sets) or why it was not run.
  * ILPINSTM: one row per instance and method, with the method's masks, |R| and Lost by the evaluator of SC3.
  *
+ * <p>The exhaustive search has no bound on its running time other than its size limits, and on some instances that
+ * pass them it does not end in a day. {@code --exactTimeLimit} (seconds, 0 for none, the default) stops it on one
+ * instance after that much wall-clock time, through the checks of {@link Deadline}; the instance keeps its row, with
+ * the exact columns empty and exact_status naming the limit, and the methods still run on it.
+ *
  * <p>Encodings, chosen so that no cell holds a comma: a window is its items separated by spaces, windows are separated
  * by {@code |}; patterns likewise with {@code ;} between patterns; supports separated by {@code ;}; masks are
  * {@code window:position} pairs separated by spaces.
@@ -71,7 +77,7 @@ public final class IlpInstances implements Scenario {
     public String[] options() {
         return new String[] {"dataset", "format", "gmin", "gmax", "sigma", "maxPatternLength", "epsilon",
             "setsPerStratum", "sensitiveSize", "seed", "patternKind", "window", "carrying", "without", "drops",
-            "instanceSeed", "methods", "closure", "mode", "rs", "exact"};
+            "instanceSeed", "methods", "closure", "mode", "rs", "exact", "exactTimeLimit"};
     }
 
     /**
@@ -209,6 +215,10 @@ public final class IlpInstances implements Scenario {
                 : new int[] {0};
         long instanceSeed = options.getLong("instanceSeed", 20261106L);
         boolean exact = Boolean.parseBoolean(options.get("exact", "false"));
+        double exactTimeLimit = options.getDouble("exactTimeLimit", 0);
+        if (exactTimeLimit < 0) {
+            throw new IllegalArgumentException("--exactTimeLimit is a number of seconds, 0 for none, got " + exactTimeLimit);
+        }
         String[] methods = options.get("methods", DEFAULT_METHODS).split(",");
         DatasetReader.Format format = DatasetReader.Format
                 .valueOf(options.get("format", "PLAIN").toUpperCase(Locale.ROOT));
@@ -225,6 +235,7 @@ public final class IlpInstances implements Scenario {
         }
         provenanceLines.add("closure " + closureRule.label());
         provenanceLines.add("mode " + mode);
+        provenanceLines.add("exact time limit " + (exactTimeLimit > 0 ? exactTimeLimit + " s per instance" : "none"));
 
         String[] header = {"instance", "dataset", "gap", "sigma", "pattern_kind", "sensitive_size", "sensitive_set",
             "stratum", "window", "carrying", "without", "mode", "drop", "r", "instance_sigma", "carrying_found",
@@ -234,6 +245,9 @@ public final class IlpInstances implements Scenario {
         String[] provenance = provenanceLines.toArray(new String[0]);
         int instances = 0;
         int written = 0;
+        int exactRun = 0;
+        int exactStopped = 0;
+        double exactLongest = 0;
         try (CsvWriter writer = sink.open(ResultSink.Kind.INVARIANT, id(), header, provenance);
              CsvWriter methodWriter = sink.open(ResultSink.Kind.INVARIANT, id() + "M", methodHeader, provenance)) {
           for (SensitiveSampling.Result sampling : samplings) {
@@ -331,9 +345,10 @@ public final class IlpInstances implements Scenario {
                         row[19] = patterns(watched);
                         row[20] = supports.toString();
                         if (exact) {
+                            long started = System.nanoTime();
                             try {
-                                IlpExact.Exact best = IlpExact.withSideEffects(problem, frequent)
-                                        .solveExactly(problem);
+                                IlpExact.Exact best = Deadline.within(exactTimeLimit,
+                                        () -> IlpExact.withSideEffects(problem, frequent).solveExactly(problem));
                                 int evaluated = context.evaluateMasking(problem, best.best()).lost();
                                 if (evaluated != best.bestLost()) {
                                     row[25] = "check failed: evaluator " + evaluated + ", exact " + best.bestLost();
@@ -343,9 +358,14 @@ public final class IlpInstances implements Scenario {
                                     row[23] = Integer.toString(best.worstLost());
                                     row[24] = Integer.toString(best.optimalSets());
                                 }
+                            } catch (Deadline.Exceeded e) {
+                                row[25] = "time limit: stopped after " + exactTimeLimit + " s";
+                                exactStopped++;
                             } catch (IllegalArgumentException | IllegalStateException e) {
                                 row[25] = "refused: " + e.getMessage().replace(',', ';');
                             }
+                            exactRun++;
+                            exactLongest = Math.max(exactLongest, (System.nanoTime() - started) / 1e9);
                         } else {
                             row[25] = "not run";
                         }
@@ -378,6 +398,11 @@ public final class IlpInstances implements Scenario {
             methodWriter.complete();
         }
         System.out.printf("%d instances, %d written with their patterns%n", instances, written);
+        if (exact) {
+            // Printed, not written: the result tree of this scenario holds no times.
+            System.out.printf(Locale.ROOT, "exhaustive search on %d instances, %d stopped at the time limit; longest %.1f s%n",
+                    exactRun, exactStopped, exactLongest);
+        }
     }
 
     private static int[] ints(String text) {

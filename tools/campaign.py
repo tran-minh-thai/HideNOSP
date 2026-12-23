@@ -113,6 +113,15 @@ method and set, up to about 24,000 s on one set.
     g11-seq1-new                the cells of g9-seq1-new, cell for cell; a cell with a complete file of this machine,
                                 from either generation, is done, so only the unfinished ones run
 
+Generation 12 (preregistration section 33), run with --generation=12: the cells of g9-ilpinst and g9-ilpgap with the
+exhaustive search of ILPINST stopped after 600 s per instance (--exactTimeLimit=600). Without that limit cell 27 of
+g9-ilpinst ran for more than a day on one instance. Only src/main/java/hidenosp/exp/IlpInstances.java differs from
+generation 11. The option is part of the cell, so a file of generation 9 never makes a cell of generation 12 done.
+
+    g12-ilpinst                 the cells of g9-ilpinst, cell for cell, plus exactTimeLimit=600
+    g12-ilpgap                  the cells of g9-ilpgap, cell for cell, plus exactTimeLimit=600; each solves the
+                                instances of the g12-ilpinst cell of the same options
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -282,6 +291,12 @@ G11_BATCHES = ("g11-seq1-new",)
 BATCHES = BATCHES + G11_BATCHES
 GENERATION.update({b: "11" for b in G11_BATCHES})
 RERUNS["g11-seq1-new"] = "g9-seq1-new"
+# Generation 12 (preregistration section 33): ILPINST and ILPGAP with the exhaustive search stopped at a time limit per
+# instance. Its lock follows the lock of generation 11, whose file this branch carries; only the measured code differs.
+EXACT_LIMIT = ("exactTimeLimit", "600")
+G12_BATCHES = ("g12-ilpinst", "g12-ilpgap")
+BATCHES = BATCHES + G12_BATCHES
+GENERATION.update({b: "12" for b in G12_BATCHES})
 NEW_TABLE_BATCHES = NEW_TABLE_BATCHES + G11_BATCHES
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
@@ -543,6 +558,12 @@ def ilp_source(c):
 def batch_cells(root, batch):
     if batch == "g11-seq1-new":
         return batch_cells(root, "g9-seq1-new")
+    if batch == "g12-ilpinst":
+        return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT])
+                for c in sc3.planned(root, 1)]
+    if batch == "g12-ilpgap":
+        return [cell("ILPGAP", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT] + list(ILP_SOLVER))
+                for c in sc3.planned(root, 1)]
     if batch.startswith("g9-"):
         cells = g9_cells(root, batch)
         if cells is not None:
@@ -623,7 +644,8 @@ def label(c):
     parts = [c["scenario"], Path(o["dataset"]).stem, "[%s,%s]" % (o["gmin"], o["gmax"]), "sigma=%s" % o["sigma"]]
     for key, name in (("profile", ""), ("patternKind", ""), ("sensitiveSize", "S="), ("r", "r="), ("rs", "rs="),
                       ("sensitiveItems", "items="), ("window", "w="), ("carrying", "k1="),
-                      ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure=")):
+                      ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure="),
+                      ("exactTimeLimit", "exact<=")):
         if key in o:
             value = o[key]
             if key == "methods":
@@ -1202,7 +1224,7 @@ def self_test():
     expected.update({"g9-steps-s1": 54, "g9-steps-s10": 27, "g9-steps-seq1": 54, "g9-syn": 17, "g9-expose-s1": 54,
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
-                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54})
+                     "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g12-ilpinst": 54, "g12-ilpgap": 54})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1348,6 +1370,25 @@ def self_test():
     check("g11-seq1-new alone belongs to generation 11 and is a declared rerun of g9-seq1-new",
           {b for b in BATCHES if GENERATION[b] == "11"} == {"g11-seq1-new"}
           and RERUNS.get("g11-seq1-new") == "g9-seq1-new")
+    check("g12-ilpinst and g12-ilpgap alone belong to generation 12",
+          {b for b in BATCHES if GENERATION[b] == "12"} == set(G12_BATCHES))
+    for later, earlier in (("g12-ilpinst", "g9-ilpinst"), ("g12-ilpgap", "g9-ilpgap")):
+        new, old = batch_cells(REPO, later), batch_cells(REPO, earlier)
+        check("%s is %s cell for cell plus exactTimeLimit=600, and a file of %s does not make its cell done"
+              % (later, earlier, earlier),
+              len(new) == len(old) == 54 and all(
+                  n["scenario"] == o["scenario"] and n["heap"] == o["heap"]
+                  and dict(n["options"]) == dict(dict(o["options"]), exactTimeLimit="600")
+                  and is_done(n, [(Path("results-invariant/x.csv"), o["scenario"],
+                                   dict(dict(o["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is None
+                  and is_done(n, [(Path("results-invariant/x.csv"), n["scenario"],
+                                   dict(dict(n["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")])
+                  is not None for n, o in zip(new, old)), "%d and %d cells" % (len(new), len(old)))
+    gap12, inst12 = batch_cells(REPO, "g12-ilpgap"), batch_cells(REPO, "g12-ilpinst")
+    check("each g12-ilpgap cell reads the g12-ilpinst cell of the same options, not the g9 one",
+          [ilp_source(c) for c in gap12] == [dict(c, heap=g["heap"]) for c, g in zip(inst12, gap12)]
+          and all("exact<=600" in label(c) for c in gap12 + inst12)
+          and not any("exact<=" in label(c) for c in batch_cells(REPO, "g9-ilpinst")))
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",

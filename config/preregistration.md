@@ -1883,3 +1883,41 @@ time on rows no analysis reads. Five such cells of `g9-seq1-new` were left.
   model removed, and with the checks of the SSPH greedy loop removed.
 
 **Unchanged:** all of sections 1–31.
+
+## 33. Addendum of 2026-12-23 — a time limit of 600 s on the exhaustive search of ILPINST; ILPINST and ILPGAP move to generation 12 (decision of the author)
+
+**What was found.** Cell 27 of `g9-ilpinst` (dna_mt745584, gap [0,3], sigma = 2,500, repeated items) ran for more than
+21 hours on the measuring machine without finishing, while cells 1–26 took 13 to 2,910 s. A probe of the same cell on the
+development machine placed every stack sample (10 of 10, over 18 minutes) inside the exhaustive search
+(`IlpExact.search`). That search has no time limit: it is bounded only by 64 candidate positions, 12 masks and 20,000
+optimal sets.
+
+**What changes.**
+- `hidenosp.exp.IlpInstances` takes `--exactTimeLimit` (seconds; 0, the default, means none). The exhaustive search of
+  one instance runs under `Deadline.within` and stops at the checks already placed in building a Nettree and in each
+  phase of a max flow. An instance stopped there keeps its row: the exact columns are empty and `exact_status` reads
+  `time limit: stopped after 600.0 s`. The methods run on it as before, so no ILPINSTM row depends on the limit. No
+  other class changes.
+- 600 s is the limit per instance that ILPGAP already gives the integer program. The limit is wall-clock time, so which
+  instances stop depends on the machine; the count is reported for the measuring machine. In the analysis an instance
+  stopped at the limit has no exhaustive optimum and is counted apart, as a refused instance is; ILPGAP still solves it.
+- Generation 12. Batch `g12-ilpinst` is `g9-ilpinst` cell for cell plus `exactTimeLimit=600`; batch `g12-ilpgap` is
+  `g9-ilpgap` cell for cell plus the same option, and solves the instances of the `g12-ilpinst` cell with the same
+  options. The option is part of the cell, so all 54 cells run, the 26 finished in generation 9 included, and every
+  ILPINST row comes from one code. The files of generation 9 for cells 1–26 stay in the repository and are compared row
+  by row with those of generation 12 at analysis time. `g9-ilpinst` and `g9-ilpgap` run no further cell. The lock of
+  generation 12 follows the lock of generation 11 (same machine, host name and JDK); the code is that of generation 11
+  with the change above.
+
+**Evidence that nothing else moves (2026-12-23, development machine, probe).**
+- Compiled without debug information, 135 of 136 classes are identical byte for byte to generation 11; the one that
+  differs is `IlpInstances`, the class edited.
+- Cell 21 (dna_mt745584, gap [0,3], sigma = 2,500, distinct items): 144 instance rows and 1,008 method rows are the same
+  with the old code, with the new code under a limit of 600 s, and in the file of the measuring machine from generation
+  9 (the dataset path aside).
+- Cell 27 under a limit of 30 s finishes: 180 instances, 21 solved, 150 refused, 9 stopped at the limit, all nine with
+  five sensitive patterns. Its first 83 rows equal the 83 rows the run without a limit had written.
+- A unit test fails when the limit is not caught, when it is ignored, when the methods are put under it, and when a
+  stopped search is reported as refused.
+
+**Unchanged:** all of sections 1–32.

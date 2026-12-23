@@ -1,0 +1,178 @@
+# run 20261223-204636-420_ADMIN-PC_eebe8e0b9d26_s2026
+# host Admin-PC
+# python 3.13.16
+# ortools 9.15.6755
+# solver CP-SAT, random_seed 2026, num_workers 8, time limit 600 s per instance for min |R| and min Lost at |R|* together, and per solve for every k above 0
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# kind TIMED
+# scenario ILPGAP
+# options {dataset=datasets/fifa.txt, format=SPMF, sigma=3000, gmin=0, gmax=3, maxPatternLength=4, patternKind=repeated, setsPerStratum=1, window=15,30,60, carrying=5,10, without=5,10, sensitiveSize=1,5, exact=true, closure=necessary, exactTimeLimit=600, instances=results-invariant/ILPINST_20261223-030905-235_ADMIN-PC_5fc2bc8c891a_s2026.csv, timeLimit=600, workers=8, extra=0,1,2}
+# tool_sha256 4ea44a39d7e23b915d959d563ac08dfe248b4540f9e6f3a628ff08bc489f592d
+# input results-invariant/ILPINST_20261223-030905-235_ADMIN-PC_5fc2bc8c891a_s2026.csv sha256 e103b038cced982b86323311ca76dd3ddefe1b41b2b7448d9ac1614a24f8bdfa
+# input_methods ILPINSTM_20261223-030905-235_ADMIN-PC_5fc2bc8c891a_s2026.csv sha256 685b1c4a8aee6f8b228807fe37026c23518681ddedcae8e9e89fa8ba4cd1c6af
+# command ilp_gap.py --instances=results-invariant/ILPINST_20261223-030905-235_ADMIN-PC_5fc2bc8c891a_s2026.csv --machine=ADMIN-PC --timeLimit=600 --workers=8 --extra=0,1,2
+instance,dataset,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,window,windows,mode,drop,r,instance_sigma,candidates,watched,support_mismatches,method_lost_mismatches,rmin_status,rmin,rmin_bound,rmin_seconds,k,budget,fixed_not_lost,lost_status,lost,lost_bound,lost_seconds,lost_evaluated,hidden_evaluated,hint,exact_min_masks,exact_best_lost,agrees_with_exact
+0,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,2,,36,52,3,0,0,OPTIMAL,1,1,0.055,0,1,3,OPTIMAL,0,0,0.033,0,1,cut-hide,1,0,1
+0,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,2,,36,52,3,0,0,OPTIMAL,1,1,0.055,1,2,3,OPTIMAL,0,0,0.033,0,1,cut-hide,1,0,
+0,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,2,,36,52,3,0,0,OPTIMAL,1,1,0.055,2,3,2,OPTIMAL,0,0,0.053,0,1,cut-hide,1,0,
+1,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,3,,35,52,3,0,0,OPTIMAL,2,2,0.075,0,2,3,OPTIMAL,0,0,0.033,0,1,cut-hide,2,0,1
+1,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,3,,35,52,3,0,0,OPTIMAL,2,2,0.075,1,3,2,OPTIMAL,0,0,0.046,0,1,cut-hide,2,0,
+1,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,3,,35,52,3,0,0,OPTIMAL,2,2,0.075,2,4,2,OPTIMAL,0,0,0.046,0,1,cut-hide,2,0,
+2,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,4,,34,52,3,0,0,OPTIMAL,3,3,0.571,0,3,2,OPTIMAL,0,0,0.053,0,1,cut-hide,3,0,1
+2,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,4,,34,52,3,0,0,OPTIMAL,3,3,0.571,1,4,2,OPTIMAL,0,0,0.048,0,1,cut-hide,3,0,
+2,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,10,db,4,,34,52,3,0,0,OPTIMAL,3,3,0.571,2,5,2,OPTIMAL,0,0,0.047,0,1,cut-hide,3,0,
+3,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,2,,18,29,2,0,0,OPTIMAL,1,1,0.022,0,1,2,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,1
+3,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,2,,18,29,2,0,0,OPTIMAL,1,1,0.022,1,2,2,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,
+3,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,2,,18,29,2,0,0,OPTIMAL,1,1,0.022,2,3,2,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,
+4,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,3,,17,29,2,0,0,OPTIMAL,2,2,0.026,0,2,2,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+4,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,3,,17,29,2,0,0,OPTIMAL,2,2,0.026,1,3,2,OPTIMAL,0,0,0.014,0,1,cut-hide,2,0,
+4,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,3,,17,29,2,0,0,OPTIMAL,2,2,0.026,2,4,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+5,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,4,,16,29,2,0,0,OPTIMAL,2,2,0.015,0,2,2,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+5,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,4,,16,29,2,0,0,OPTIMAL,2,2,0.015,1,3,2,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+5,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,10,db,4,,16,29,2,0,0,OPTIMAL,2,2,0.015,2,4,2,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,
+6,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,2,,17,23,1,0,0,OPTIMAL,2,2,0.022,0,2,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+6,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,2,,17,23,1,0,0,OPTIMAL,2,2,0.022,1,3,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+6,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,2,,17,23,1,0,0,OPTIMAL,2,2,0.022,2,4,1,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,
+7,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,3,,16,23,1,0,0,OPTIMAL,3,3,0.039,0,3,1,OPTIMAL,0,0,0.017,0,1,cut-hide,3,0,1
+7,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,3,,16,23,1,0,0,OPTIMAL,3,3,0.039,1,4,1,OPTIMAL,0,0,0.019,0,1,cut-hide,3,0,
+7,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,3,,16,23,1,0,0,OPTIMAL,3,3,0.039,2,5,1,OPTIMAL,0,0,0.009,0,1,cut-hide,3,0,
+8,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,4,,15,23,1,0,0,OPTIMAL,4,4,0.077,0,4,1,OPTIMAL,0,0,0.017,0,1,cut-hide,4,0,1
+8,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,4,,15,23,1,0,0,OPTIMAL,4,4,0.077,1,5,1,OPTIMAL,0,0,0.018,0,1,cut-hide,4,0,
+8,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,10,db,4,,15,23,1,0,0,OPTIMAL,4,4,0.077,2,6,1,OPTIMAL,0,0,0.015,0,1,cut-hide,4,0,
+9,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,2,,61,92,3,0,0,OPTIMAL,1,1,0.179,0,1,3,OPTIMAL,0,0,0.035,0,1,cut-hide,,,
+9,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,2,,61,92,3,0,0,OPTIMAL,1,1,0.179,1,2,3,OPTIMAL,0,0,0.052,0,1,cut-hide,,,
+9,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,2,,61,92,3,0,0,OPTIMAL,1,1,0.179,2,3,3,OPTIMAL,0,0,0.048,0,1,cut-hide,,,
+10,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,3,,60,92,3,0,0,OPTIMAL,2,2,0.899,0,2,3,OPTIMAL,0,0,0.088,0,1,cut-hide,,,
+10,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,3,,60,92,3,0,0,OPTIMAL,2,2,0.899,1,3,3,OPTIMAL,0,0,0.049,0,1,cut-hide,,,
+10,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,3,,60,92,3,0,0,OPTIMAL,2,2,0.899,2,4,3,OPTIMAL,0,0,0.047,0,1,cut-hide,,,
+11,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,4,,59,92,3,0,0,OPTIMAL,3,3,23.733,0,3,3,OPTIMAL,0,0,0.087,0,1,cut-hide,,,
+11,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,4,,59,92,3,0,0,OPTIMAL,3,3,23.733,1,4,3,OPTIMAL,0,0,0.047,0,1,cut-hide,,,
+11,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,15,20,db,4,,59,92,3,0,0,OPTIMAL,3,3,23.733,2,5,2,OPTIMAL,0,0,0.085,0,1,cut-hide,,,
+12,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,2,,56,77,2,0,0,OPTIMAL,2,2,0.157,0,2,2,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+12,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,2,,56,77,2,0,0,OPTIMAL,2,2,0.157,1,3,2,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+12,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,2,,56,77,2,0,0,OPTIMAL,2,2,0.157,2,4,2,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+13,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,3,,55,77,2,0,0,OPTIMAL,3,3,21.105,0,3,2,OPTIMAL,0,0,0.030,0,1,cut-hide,,,
+13,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,3,,55,77,2,0,0,OPTIMAL,3,3,21.105,1,4,2,OPTIMAL,0,0,0.035,0,1,cut-hide,,,
+13,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,3,,55,77,2,0,0,OPTIMAL,3,3,21.105,2,5,2,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+14,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,4,,54,77,2,0,0,FEASIBLE,4,3,602.556,0,,,not solved: min |R| not proven optimal,,,,,,,,,
+14,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,4,,54,77,2,0,0,FEASIBLE,4,3,602.556,1,,,not solved: min |R| not proven optimal,,,,,,,,,
+14,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,15,20,db,4,,54,77,2,0,0,FEASIBLE,4,3,602.556,2,,,not solved: min |R| not proven optimal,,,,,,,,,
+15,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,2,,60,72,1,0,0,OPTIMAL,1,1,0.026,0,1,1,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+15,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,2,,60,72,1,0,0,OPTIMAL,1,1,0.026,1,2,1,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+15,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,2,,60,72,1,0,0,OPTIMAL,1,1,0.026,2,3,1,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+16,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,3,,59,72,1,0,0,OPTIMAL,2,2,0.034,0,2,1,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+16,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,3,,59,72,1,0,0,OPTIMAL,2,2,0.034,1,3,1,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+16,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,3,,59,72,1,0,0,OPTIMAL,2,2,0.034,2,4,1,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+17,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,4,,58,72,1,0,0,OPTIMAL,3,3,0.084,0,3,1,OPTIMAL,0,0,0.020,0,1,cut-hide,,,
+17,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,4,,58,72,1,0,0,OPTIMAL,3,3,0.084,1,4,1,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+17,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,15,20,db,4,,58,72,1,0,0,OPTIMAL,3,3,0.084,2,5,1,OPTIMAL,0,0,0.028,0,1,cut-hide,,,
+18,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,2,,50,66,3,0,0,OPTIMAL,1,1,0.051,0,1,3,OPTIMAL,0,0,0.041,0,1,cut-hide,,,
+18,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,2,,50,66,3,0,0,OPTIMAL,1,1,0.051,1,2,3,OPTIMAL,0,0,0.043,0,1,cut-hide,,,
+18,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,2,,50,66,3,0,0,OPTIMAL,1,1,0.051,2,3,2,OPTIMAL,0,0,0.069,0,1,cut-hide,,,
+19,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,3,,49,66,3,0,0,OPTIMAL,2,2,0.294,0,2,3,OPTIMAL,0,0,0.063,0,1,cut-hide,,,
+19,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,3,,49,66,3,0,0,OPTIMAL,2,2,0.294,1,3,2,OPTIMAL,0,0,0.065,0,1,cut-hide,,,
+19,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,3,,49,66,3,0,0,OPTIMAL,2,2,0.294,2,4,2,OPTIMAL,0,0,0.057,0,1,cut-hide,,,
+20,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,4,,48,66,3,0,0,OPTIMAL,3,3,14.936,0,3,2,OPTIMAL,0,0,0.080,0,1,cut-hide,,,
+20,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,4,,48,66,3,0,0,OPTIMAL,3,3,14.936,1,4,2,OPTIMAL,0,0,0.070,0,1,cut-hide,,,
+20,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,10,db,4,,48,66,3,0,0,OPTIMAL,3,3,14.936,2,5,2,OPTIMAL,0,0,0.078,0,1,cut-hide,,,
+21,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,2,,34,47,2,0,0,OPTIMAL,1,1,0.035,0,1,2,OPTIMAL,0,0,0.025,0,1,cut-hide,1,0,1
+21,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,2,,34,47,2,0,0,OPTIMAL,1,1,0.035,1,2,2,OPTIMAL,0,0,0.025,0,1,cut-hide,1,0,
+21,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,2,,34,47,2,0,0,OPTIMAL,1,1,0.035,2,3,2,OPTIMAL,0,0,0.023,0,1,cut-hide,1,0,
+22,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,3,,33,47,2,0,0,OPTIMAL,2,2,0.079,0,2,2,OPTIMAL,0,0,0.024,0,1,cut-hide,2,0,1
+22,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,3,,33,47,2,0,0,OPTIMAL,2,2,0.079,1,3,2,OPTIMAL,0,0,0.023,0,1,cut-hide,2,0,
+22,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,3,,33,47,2,0,0,OPTIMAL,2,2,0.079,2,4,2,OPTIMAL,0,0,0.022,0,1,cut-hide,2,0,
+23,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,4,,32,47,2,0,0,OPTIMAL,2,2,0.038,0,2,2,OPTIMAL,0,0,0.027,0,1,cut-hide,2,0,1
+23,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,4,,32,47,2,0,0,OPTIMAL,2,2,0.038,1,3,2,OPTIMAL,0,0,0.025,0,1,cut-hide,2,0,
+23,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,10,db,4,,32,47,2,0,0,OPTIMAL,2,2,0.038,2,4,2,OPTIMAL,0,0,0.024,0,1,cut-hide,2,0,
+24,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.015,0,1,1,OPTIMAL,0,0,0.007,0,1,cut-hide,1,0,1
+24,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.015,1,2,1,OPTIMAL,0,0,0.009,0,1,cut-hide,1,0,
+24,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.015,2,3,1,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,
+25,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.017,0,2,1,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+25,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.017,1,3,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+25,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.017,2,4,1,OPTIMAL,0,0,0.016,0,1,cut-hide,2,0,
+26,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.030,0,3,1,OPTIMAL,0,0,0.013,0,1,cut-hide,3,0,1
+26,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.030,1,4,1,OPTIMAL,0,0,0.012,0,1,cut-hide,3,0,
+26,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.030,2,5,1,OPTIMAL,0,0,0.018,0,1,cut-hide,3,0,
+27,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,2,,90,121,3,0,0,OPTIMAL,1,1,0.190,0,1,3,OPTIMAL,0,0,0.092,0,1,cut-hide,,,
+27,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,2,,90,121,3,0,0,OPTIMAL,1,1,0.190,1,2,3,OPTIMAL,0,0,0.102,0,1,cut-hide,,,
+27,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,2,,90,121,3,0,0,OPTIMAL,1,1,0.190,2,3,3,OPTIMAL,0,0,0.072,0,1,cut-hide,,,
+28,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,3,,89,121,3,0,0,OPTIMAL,2,2,2.890,0,2,3,OPTIMAL,0,0,0.140,0,1,cut-hide,,,
+28,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,3,,89,121,3,0,0,OPTIMAL,2,2,2.890,1,3,3,OPTIMAL,0,0,0.136,0,1,cut-hide,,,
+28,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,3,,89,121,3,0,0,OPTIMAL,2,2,2.890,2,4,3,OPTIMAL,0,0,0.089,0,1,cut-hide,,,
+29,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,4,,88,121,3,0,0,OPTIMAL,2,2,1.466,0,2,3,OPTIMAL,0,0,0.148,0,1,cut-hide,,,
+29,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,4,,88,121,3,0,0,OPTIMAL,2,2,1.466,1,3,3,OPTIMAL,0,0,0.131,0,1,cut-hide,,,
+29,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,30,20,db,4,,88,121,3,0,0,OPTIMAL,2,2,1.466,2,4,3,OPTIMAL,0,0,0.061,0,1,cut-hide,,,
+30,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,2,,103,126,2,0,0,OPTIMAL,1,1,0.136,0,1,2,OPTIMAL,0,0,0.147,0,1,cut-hide,,,
+30,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,2,,103,126,2,0,0,OPTIMAL,1,1,0.136,1,2,2,OPTIMAL,0,0,0.090,0,1,cut-hide,,,
+30,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,2,,103,126,2,0,0,OPTIMAL,1,1,0.136,2,3,2,OPTIMAL,0,0,0.069,0,1,cut-hide,,,
+31,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,3,,102,126,2,0,0,OPTIMAL,2,2,0.414,0,2,2,OPTIMAL,0,0,0.139,0,1,cut-hide,,,
+31,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,3,,102,126,2,0,0,OPTIMAL,2,2,0.414,1,3,2,OPTIMAL,0,0,0.056,0,1,cut-hide,,,
+31,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,3,,102,126,2,0,0,OPTIMAL,2,2,0.414,2,4,2,OPTIMAL,0,0,0.128,0,1,cut-hide,,,
+32,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,4,,101,126,2,0,0,OPTIMAL,2,2,0.339,0,2,2,OPTIMAL,0,0,0.114,0,1,cut-hide,,,
+32,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,4,,101,126,2,0,0,OPTIMAL,2,2,0.339,1,3,2,OPTIMAL,0,0,0.136,0,1,cut-hide,,,
+32,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,30,20,db,4,,101,126,2,0,0,OPTIMAL,2,2,0.339,2,4,2,OPTIMAL,0,0,0.135,0,1,cut-hide,,,
+33,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,2,,75,86,1,0,0,OPTIMAL,1,1,0.036,0,1,1,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+33,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,2,,75,86,1,0,0,OPTIMAL,1,1,0.036,1,2,1,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+33,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,2,,75,86,1,0,0,OPTIMAL,1,1,0.036,2,3,1,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+34,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,3,,74,86,1,0,0,OPTIMAL,2,2,0.042,0,2,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+34,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,3,,74,86,1,0,0,OPTIMAL,2,2,0.042,1,3,1,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+34,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,3,,74,86,1,0,0,OPTIMAL,2,2,0.042,2,4,1,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+35,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,4,,73,86,1,0,0,OPTIMAL,3,3,0.674,0,3,1,OPTIMAL,0,0,0.022,0,1,cut-hide,,,
+35,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,4,,73,86,1,0,0,OPTIMAL,3,3,0.674,1,4,1,OPTIMAL,0,0,0.027,0,1,cut-hide,,,
+35,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,30,20,db,4,,73,86,1,0,0,OPTIMAL,3,3,0.674,2,5,1,OPTIMAL,0,0,0.027,0,1,cut-hide,,,
+36,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,2,,70,86,3,0,0,OPTIMAL,2,2,1.323,0,2,3,OPTIMAL,0,0,0.060,0,1,cut-hide,,,
+36,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,2,,70,86,3,0,0,OPTIMAL,2,2,1.323,1,3,2,OPTIMAL,0,0,0.085,0,1,cut-hide,,,
+36,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,2,,70,86,3,0,0,OPTIMAL,2,2,1.323,2,4,2,OPTIMAL,0,0,0.107,0,1,cut-hide,,,
+37,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,3,,69,86,3,0,0,FEASIBLE,3,1,600.061,0,,,not solved: min |R| not proven optimal,,,,,,,,,
+37,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,3,,69,86,3,0,0,FEASIBLE,3,1,600.061,1,,,not solved: min |R| not proven optimal,,,,,,,,,
+37,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,3,,69,86,3,0,0,FEASIBLE,3,1,600.061,2,,,not solved: min |R| not proven optimal,,,,,,,,,
+38,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,4,,68,86,3,0,0,OPTIMAL,3,3,224.041,0,3,2,OPTIMAL,0,0,0.098,0,1,cut-hide,,,
+38,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,4,,68,86,3,0,0,OPTIMAL,3,3,224.041,1,4,2,OPTIMAL,0,0,0.083,0,1,cut-hide,,,
+38,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,10,db,4,,68,86,3,0,0,OPTIMAL,3,3,224.041,2,5,2,OPTIMAL,0,0,0.085,0,1,cut-hide,,,
+39,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,2,,55,68,2,0,0,OPTIMAL,1,1,0.041,0,1,2,OPTIMAL,0,0,0.063,0,1,cut-hide,,,
+39,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,2,,55,68,2,0,0,OPTIMAL,1,1,0.041,1,2,2,OPTIMAL,0,0,0.043,0,1,cut-hide,,,
+39,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,2,,55,68,2,0,0,OPTIMAL,1,1,0.041,2,3,2,OPTIMAL,0,0,0.026,0,1,cut-hide,,,
+40,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,3,,54,68,2,0,0,OPTIMAL,2,2,0.300,0,2,2,OPTIMAL,0,0,0.040,0,1,cut-hide,,,
+40,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,3,,54,68,2,0,0,OPTIMAL,2,2,0.300,1,3,2,OPTIMAL,0,0,0.033,0,1,cut-hide,,,
+40,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,3,,54,68,2,0,0,OPTIMAL,2,2,0.300,2,4,2,OPTIMAL,0,0,0.035,0,1,cut-hide,,,
+41,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,4,,53,68,2,0,0,OPTIMAL,2,2,0.094,0,2,2,OPTIMAL,0,0,0.104,0,1,cut-hide,,,
+41,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,4,,53,68,2,0,0,OPTIMAL,2,2,0.094,1,3,2,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+41,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,10,db,4,,53,68,2,0,0,OPTIMAL,2,2,0.094,2,4,2,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+42,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.020,0,1,1,OPTIMAL,0,0,0.007,0,1,cut-hide,1,0,1
+42,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.020,1,2,1,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,
+42,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,2,,19,25,1,0,0,OPTIMAL,1,1,0.020,2,3,1,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,
+43,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.018,0,2,1,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+43,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.018,1,3,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+43,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,3,,18,25,1,0,0,OPTIMAL,2,2,0.018,2,4,1,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+44,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.027,0,3,1,OPTIMAL,0,0,0.017,0,1,cut-hide,3,0,1
+44,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.027,1,4,1,OPTIMAL,0,0,0.018,0,1,cut-hide,3,0,
+44,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,10,db,4,,17,25,1,0,0,OPTIMAL,3,3,0.027,2,5,1,OPTIMAL,0,0,0.008,0,1,cut-hide,3,0,
+45,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,2,,131,162,3,0,0,OPTIMAL,1,1,0.562,0,1,3,OPTIMAL,0,0,0.195,0,1,cut-hide,,,
+45,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,2,,131,162,3,0,0,OPTIMAL,1,1,0.562,1,2,3,OPTIMAL,0,0,0.125,0,1,cut-hide,,,
+45,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,2,,131,162,3,0,0,OPTIMAL,1,1,0.562,2,3,3,OPTIMAL,0,0,0.180,0,1,cut-hide,,,
+46,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,3,,130,162,3,0,0,OPTIMAL,2,2,9.771,0,2,3,OPTIMAL,0,0,0.379,0,1,cut-hide,,,
+46,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,3,,130,162,3,0,0,OPTIMAL,2,2,9.771,1,3,3,OPTIMAL,0,0,0.093,0,1,cut-hide,,,
+46,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,3,,130,162,3,0,0,OPTIMAL,2,2,9.771,2,4,3,OPTIMAL,0,0,0.101,0,1,cut-hide,,,
+47,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,4,,129,162,3,0,0,OPTIMAL,3,3,304.253,0,3,3,OPTIMAL,0,0,0.134,0,1,cut-hide,,,
+47,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,4,,129,162,3,0,0,OPTIMAL,3,3,304.253,1,4,3,OPTIMAL,0,0,0.141,0,1,cut-hide,,,
+47,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,60,20,db,4,,129,162,3,0,0,OPTIMAL,3,3,304.253,2,5,2,OPTIMAL,0,0,0.204,0,1,cut-hide,,,
+48,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,2,,165,188,2,0,0,OPTIMAL,1,1,0.186,0,1,2,OPTIMAL,0,0,0.189,0,1,cut-hide,,,
+48,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,2,,165,188,2,0,0,OPTIMAL,1,1,0.186,1,2,2,OPTIMAL,0,0,0.147,0,1,cut-hide,,,
+48,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,2,,165,188,2,0,0,OPTIMAL,1,1,0.186,2,3,2,OPTIMAL,0,0,0.106,0,1,cut-hide,,,
+49,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,3,,164,188,2,0,0,OPTIMAL,2,2,1.308,0,2,2,OPTIMAL,0,0,0.140,0,1,cut-hide,,,
+49,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,3,,164,188,2,0,0,OPTIMAL,2,2,1.308,1,3,2,OPTIMAL,0,0,0.147,0,1,cut-hide,,,
+49,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,3,,164,188,2,0,0,OPTIMAL,2,2,1.308,2,4,2,OPTIMAL,0,0,0.106,0,1,cut-hide,,,
+50,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,4,,163,188,2,0,0,OPTIMAL,2,2,0.724,0,2,2,OPTIMAL,0,0,0.174,0,1,cut-hide,,,
+50,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,4,,163,188,2,0,0,OPTIMAL,2,2,0.724,1,3,2,OPTIMAL,0,0,0.408,0,1,cut-hide,,,
+50,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17, 17]]",p70,60,20,db,4,,163,188,2,0,0,OPTIMAL,2,2,0.724,2,4,2,OPTIMAL,0,0,0.106,0,1,cut-hide,,,
+51,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,2,,98,111,1,0,0,OPTIMAL,1,1,0.059,0,1,1,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+51,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,2,,98,111,1,0,0,OPTIMAL,1,1,0.059,1,2,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+51,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,2,,98,111,1,0,0,OPTIMAL,1,1,0.059,2,3,1,OPTIMAL,0,0,0.029,0,1,cut-hide,,,
+52,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,3,,97,111,1,0,0,OPTIMAL,2,2,0.049,0,2,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+52,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,3,,97,111,1,0,0,OPTIMAL,2,2,0.049,1,3,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+52,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,3,,97,111,1,0,0,OPTIMAL,2,2,0.049,2,4,1,OPTIMAL,0,0,0.042,0,1,cut-hide,,,
+53,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,4,,96,111,1,0,0,OPTIMAL,2,2,0.198,0,2,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+53,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,4,,96,111,1,0,0,OPTIMAL,2,2,0.198,1,3,1,OPTIMAL,0,0,0.032,0,1,cut-hide,,,
+53,datasets/fifa.txt,"[0,3]",3000,repeated,1,"[[17, 17]]",p90,60,20,db,4,,96,111,1,0,0,OPTIMAL,2,2,0.198,2,4,1,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+# summary instances 54; agree with the exhaustive search 18 of 18 compared; support mismatches 0; method Lost mismatches 0; skipped by design 0; k above 0 not solved because the least Lost at k = 0 was not proven optimal 0

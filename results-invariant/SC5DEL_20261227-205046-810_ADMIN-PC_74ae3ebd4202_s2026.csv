@@ -1,0 +1,38 @@
+# run 20261227-205046-810_ADMIN-PC_74ae3ebd4202_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=ADMIN-PC, dataset=datasets/bible.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,cut-hide,4,0.000000,0,0.000000,0,0,78,77,77,0.000022,0.000022,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,cut-hide-rw-ls,4,0.000000,0,0.000000,0,0,78,77,77,0.000022,0.000022,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,hha,8,0.000000,0,0.000000,0,0,78,77,77,0.000036,0.000034,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,dbsh,8,0.000000,0,0.000000,0,0,78,77,77,0.000045,0.000045,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,sbsh-r1,8,0.000000,0,0.000000,0,0,78,77,77,0.000045,0.000045,
+datasets/bible.txt,"[0,1]",2000,"[[10, 31, 10]]",p30,sbsh-rmax,8,0.000000,0,0.000000,0,0,78,77,77,0.000045,0.000045,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,cut-hide,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,cut-hide-rw-ls,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,hha,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,dbsh,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,sbsh-r1,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[356, 356]]",p50,sbsh-rmax,844,0.000000,0,0.000000,0,0,78,77,77,0.001584,0.001584,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,cut-hide,964,0.000000,0,0.000000,0,0,78,77,77,0.006918,0.006918,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,cut-hide-rw-ls,964,0.000000,0,0.000000,0,0,78,77,77,0.006918,0.006918,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,hha,1311,0.000000,0,1.000000,0,0,78,78,77,0.007775,0.007465,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,dbsh,1312,0.000000,0,0.000000,0,0,78,77,77,0.008370,0.008295,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,sbsh-r1,1311,0.000000,0,1.000000,0,0,78,78,77,0.008556,0.008481,
+datasets/bible.txt,"[0,1]",2000,"[[46, 10, 46]]",p70,sbsh-rmax,1311,0.000000,0,1.000000,0,0,78,78,77,0.008556,0.008481,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,cut-hide,5395,0.000000,1,1.000000,1,0,78,77,77,0.028572,0.027780,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,cut-hide-rw-ls,5395,0.000000,0,1.000000,0,0,78,78,77,0.022677,0.022624,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,hha,5746,0.000000,4,0.000000,4,0,78,73,77,0.032420,0.032418,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,dbsh,5975,0.000000,2,0.000000,2,1,78,76,77,0.037636,0.037634,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,sbsh-r1,5975,0.000000,2,0.000000,2,1,78,76,77,0.037837,0.037835,
+datasets/bible.txt,"[0,1]",2000,"[[10, 46, 10]]",p90,sbsh-rmax,5975,0.000000,2,0.000000,2,1,78,76,77,0.037837,0.037835,

@@ -1,0 +1,32 @@
+# run 20261227-195232-039_ADMIN-PC_03ad8bebabb7_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=ADMIN-PC, dataset=datasets/fifa.txt, format=SPMF, sigma=3000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide,630,0.000000,0,1.000000,0,0,54,54,53,0.008176,0.005256,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-rw-ls,630,0.000000,0,1.000000,0,0,54,54,53,0.008176,0.005256,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,hha,954,0.000000,0,1.000000,0,0,54,54,53,0.010404,0.007954,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,dbsh,1692,0.000000,0,0.000000,0,0,54,53,53,0.014054,0.014054,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-r1,1691,0.000000,0,0.000000,0,0,54,53,53,0.014041,0.014041,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-rmax,1691,0.000000,0,0.000000,0,0,54,53,53,0.014041,0.014041,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide,917,0.000000,0,1.000000,0,0,54,54,52,0.006555,0.005160,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-rw-ls,917,0.000000,0,1.000000,0,0,54,54,52,0.006555,0.005160,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,hha,1220,0.000000,0,1.000000,0,0,54,54,52,0.007893,0.006863,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,dbsh,1949,0.000000,0,0.000000,0,0,54,52,52,0.010943,0.010943,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-r1,1915,0.000000,0,0.000000,0,0,54,52,52,0.010746,0.010746,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-rmax,1915,0.000000,0,0.000000,0,0,54,52,52,0.010746,0.010746,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,cut-hide,1512,0.000000,0,1.000000,0,0,54,54,51,0.004307,0.004307,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,cut-hide-rw-ls,1512,0.000000,0,1.000000,0,0,54,54,51,0.004307,0.004307,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,hha,1697,0.000000,0,1.000000,0,0,54,54,51,0.004859,0.004857,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,dbsh,2349,0.000000,0,0.000000,0,0,54,51,51,0.006719,0.006717,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,sbsh-r1,2327,0.000000,0,0.000000,0,0,54,51,51,0.006628,0.006628,
+datasets/fifa.txt,"[0,1]",3000,"[[17, 17]]",p90,sbsh-rmax,2327,0.000000,0,0.000000,0,0,54,51,51,0.006628,0.006628,

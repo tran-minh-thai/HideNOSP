@@ -1,0 +1,25 @@
+# run 20261229-123144-751_dev_649fbc04bc69-dirty_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind PROBE
+# scenario SC4Z
+# options {probe=true, machine=dev, dataset=datasets/sepsis.txt, format=SPMF, sigma=300, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=repeated, timeLimit=1800, methods=cut-hide,cut-hide-refine, r=1, closure=necessary}
+# sensitive sets: size 5, repeated-item pool 25 candidates, 5 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 5 -> 1, p30: 5 -> 1, p50: 5 -> 1, p70: 5 -> 1, p90: 5 -> 1
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,13,0.144444,0,0.052123,0.162828,793,0,,0,0,0,,95,90,77,12,0.134831,0.160042,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,cut-hide-refine,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase]",,0.000000,13,0.144444,0,0.051926,0.162438,790,0,,0,0,0,,95,90,77,12,0.134831,0.159650,89,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,16,0.177778,0,0.044433,0.145739,676,0,,0,0,0,,95,90,74,16,0.177778,0.145739,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,cut-hide-refine,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase]",,0.000000,15,0.166667,0,0.043907,0.144309,668,0,,0,0,0,,95,90,75,15,0.166667,0.144309,90,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,15,0.166667,0,0.060799,0.169194,925,0,,0,0,0,,95,90,75,13,0.147727,0.160174,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,cut-hide-refine,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase]",,0.000000,15,0.166667,0,0.059682,0.168316,908,0,,0,0,0,,95,90,75,13,0.147727,0.159287,88,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,23,0.255556,0,0.082293,0.230683,1252,0,,0,0,0,,95,90,67,15,0.182927,0.182885,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,cut-hide-refine,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase]",,0.000000,23,0.255556,0,0.080584,0.228114,1226,0,,0,0,0,,95,90,67,15,0.182927,0.180156,82,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",,0.000000,31,0.344444,0,0.127448,0.292434,1939,0,,0,0,0,,95,90,59,11,0.157143,0.150963,70,
+datasets/sepsis.txt,"N=1050,len=15214","[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,cut-hide-refine,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase]",,0.000000,31,0.344444,0,0.123636,0.289646,1881,0,,0,0,0,,95,90,59,11,0.157143,0.147618,70,

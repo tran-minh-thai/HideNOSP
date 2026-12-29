@@ -1,0 +1,12 @@
+# python results-probe/seq-minimum-20261229/compare.py   (probe, development machine, counts only)
+official five-pattern instances: 910; probe instances: 143; probe rows with a status: {}
+dataset            gap      sigma scope     sets |       masks min/greedy/dbph |  Lost min/greedy/dbph | min<=dbph grd<=dbph | sequences proven least
+bpi2013            [0,1]     1000 repeated    20 |   143172   146196   145432 |    593    600    632 |  20/20      3/20    | 81558/81558 (1.0000)
+dna_mt745584       [0,10]    2500 repeated    20 |   147943   163925   157902 |   5459   5676   5534 |  20/20      0/20    | 8523/9960 (0.8557)
+dna_mt745584       [0,3]     2500 distinct     3 |    25052    27380    25801 |    138    147    152 |   3/3       0/3     | 1494/1494 (1.0000)
+msnbc              [0,10]    1000 repeated    20 |   264063   271711   266811 |   6418   6438   7609 |  20/20      3/20    | 145817/145875 (0.9996)
+msnbc              [0,1]     2000 distinct    20 |   436062   438049   436085 |    550    550    807 |  20/20     11/20    | 241066/241066 (1.0000)
+protein_sdb1       [0,3]      400 repeated    20 |    50257    50622    50416 |   1460   1442   1871 |  20/20      4/20    | 9395/9395 (1.0000)
+protein_sdb4       [0,3]      900 distinct    20 |   117349   117704   117544 |    370    374    571 |  20/20      7/20    | 11741/11741 (1.0000)
+sepsis             [0,3]      300 repeated    20 |    23528    25794    24089 |   3089   3230   3931 |  20/20      0/20    | 11210/11210 (1.0000)
+all cells: 143 instances; minimum <= dbph on 143 (fewer on 121), greedy <= dbph on 28; Lost of the minimum <= dbph on 132, <= greedy on 104; every sequence proven on 122 instances; sequences proven 510804/512299 (0.9971)

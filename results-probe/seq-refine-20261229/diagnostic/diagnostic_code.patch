@@ -1,0 +1,331 @@
+--- src/main/java/hidenosp/hide/CutHide.java	2026-12-29 19:30:59
++++ src/main/java/hidenosp/hide/CutHide.java	2026-12-29 19:48:44
+@@ -881,12 +881,22 @@
+             EventSequence sequence = problem.database().get(s);
+             double[][] factorOut = new double[1][];
+             NettreeCutIndex index = buildIndex(problem, sequence, factorOut);
++            if (System.getProperty("seq.score", "ratio").equals("bb") && needsMask(index, problem)) {
++                // DIAGNOSTIC ONLY: minimum hitting set of the occurrences, ties by the weights before any mask.
++                for (int target : DiagBB.solve(sequence.events(), problem, indexWeights(index, factorOut[0]))) {
++                    result.mask(s, target);
++                    order.add(new int[] {s, target});
++                }
++                continue;
++            }
+             while (needsMask(index, problem)) {
+                 double[] weights = indexWeights(index, factorOut[0]);
+                 double[] vital = sensitiveDropPerPosition(index, sequence.length(), problem.threshold());
+                 double[] drop = exactDropPerPosition(index, sequence, problem, vital);
+                 int target = -1;
+                 double bestRatio = 0;
++                String mode = System.getProperty("seq.score", "ratio");
++                if (mode.equals("ratio")) {
+                 for (int i = 0; i < sequence.length(); i++) {
+                     if (index.isMasked(i) || drop[i] <= 0) {
+                         continue;
+@@ -897,6 +907,39 @@
+                         target = i;
+                     }
+                 }
++                } else {
++                    // DIAGNOSTIC ONLY: other orders of the same candidates.
++                    long[] paths = new long[sequence.length()];
++                    EventSequence now = sequence.mask(index.maskedPositions());
++                    for (Pattern p : problem.sensitive()) {
++                        if (SupportNO.of(p, now, problem.gap()) < problem.threshold()) {
++                            continue;
++                        }
++                        Nettree t = Nettree.build(p, now, problem.gap());
++                        hidenosp.index.PathCounts pc = hidenosp.index.PathCounts.of(t, null);
++                        for (int i = 0; i < sequence.length(); i++) {
++                            paths[i] += pc.throughPosition(i);
++                        }
++                    }
++                    double[] key = null;
++                    for (int i = 0; i < sequence.length(); i++) {
++                        if (index.isMasked(i)) {
++                            continue;
++                        }
++                        double[] k;
++                        switch (mode) {
++                            case "lex": if (drop[i] <= 0) { continue; } k = new double[] {drop[i], -weights[i], 0}; break;
++                            case "droppaths": if (drop[i] <= 0) { continue; } k = new double[] {drop[i], paths[i], -weights[i]}; break;
++                            case "paths": if (paths[i] <= 0) { continue; } k = new double[] {paths[i], -weights[i], 0}; break;
++                            case "pathsdrop": if (paths[i] <= 0) { continue; } k = new double[] {paths[i], drop[i], -weights[i]}; break;
++                            default: throw new IllegalArgumentException(mode);
++                        }
++                        if (key == null || k[0] > key[0] || (k[0] == key[0] && (k[1] > key[1] || (k[1] == key[1] && k[2] > key[2])))) {
++                            key = k;
++                            target = i;
++                        }
++                    }
++                }
+                 if (target < 0) {
+                     throw new IllegalStateException("no position lowers a sensitive support in "
+                             + "sequence " + s + ", yet the limit is still exceeded");
+--- src/main/java/hidenosp/exp/Sc3MainComparison.java	2026-12-05 08:26:30
++++ src/main/java/hidenosp/exp/Sc3MainComparison.java	2026-12-29 19:48:44
+@@ -331,6 +331,50 @@
+                         }
+                         double seconds = (System.nanoTime() - started) / 1e9;
+                         Metrics.Row row = context.evaluateMasking(problem, sanitization);
++                        if (System.getProperty("diag.dump") != null) {
++                            StringBuilder sb = new StringBuilder();
++                            sb.append(index).append('\t').append(sensitive).append('\t').append(name.trim()).append('@')
++                                    .append(System.getProperty("seq.score", "ratio")).append('\t').append(sanitization.maskCount())
++                                    .append('\t').append(row.lost()).append('\t');
++                            for (Map.Entry<Integer, Set<Integer>> e : new java.util.TreeMap<>(sanitization.masked()).entrySet()) {
++                                sb.append(e.getKey()).append(':').append(e.getValue().size()).append(';');
++                            }
++                            sb.append('\n');
++                            if (System.getProperty("seq.score", "ratio").equals("bb")) {
++                                long[] st = hidenosp.hide.DiagBB.STATS;
++                                sb.append(index).append('\t').append(sensitive).append("\tBBSTATS\t").append(st[0]).append('\t')
++                                        .append(String.format(java.util.Locale.ROOT, "%.3f", seconds)).append('\t').append("0:").append(st[1])
++                                        .append(";1:").append(st[2]).append(";2:").append(st[3]).append(";\n");
++                                java.util.Arrays.fill(st, 0);
++                            } else if (name.trim().equals("cut-hide")) {
++                                sb.append(index).append('\t').append(sensitive).append("\tGREEDYSECONDS\t0\t")
++                                        .append(String.format(java.util.Locale.ROOT, "%.3f", seconds)).append("\t\n");
++                            }
++                            if (System.getProperty("diag.lb") != null && name.trim().equals("cut-hide")) {
++                                StringBuilder lb = new StringBuilder();
++                                long total = 0;
++                                for (int s2 = 0; s2 < database.size(); s2++) {
++                                    boolean any = false;
++                                    for (Pattern p : sensitive) {
++                                        any |= hidenosp.core.SupportNO.of(p, database.get(s2), gap) >= hiding.threshold();
++                                    }
++                                    if (!any) {
++                                        continue;
++                                    }
++                                    long b = Sc3LowerBound.bound(new hidenosp.core.SequenceDatabase(List.of(database.get(s2))),
++                                            sensitive, gap, hiding.mode(), hiding.threshold()).conflictBound();
++                                    total += b;
++                                    lb.append(s2).append(':').append(b).append(';');
++                                }
++                                sb.append(index).append('\t').append(sensitive).append("\tLB\t").append(total).append("\t\t").append(lb).append('\n');
++                            }
++                            try {
++                                java.nio.file.Files.writeString(java.nio.file.Path.of(System.getProperty("diag.dump")), sb.toString(),
++                                        java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
++                            } catch (java.io.IOException e) {
++                                throw new java.io.UncheckedIOException(e);
++                            }
++                        }
+                         if (hiding != problem && Metrics.hidingFailure(hiding, sanitization.sanitized()) > 0) {
+                             status = "not hidden at the hiding gap";
+                         }
+@@ -762,6 +806,31 @@
+                 return new Zhao2025(Zhao2025.Variant.FPH);
+             case "dbph":
+                 return new Zhao2025(Zhao2025.Variant.DBPH);
++            case "dbph-rd": {
++                // DIAGNOSTIC ONLY: DBPH, then masks removed (last position first) while every pattern stays hidden.
++                HidingMethod inner = new Zhao2025(Zhao2025.Variant.DBPH);
++                return new HidingMethod() {
++                    @Override public String name() { return "dbph-rd"; }
++                    @Override public Sanitization run(HideProblem pb) {
++                        Sanitization out = inner.run(pb);
++                        for (int s2 : new ArrayList<>(out.masked().keySet())) {
++                            List<Integer> pos = new ArrayList<>(out.maskedIn(s2));
++                            java.util.Collections.reverse(pos);
++                            for (int q : pos) {
++                                Set<Integer> without = new java.util.TreeSet<>(out.maskedIn(s2));
++                                without.remove(q);
++                                hidenosp.core.EventSequence after = pb.database().get(s2).mask(without);
++                                boolean hidden = true;
++                                for (Pattern p : pb.sensitive()) {
++                                    hidden &= hidenosp.core.SupportNO.of(p, after, pb.gap()) < pb.threshold();
++                                }
++                                if (hidden) { out.unmask(s2, q); }
++                            }
++                        }
++                        return out;
++                    }
++                };
++            }
+             case "ssph":
+                 return new Zhao2025(Zhao2025.Variant.SSPH);
+             case "ssph-watched":
+--- a/none	2026-12-29 19:51:51
++++ src/main/java/hidenosp/hide/DiagBB.java	2026-12-29 19:49:16
+@@ -0,0 +1,178 @@
++package hidenosp.hide;
++
++import hidenosp.baseline.Zhao2025;
++import hidenosp.core.Pattern;
++import hidenosp.util.Deadline;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.List;
++
++/** DIAGNOSTIC ONLY: per-sequence minimum hitting set of the occurrences (r = 1), objective (count, weight). */
++public final class DiagBB {
++    public static final long[] STATS = new long[4]; // sequences, proven, nodes, greedy already optimal
++    static final long LIMIT = Long.getLong("bb.nodes", 200_000L);
++
++    private int[][] sets;
++    private int n;
++    private double[] w;
++    private boolean[] in;
++    private boolean[] out;
++    private int bestCount;
++    private double bestWeight;
++    private int[] best;
++    private long nodes;
++    private int[][] containing;
++
++    public static List<Integer> solve(int[] events, HideProblem problem, double[] weights) {
++        if (problem.threshold() != 1) {
++            throw new IllegalArgumentException("r = 1 only");
++        }
++        List<Zhao2025.Vlg> patterns = new ArrayList<>();
++        for (Pattern p : problem.sensitive()) {
++            patterns.add(Zhao2025.Vlg.of(p, problem.gap()));
++        }
++        List<int[]> list = Zhao2025.matchingSets(events, patterns, new long[] {Zhao2025.MAX_MATCHING_SETS});
++        DiagBB b = new DiagBB();
++        b.sets = list.toArray(new int[0][]);
++        b.n = events.length;
++        b.w = weights;
++        b.in = new boolean[b.n];
++        b.out = new boolean[b.n];
++        // start: greedy by number of uncovered occurrences through the position, ties by lower weight
++        List<Integer> greedy = b.greedy();
++        b.bestCount = greedy.size();
++        b.bestWeight = 0;
++        for (int e : greedy) {
++            b.bestWeight += weights[e];
++        }
++        b.best = greedy.stream().mapToInt(Integer::intValue).toArray();
++        int start = b.bestCount;
++        b.search(0, 0.0, new int[b.n], 0);
++        synchronized (STATS) {
++            STATS[0]++;
++            STATS[1] += b.nodes <= LIMIT ? 1 : 0;
++            STATS[2] += b.nodes;
++            STATS[3] += b.bestCount == start ? 1 : 0;
++        }
++        List<Integer> result = new ArrayList<>();
++        for (int e : b.best) {
++            result.add(e);
++        }
++        return result;
++    }
++
++    private List<Integer> greedy() {
++        boolean[] covered = new boolean[sets.length];
++        List<Integer> chosen = new ArrayList<>();
++        while (true) {
++            int[] count = new int[n];
++            boolean any = false;
++            for (int k = 0; k < sets.length; k++) {
++                if (!covered[k]) {
++                    any = true;
++                    for (int e : sets[k]) {
++                        count[e]++;
++                    }
++                }
++            }
++            if (!any) {
++                return chosen;
++            }
++            int target = -1;
++            for (int e = 0; e < n; e++) {
++                if (count[e] > 0 && (target < 0 || count[e] > count[target]
++                        || (count[e] == count[target] && w[e] < w[target]))) {
++                    target = e;
++                }
++            }
++            chosen.add(target);
++            for (int k = 0; k < sets.length; k++) {
++                if (!covered[k]) {
++                    for (int e : sets[k]) {
++                        if (e == target) {
++                            covered[k] = true;
++                            break;
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    private boolean hit(int[] set) {
++        for (int e : set) {
++            if (in[e]) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    private void search(int count, double weight, int[] stack, int depth) {
++        if (++nodes > LIMIT) {
++            return;
++        }
++        if ((nodes & 1023) == 0) {
++            Deadline.check();
++        }
++        // lower bound: greedy packing of uncovered occurrences that are disjoint on their free positions
++        int[] pick = null;
++        int pickFree = Integer.MAX_VALUE;
++        int packing = 0;
++        boolean[] used = new boolean[n];
++        for (int[] set : sets) {
++            if (hit(set)) {
++                continue;
++            }
++            int free = 0;
++            boolean disjoint = true;
++            for (int e : set) {
++                if (!out[e]) {
++                    free++;
++                    disjoint &= !used[e];
++                }
++            }
++            if (free == 0) {
++                return; // an occurrence that can no longer be hit
++            }
++            if (free < pickFree) {
++                pickFree = free;
++                pick = set;
++            }
++            if (disjoint) {
++                packing++;
++                for (int e : set) {
++                    if (!out[e]) {
++                        used[e] = true;
++                    }
++                }
++            }
++        }
++        if (pick == null) {
++            if (count < bestCount || (count == bestCount && weight < bestWeight)) {
++                bestCount = count;
++                bestWeight = weight;
++                best = Arrays.copyOf(stack, depth);
++            }
++            return;
++        }
++        if (count + packing > bestCount || (count + packing == bestCount && weight >= bestWeight)) {
++            return;
++        }
++        List<Integer> banned = new ArrayList<>();
++        for (int e : pick) {
++            if (out[e]) {
++                continue;
++            }
++            in[e] = true;
++            stack[depth] = e;
++            search(count + 1, weight + w[e], stack, depth + 1);
++            in[e] = false;
++            out[e] = true;
++            banned.add(e);
++        }
++        for (int e : banned) {
++            out[e] = false;
++        }
++    }
++}

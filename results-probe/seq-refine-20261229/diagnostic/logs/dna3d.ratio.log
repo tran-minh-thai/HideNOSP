@@ -1,0 +1,24 @@
+SC4Z the comparison under HIDE-SEQ with r = 1 against the methods of Zhao, Chen and Zhang (2025)
+# run 20261229-123546-707_diag_diag_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu not reported: the run did not go through tools/run.py, which reads the model
+# logical_processors 10
+# ram_bytes 34359738368
+sensitive sets: size 5, pool 23 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 4 -> 0, p30: 5 -> 1, p50: 4 -> 0, p70: 5 -> 1, p90: 5 -> 1
+WARNING: the pool gives 3 distinct sets, not 20; the cell runs with these and the result file header says so. No set is repeated to make up the number.
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 6653  lost   51 (0.8226)  supDist 0.4424  3.5 s
+set 0  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase] |R| 6580  lost   49 (0.7903)  supDist 0.4388  4.2 s
+set 0  dbph                               |R| 6238  lost   51 (0.8226)  supDist 0.4684  0.1 s
+set 0  dbph-rd                            |R| 6218  lost   51 (0.8226)  supDist 0.4676  0.2 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10043  lost   46 (0.7419)  supDist 0.4920  3.9 s
+set 1  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase] |R| 9933  lost   46 (0.7419)  supDist 0.4864  3.6 s
+set 1  dbph                               |R| 9903  lost   52 (0.8387)  supDist 0.5339  0.0 s
+set 1  dbph-rd                            |R| 9896  lost   52 (0.8387)  supDist 0.5336  0.1 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase] |R| 10684  lost   50 (0.8065)  supDist 0.6820  3.9 s
+set 2  CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, refineSeveral, exactDropDatabase] |R| 10302  lost   49 (0.7903)  supDist 0.6743  3.5 s
+set 2  dbph                               |R| 9660  lost   49 (0.7903)  supDist 0.6588  0.0 s
+set 2  dbph-rd                            |R| 9650  lost   49 (0.7903)  supDist 0.6586  0.1 s
+done in 27.1 s

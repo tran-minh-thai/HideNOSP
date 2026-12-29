@@ -2091,9 +2091,34 @@ comparison with SSPH in a cell whose drift exceeds 10 % is marked.
 
 **What changes in the code.** One named step: in `CutHide`, listing the occurrences of a sequence and searching its
 set of masks of least size is timed as `per-sequence-minimum`. Before, that time was part of `multi-pattern-greedy`,
-which now holds the greedy rule alone (run beside a search that stopped at its limit, or alone). Compiled without
-debug information, 143 of the 144 classes are identical to those of the commit of the count run, and `CutHide` is the
-one that differs; the suite passes (174 tests).
+which now holds the greedy rule alone (run beside a search that stopped at its limit, or alone).
+
+A probe of the steps (one cell at a time, scratch machine label, not a measurement) showed where the time of the new
+rule goes: on seven of eight cells the index took 62 to 76 % of it and the search 3 to 25 %; only on dna_mt745584
+with gap [0,10] did the search dominate (93 %). The index was built over the sensitive patterns and the band patterns
+for every sequence, before knowing whether the sequence needs a mask. Three changes remove work whose result was never
+read, under HIDE-SEQ with several patterns and any r:
+- a sequence in which no sensitive pattern is a subsequence, the gaps ignored, has no occurrence under any gap
+  constraint; it is passed after one scan per pattern, without an index;
+- the band patterns, which only weigh positions, are added to the index after the sensitive patterns have shown that
+  the sequence needs a mask, in the same order as before, so the index of such a sequence is the one built before;
+- the check of the output computes the support of a sensitive pattern only in the sequences of which it is still a
+  subsequence; elsewhere the support is zero. The check stays complete: every pattern in every sequence.
+
+No output changes: the same masks in every sequence. This is checked three ways. Two tests were added: the filter
+against the support under the unbounded gap on random sequences with and without masks, and, on 300 random databases
+with a band, the masks of every sequence against an exhaustive search (least size, then least weight, the weights
+recomputed from their definition by masking one position at a time); seven faults injected into the changed lines are
+each caught. The 48 cells of section 35 were run again on the changed code and every count column of every row
+compared with the official files: 1,820 of 1,820 rows equal (910 sets, the new and the earlier rule); the 68
+five-pattern cells with per-sequence limits 2 and 3 (`g6-sc4-s5`, `g7-seq3-s5`) likewise, for the three CUT-HIDE
+variants: 3,852 of 3,852 rows equal; a count shifted by one is reported as a difference. These reruns were made on the
+development machine as a check and their files are not kept as results. Compiled without debug information, 143 of
+the 144 classes are identical to those of the commit of the count run, and `CutHide` is the one that differs; the
+suite passes (176 tests). The steps `band-index` and `weights` are timed apart from `index`.
+
+No timed row exists for this path: before generation 13 only count scenarios ran several patterns under a
+per-sequence limit, so no measured time is affected.
 
 **What is inside the clock** (read from `Sc6Steps`, `Sc3MainComparison.create`, `CutHide` and `Zhao2025`).
 
@@ -2102,7 +2127,7 @@ one that differs; the suite passes (174 tests).
 | reading the dataset, drawing the sensitive sets, building the problem | outside | outside | outside |
 | mining F_sigma(D) | outside; taken as input | not used | not used |
 | building the method from its key | inside: the closure, the band B_eps and its weight factors, from F_sigma(D) | inside (nothing to compute) | inside (nothing to compute) |
-| the run on the database | inside: per sequence the index over the sensitive and band patterns, the search (`cut-hide` only), the greedy rule | inside: the matching sets and the choice of masks | inside: the matching sets, the counts of the frequent substrings it protects, the choice of masks |
+| the run on the database | inside: per sequence the subsequence filter and the index over the sensitive patterns, for a sequence that needs a mask the band patterns and the position weights, the search (`cut-hide` only), the greedy rule | inside: the matching sets and the choice of masks | inside: the matching sets, the counts of the frequent substrings it protects, the choice of masks |
 | check of the output | inside: the support of every sensitive pattern recomputed (step `verify`) | none | none |
 | Lost and the other measures of the output | outside | outside | outside |
 

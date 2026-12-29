@@ -1,0 +1,23 @@
+# cell EXPOSE foursquare_nyc [0,1] sigma=400 items=75,141 original+cut-hide closure=necessary
+# machine ADMIN-PC
+# exit 0 after 59 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 63970195ba65
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+EXPOSE patterns left exposed under non-overlapping support by the published sequence-hiding methods
+# run 20261213-012732-308_ADMIN-PC_63970195ba65_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive items [75, 141]: 5 patterns of F_sigma(D) contain one
+set 0  hha-original           |R| 447 exposed 4 of 5  6.6 s
+set 0  dbsh-original          |R| 213 exposed 4 of 5  5.8 s
+set 0  sbsh-original-r1       |R| 1270 exposed 3 of 5  6.0 s
+set 0  sbsh-original-rmax     |R| 1270 exposed 3 of 5  5.7 s
+set 0  cut-hide-rw-ls         |R| 5056 exposed 0 of 5  8.5 s
+done in 56.3 s

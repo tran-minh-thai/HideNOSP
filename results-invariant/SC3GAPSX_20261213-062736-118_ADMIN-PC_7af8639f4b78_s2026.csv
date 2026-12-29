@@ -1,0 +1,75 @@
+# run 20261213-062736-118_ADMIN-PC_7af8639f4b78_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC3GAPSX
+# options {machine=ADMIN-PC, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=4000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, hideGmax=2, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 2 candidates, 2 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 0 -> 0, p50: 1 -> 1, p70: 0 -> 0, p90: 1 -> 1
+# closure necessary
+# hide gap [0,2]
+dataset,gap,hide_gap,sigma,sensitive_set,stratum,method_key,row,pattern,constraint,mask_count,lost,lost_rel,nonsensitive_before,sup_no_before,sup_no_after,status
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide,lost_at_hide_gap,,"[0,2]",875,0,0.000000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide,masked,"[1, 1]","[0,1]",875,,,,4627,3599,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide,masked,"[1, 1]","[0,2]",875,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide,deleted,"[1, 1]","[0,1]",875,,,,4627,3599,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide,deleted,"[1, 1]","[0,2]",875,,,,5749,4591,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,lost_at_hide_gap,,"[0,2]",875,0,0.000000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,masked,"[1, 1]","[0,1]",875,,,,4627,3599,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,masked,"[1, 1]","[0,2]",875,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,deleted,"[1, 1]","[0,1]",875,,,,4627,3599,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,deleted,"[1, 1]","[0,2]",875,,,,5749,4591,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,hha,lost_at_hide_gap,,"[0,2]",1317,1,0.125000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,hha,masked,"[1, 1]","[0,1]",1317,,,,4627,3308,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,hha,masked,"[1, 1]","[0,2]",1317,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,hha,deleted,"[1, 1]","[0,1]",1317,,,,4627,3356,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,hha,deleted,"[1, 1]","[0,2]",1317,,,,5749,4257,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,dbsh,lost_at_hide_gap,,"[0,2]",1756,2,0.250000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,dbsh,masked,"[1, 1]","[0,1]",1756,,,,4627,3286,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,dbsh,masked,"[1, 1]","[0,2]",1756,,,,5749,3993,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,dbsh,deleted,"[1, 1]","[0,1]",1756,,,,4627,3286,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,dbsh,deleted,"[1, 1]","[0,2]",1756,,,,5749,3993,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-r1,lost_at_hide_gap,,"[0,2]",1750,2,0.250000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-r1,masked,"[1, 1]","[0,1]",1750,,,,4627,3288,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-r1,masked,"[1, 1]","[0,2]",1750,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-r1,deleted,"[1, 1]","[0,1]",1750,,,,4627,3288,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-r1,deleted,"[1, 1]","[0,2]",1750,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-rmax,lost_at_hide_gap,,"[0,2]",1750,2,0.250000,8,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-rmax,masked,"[1, 1]","[0,1]",1750,,,,4627,3288,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-rmax,masked,"[1, 1]","[0,2]",1750,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-rmax,deleted,"[1, 1]","[0,1]",1750,,,,4627,3288,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[1, 1]]",p50,sbsh-rmax,deleted,"[1, 1]","[0,2]",1750,,,,5749,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide,lost_at_hide_gap,,"[0,2]",1284,0,0.000000,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide,masked,"[4, 4]","[0,1]",1284,,,,5113,3688,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide,masked,"[4, 4]","[0,2]",1284,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide,deleted,"[4, 4]","[0,1]",1284,,,,5113,3688,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide,deleted,"[4, 4]","[0,2]",1284,,,,6567,4841,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,lost_at_hide_gap,,"[0,2]",1284,0,0.000000,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,masked,"[4, 4]","[0,1]",1284,,,,5113,3688,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,masked,"[4, 4]","[0,2]",1284,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,deleted,"[4, 4]","[0,1]",1284,,,,5113,3688,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,deleted,"[4, 4]","[0,2]",1284,,,,6567,4841,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,hha,lost_at_hide_gap,,"[0,2]",1897,2,0.285714,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,hha,masked,"[4, 4]","[0,1]",1897,,,,5113,3223,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,hha,masked,"[4, 4]","[0,2]",1897,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,hha,deleted,"[4, 4]","[0,1]",1897,,,,5113,3292,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,hha,deleted,"[4, 4]","[0,2]",1897,,,,6567,4392,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,dbsh,lost_at_hide_gap,,"[0,2]",2575,2,0.285714,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,dbsh,masked,"[4, 4]","[0,1]",2575,,,,5113,3171,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,dbsh,masked,"[4, 4]","[0,2]",2575,,,,6567,3992,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,dbsh,deleted,"[4, 4]","[0,1]",2575,,,,5113,3171,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,dbsh,deleted,"[4, 4]","[0,2]",2575,,,,6567,3992,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-r1,lost_at_hide_gap,,"[0,2]",2568,2,0.285714,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-r1,masked,"[4, 4]","[0,1]",2568,,,,5113,3175,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-r1,masked,"[4, 4]","[0,2]",2568,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-r1,deleted,"[4, 4]","[0,1]",2568,,,,5113,3175,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-r1,deleted,"[4, 4]","[0,2]",2568,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-rmax,lost_at_hide_gap,,"[0,2]",2568,2,0.285714,7,,,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-rmax,masked,"[4, 4]","[0,1]",2568,,,,5113,3175,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-rmax,masked,"[4, 4]","[0,2]",2568,,,,6567,3999,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-rmax,deleted,"[4, 4]","[0,1]",2568,,,,5113,3175,
+datasets/dna_mt745584.txt,"[0,1]","[0,2]",4000,"[[4, 4]]",p90,sbsh-rmax,deleted,"[4, 4]","[0,2]",2568,,,,6567,3999,

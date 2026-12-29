@@ -1,0 +1,178 @@
+# run 20261223-204545-320_ADMIN-PC_061bfd77f924_s2026
+# host Admin-PC
+# python 3.13.16
+# ortools 9.15.6755
+# solver CP-SAT, random_seed 2026, num_workers 8, time limit 600 s per instance for min |R| and min Lost at |R|* together, and per solve for every k above 0
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# kind TIMED
+# scenario ILPGAP
+# options {dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, patternKind=repeated, setsPerStratum=1, window=15,30,60, carrying=5,10, without=5,10, sensitiveSize=1,5, exact=true, closure=necessary, exactTimeLimit=600, instances=results-invariant/ILPINST_20261223-030723-498_ADMIN-PC_5cf6457e3480_s2026.csv, timeLimit=600, workers=8, extra=0,1,2}
+# tool_sha256 4ea44a39d7e23b915d959d563ac08dfe248b4540f9e6f3a628ff08bc489f592d
+# input results-invariant/ILPINST_20261223-030723-498_ADMIN-PC_5cf6457e3480_s2026.csv sha256 afbb8afec80dd9162a192aec9c10dc363c926182ce6246c0a374cf28ba4f92bd
+# input_methods ILPINSTM_20261223-030723-498_ADMIN-PC_5cf6457e3480_s2026.csv sha256 3e03e7f44cd0bf6fa3d1078c880c7fd0ad1a7277710064464c5e2a7344a9c785
+# command ilp_gap.py --instances=results-invariant/ILPINST_20261223-030723-498_ADMIN-PC_5cf6457e3480_s2026.csv --machine=ADMIN-PC --timeLimit=600 --workers=8 --extra=0,1,2
+instance,dataset,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,window,windows,mode,drop,r,instance_sigma,candidates,watched,support_mismatches,method_lost_mismatches,rmin_status,rmin,rmin_bound,rmin_seconds,k,budget,fixed_not_lost,lost_status,lost,lost_bound,lost_seconds,lost_evaluated,hidden_evaluated,hint,exact_min_masks,exact_best_lost,agrees_with_exact
+0,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,2,,10,25,20,0,0,OPTIMAL,1,1,0.013,0,1,16,OPTIMAL,0,0,0.014,0,1,cut-hide,1,0,1
+0,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,2,,10,25,20,0,0,OPTIMAL,1,1,0.013,1,2,16,OPTIMAL,0,0,0.016,0,1,cut-hide,1,0,
+0,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,2,,10,25,20,0,0,OPTIMAL,1,1,0.013,2,3,16,OPTIMAL,0,0,0.013,0,1,cut-hide,1,0,
+1,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,3,,9,25,23,0,0,OPTIMAL,1,1,0.016,0,1,20,OPTIMAL,1,1,0.015,1,1,cut-hide,1,1,1
+1,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,3,,9,25,23,0,0,OPTIMAL,1,1,0.016,1,2,17,OPTIMAL,1,1,0.023,1,1,cut-hide,1,1,
+1,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,3,,9,25,23,0,0,OPTIMAL,1,1,0.016,2,3,17,OPTIMAL,0,0,0.023,0,1,cut-hide,1,1,
+2,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,4,,8,25,26,0,0,OPTIMAL,2,2,0.017,0,2,23,OPTIMAL,0,0,0.025,0,1,cut-hide,2,0,1
+2,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,4,,8,25,26,0,0,OPTIMAL,2,2,0.017,1,3,20,OPTIMAL,0,0,0.026,0,1,cut-hide,2,0,
+2,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,10,db,4,,8,25,26,0,0,OPTIMAL,2,2,0.017,2,4,20,OPTIMAL,0,0,0.022,0,1,cut-hide,2,0,
+3,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,2,,14,22,3,0,0,OPTIMAL,1,1,0.016,0,1,3,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,1
+3,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,2,,14,22,3,0,0,OPTIMAL,1,1,0.016,1,2,3,OPTIMAL,0,0,0.020,0,1,cut-hide,1,0,
+3,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,2,,14,22,3,0,0,OPTIMAL,1,1,0.016,2,3,3,OPTIMAL,0,0,0.019,0,1,cut-hide,1,0,
+4,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,3,,13,22,3,0,0,OPTIMAL,2,2,0.008,0,2,3,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,1
+4,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,3,,13,22,3,0,0,OPTIMAL,2,2,0.008,1,3,3,OPTIMAL,0,0,0.009,0,1,cut-hide,2,0,
+4,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,3,,13,22,3,0,0,OPTIMAL,2,2,0.008,2,4,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+5,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,4,,12,22,4,0,0,OPTIMAL,2,2,0.019,0,2,4,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+5,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,4,,12,22,4,0,0,OPTIMAL,2,2,0.019,1,3,4,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+5,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,10,db,4,,12,22,4,0,0,OPTIMAL,2,2,0.019,2,4,4,OPTIMAL,0,0,0.019,0,1,cut-hide,2,0,
+6,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,2,,17,26,2,0,0,OPTIMAL,1,1,0.015,0,1,2,OPTIMAL,0,0,0.011,0,1,cut-hide,1,0,1
+6,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,2,,17,26,2,0,0,OPTIMAL,1,1,0.015,1,2,2,OPTIMAL,0,0,0.015,0,1,cut-hide,1,0,
+6,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,2,,17,26,2,0,0,OPTIMAL,1,1,0.015,2,3,2,OPTIMAL,0,0,0.012,0,1,cut-hide,1,0,
+7,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,3,,16,26,2,0,0,OPTIMAL,2,2,0.011,0,2,2,OPTIMAL,0,0,0.013,0,1,cut-hide,2,0,1
+7,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,3,,16,26,2,0,0,OPTIMAL,2,2,0.011,1,3,2,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,
+7,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,3,,16,26,2,0,0,OPTIMAL,2,2,0.011,2,4,2,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,
+8,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,4,,15,26,4,0,0,OPTIMAL,2,2,0.017,0,2,3,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+8,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,4,,15,26,4,0,0,OPTIMAL,2,2,0.017,1,3,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+8,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,10,db,4,,15,26,4,0,0,OPTIMAL,2,2,0.017,2,4,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+9,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,2,,19,46,22,0,0,OPTIMAL,1,1,0.020,0,1,21,OPTIMAL,0,0,0.014,0,1,cut-hide,,,
+9,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,2,,19,46,22,0,0,OPTIMAL,1,1,0.020,1,2,20,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+9,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,2,,19,46,22,0,0,OPTIMAL,1,1,0.020,2,3,20,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+10,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,3,,18,46,22,0,0,OPTIMAL,1,1,0.017,0,1,21,OPTIMAL,0,0,0.015,0,1,cut-hide,,,
+10,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,3,,18,46,22,0,0,OPTIMAL,1,1,0.017,1,2,20,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+10,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,3,,18,46,22,0,0,OPTIMAL,1,1,0.017,2,3,20,OPTIMAL,0,0,0.028,0,1,cut-hide,,,
+11,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,4,,17,46,24,0,0,OPTIMAL,2,2,0.018,0,2,21,OPTIMAL,0,0,0.027,0,1,cut-hide,,,
+11,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,4,,17,46,24,0,0,OPTIMAL,2,2,0.018,1,3,20,OPTIMAL,0,0,0.037,0,1,cut-hide,,,
+11,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,15,20,db,4,,17,46,24,0,0,OPTIMAL,2,2,0.018,2,4,20,OPTIMAL,0,0,0.029,0,1,cut-hide,,,
+12,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,2,,28,42,3,0,0,OPTIMAL,1,1,0.015,0,1,3,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,1
+12,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,2,,28,42,3,0,0,OPTIMAL,1,1,0.015,1,2,3,OPTIMAL,0,0,0.015,0,1,cut-hide,1,0,
+12,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,2,,28,42,3,0,0,OPTIMAL,1,1,0.015,2,3,3,OPTIMAL,0,0,0.010,0,1,cut-hide,1,0,
+13,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,3,,27,42,3,0,0,OPTIMAL,2,2,0.017,0,2,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+13,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,3,,27,42,3,0,0,OPTIMAL,2,2,0.017,1,3,3,OPTIMAL,0,0,0.013,0,1,cut-hide,2,0,
+13,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,3,,27,42,3,0,0,OPTIMAL,2,2,0.017,2,4,3,OPTIMAL,0,0,0.012,0,1,cut-hide,2,0,
+14,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,4,,26,42,3,0,0,OPTIMAL,2,2,0.016,0,2,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+14,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,4,,26,42,3,0,0,OPTIMAL,2,2,0.016,1,3,3,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,
+14,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,15,20,db,4,,26,42,3,0,0,OPTIMAL,2,2,0.016,2,4,3,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,
+15,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,2,,32,46,3,0,0,OPTIMAL,1,1,0.017,0,1,3,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,1
+15,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,2,,32,46,3,0,0,OPTIMAL,1,1,0.017,1,2,3,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,
+15,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,2,,32,46,3,0,0,OPTIMAL,1,1,0.017,2,3,3,OPTIMAL,0,0,0.018,0,1,cut-hide,1,0,
+16,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,3,,31,46,3,0,0,OPTIMAL,2,2,0.017,0,2,3,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+16,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,3,,31,46,3,0,0,OPTIMAL,2,2,0.017,1,3,3,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,
+16,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,3,,31,46,3,0,0,OPTIMAL,2,2,0.017,2,4,3,OPTIMAL,0,0,0.015,0,1,cut-hide,2,0,
+17,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,4,,30,46,3,0,0,OPTIMAL,2,2,0.019,0,2,3,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+17,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,4,,30,46,3,0,0,OPTIMAL,2,2,0.019,1,3,3,OPTIMAL,0,0,0.014,0,1,cut-hide,2,0,
+17,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,15,20,db,4,,30,46,3,0,0,OPTIMAL,2,2,0.019,2,4,3,OPTIMAL,0,0,0.011,0,1,cut-hide,2,0,
+18,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,2,,11,26,66,0,0,OPTIMAL,1,1,0.021,0,1,57,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+18,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,2,,11,26,66,0,0,OPTIMAL,1,1,0.021,1,2,47,OPTIMAL,0,0,0.057,0,1,cut-hide,,,
+18,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,2,,11,26,66,0,0,OPTIMAL,1,1,0.021,2,3,44,OPTIMAL,0,0,0.061,0,1,cut-hide,,,
+19,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,3,,10,26,81,0,0,OPTIMAL,1,1,0.009,0,1,68,OPTIMAL,0,0,0.037,0,1,cut-hide,,,
+19,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,3,,10,26,81,0,0,OPTIMAL,1,1,0.009,1,2,59,OPTIMAL,0,0,0.054,0,1,cut-hide,,,
+19,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,3,,10,26,81,0,0,OPTIMAL,1,1,0.009,2,3,50,OPTIMAL,0,0,0.068,0,1,cut-hide,,,
+20,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,4,,9,26,98,0,0,OPTIMAL,2,2,0.016,0,2,70,OPTIMAL,0,0,0.057,0,1,cut-hide,,,
+20,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,4,,9,26,98,0,0,OPTIMAL,2,2,0.016,1,3,63,OPTIMAL,0,0,0.072,0,1,cut-hide,,,
+20,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,10,db,4,,9,26,98,0,0,OPTIMAL,2,2,0.016,2,4,55,OPTIMAL,0,0,0.088,0,1,cut-hide,,,
+21,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,2,,17,24,10,0,0,OPTIMAL,1,1,0.009,0,1,10,OPTIMAL,0,0,0.008,0,1,cut-hide,1,0,1
+21,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,2,,17,24,10,0,0,OPTIMAL,1,1,0.009,1,2,10,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,
+21,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,2,,17,24,10,0,0,OPTIMAL,1,1,0.009,2,3,9,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,
+22,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,3,,16,24,10,0,0,OPTIMAL,2,2,0.010,0,2,10,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+22,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,3,,16,24,10,0,0,OPTIMAL,2,2,0.010,1,3,10,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,
+22,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,3,,16,24,10,0,0,OPTIMAL,2,2,0.010,2,4,9,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,
+23,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,4,,15,24,13,0,0,OPTIMAL,2,2,0.013,0,2,13,OPTIMAL,0,0,0.018,0,1,cut-hide,2,0,1
+23,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,4,,15,24,13,0,0,OPTIMAL,2,2,0.013,1,3,13,OPTIMAL,0,0,0.007,0,1,cut-hide,2,0,
+23,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,10,db,4,,15,24,13,0,0,OPTIMAL,2,2,0.013,2,4,13,OPTIMAL,0,0,0.014,0,1,cut-hide,2,0,
+24,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,2,,17,27,10,0,0,OPTIMAL,1,1,0.019,0,1,8,OPTIMAL,0,0,0.020,0,1,cut-hide,1,0,1
+24,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,2,,17,27,10,0,0,OPTIMAL,1,1,0.019,1,2,8,OPTIMAL,0,0,0.016,0,1,cut-hide,1,0,
+24,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,2,,17,27,10,0,0,OPTIMAL,1,1,0.019,2,3,8,OPTIMAL,0,0,0.017,0,1,cut-hide,1,0,
+25,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,3,,16,27,10,0,0,OPTIMAL,2,2,0.009,0,2,8,OPTIMAL,0,0,0.017,0,1,cut-hide,2,0,1
+25,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,3,,16,27,10,0,0,OPTIMAL,2,2,0.009,1,3,8,OPTIMAL,0,0,0.026,0,1,cut-hide,2,0,
+25,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,3,,16,27,10,0,0,OPTIMAL,2,2,0.009,2,4,8,OPTIMAL,0,0,0.025,0,1,cut-hide,2,0,
+26,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,4,,15,27,12,0,0,OPTIMAL,2,2,0.017,0,2,12,OPTIMAL,0,0,0.008,0,1,cut-hide,2,0,1
+26,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,4,,15,27,12,0,0,OPTIMAL,2,2,0.017,1,3,10,OPTIMAL,0,0,0.016,0,1,cut-hide,2,0,
+26,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,10,db,4,,15,27,12,0,0,OPTIMAL,2,2,0.017,2,4,10,OPTIMAL,0,0,0.019,0,1,cut-hide,2,0,
+27,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,2,,27,54,39,0,0,OPTIMAL,1,1,0.019,0,1,37,OPTIMAL,0,0,0.020,0,1,cut-hide,,,
+27,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,2,,27,54,39,0,0,OPTIMAL,1,1,0.019,1,2,34,OPTIMAL,0,0,0.044,0,1,cut-hide,,,
+27,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,2,,27,54,39,0,0,OPTIMAL,1,1,0.019,2,3,32,OPTIMAL,0,0,0.052,0,1,cut-hide,,,
+28,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,3,,26,54,40,0,0,OPTIMAL,1,1,0.020,0,1,39,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+28,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,3,,26,54,40,0,0,OPTIMAL,1,1,0.020,1,2,36,OPTIMAL,0,0,0.042,0,1,cut-hide,,,
+28,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,3,,26,54,40,0,0,OPTIMAL,1,1,0.020,2,3,32,OPTIMAL,0,0,0.057,0,1,cut-hide,,,
+29,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,4,,25,54,42,0,0,OPTIMAL,2,2,0.027,0,2,40,OPTIMAL,0,0,0.021,0,1,cut-hide,,,
+29,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,4,,25,54,42,0,0,OPTIMAL,2,2,0.027,1,3,36,OPTIMAL,0,0,0.045,0,1,cut-hide,,,
+29,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,30,20,db,4,,25,54,42,0,0,OPTIMAL,2,2,0.027,2,4,33,OPTIMAL,0,0,0.059,0,1,cut-hide,,,
+30,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,2,,40,62,6,0,0,OPTIMAL,1,1,0.016,0,1,5,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+30,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,2,,40,62,6,0,0,OPTIMAL,1,1,0.016,1,2,5,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+30,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,2,,40,62,6,0,0,OPTIMAL,1,1,0.016,2,3,5,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+31,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,3,,39,62,7,0,0,OPTIMAL,2,2,0.021,0,2,6,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+31,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,3,,39,62,7,0,0,OPTIMAL,2,2,0.021,1,3,6,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+31,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,3,,39,62,7,0,0,OPTIMAL,2,2,0.021,2,4,6,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+32,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,4,,38,62,7,0,0,OPTIMAL,2,2,0.020,0,2,7,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+32,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,4,,38,62,7,0,0,OPTIMAL,2,2,0.020,1,3,6,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+32,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,30,20,db,4,,38,62,7,0,0,OPTIMAL,2,2,0.020,2,4,6,OPTIMAL,0,0,0.025,0,1,cut-hide,,,
+33,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,2,,42,60,5,0,0,OPTIMAL,1,1,0.023,0,1,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+33,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,2,,42,60,5,0,0,OPTIMAL,1,1,0.023,1,2,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+33,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,2,,42,60,5,0,0,OPTIMAL,1,1,0.023,2,3,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+34,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,3,,41,60,5,0,0,OPTIMAL,2,2,0.023,0,2,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+34,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,3,,41,60,5,0,0,OPTIMAL,2,2,0.023,1,3,5,OPTIMAL,0,0,0.016,0,1,cut-hide,,,
+34,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,3,,41,60,5,0,0,OPTIMAL,2,2,0.023,2,4,5,OPTIMAL,0,0,0.013,0,1,cut-hide,,,
+35,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,4,,40,60,5,0,0,OPTIMAL,2,2,0.023,0,2,5,OPTIMAL,0,0,0.021,0,1,cut-hide,,,
+35,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,4,,40,60,5,0,0,OPTIMAL,2,2,0.023,1,3,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+35,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,30,20,db,4,,40,60,5,0,0,OPTIMAL,2,2,0.023,2,4,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+36,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,2,,27,60,43,0,0,OPTIMAL,1,1,0.021,0,1,39,OPTIMAL,0,0,0.044,0,1,cut-hide,,,
+36,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,2,,27,60,43,0,0,OPTIMAL,1,1,0.021,1,2,37,OPTIMAL,0,0,0.042,0,1,cut-hide,,,
+36,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,2,,27,60,43,0,0,OPTIMAL,1,1,0.021,2,3,33,OPTIMAL,0,0,0.066,0,1,cut-hide,,,
+37,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,3,,26,60,47,0,0,OPTIMAL,1,1,0.020,0,1,42,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+37,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,3,,26,60,47,0,0,OPTIMAL,1,1,0.020,1,2,39,OPTIMAL,0,0,0.051,0,1,cut-hide,,,
+37,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,3,,26,60,47,0,0,OPTIMAL,1,1,0.020,2,3,34,OPTIMAL,0,0,0.078,0,1,cut-hide,,,
+38,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,4,,25,60,51,0,0,OPTIMAL,2,2,0.018,0,2,41,OPTIMAL,0,0,0.055,0,1,cut-hide,,,
+38,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,4,,25,60,51,0,0,OPTIMAL,2,2,0.018,1,3,39,OPTIMAL,0,0,0.061,0,1,cut-hide,,,
+38,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,10,db,4,,25,60,51,0,0,OPTIMAL,2,2,0.018,2,4,35,OPTIMAL,0,0,0.089,0,1,cut-hide,,,
+39,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,2,,34,53,10,0,0,OPTIMAL,1,1,0.015,0,1,10,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+39,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,2,,34,53,10,0,0,OPTIMAL,1,1,0.015,1,2,10,OPTIMAL,0,0,0.016,0,1,cut-hide,,,
+39,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,2,,34,53,10,0,0,OPTIMAL,1,1,0.015,2,3,10,OPTIMAL,0,0,0.016,0,1,cut-hide,,,
+40,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,3,,33,53,10,0,0,OPTIMAL,2,2,0.014,0,2,10,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+40,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,3,,33,53,10,0,0,OPTIMAL,2,2,0.014,1,3,10,OPTIMAL,0,0,0.014,0,1,cut-hide,,,
+40,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,3,,33,53,10,0,0,OPTIMAL,2,2,0.014,2,4,10,OPTIMAL,0,0,0.014,0,1,cut-hide,,,
+41,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,4,,32,53,10,0,0,OPTIMAL,2,2,0.018,0,2,10,OPTIMAL,0,0,0.014,0,1,cut-hide,,,
+41,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,4,,32,53,10,0,0,OPTIMAL,2,2,0.018,1,3,10,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+41,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,10,db,4,,32,53,10,0,0,OPTIMAL,2,2,0.018,2,4,10,OPTIMAL,0,0,0.014,0,1,cut-hide,,,
+42,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,2,,45,65,5,0,0,OPTIMAL,1,1,0.018,0,1,5,OPTIMAL,0,0,0.016,0,1,cut-hide,,,
+42,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,2,,45,65,5,0,0,OPTIMAL,1,1,0.018,1,2,5,OPTIMAL,0,0,0.026,0,1,cut-hide,,,
+42,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,2,,45,65,5,0,0,OPTIMAL,1,1,0.018,2,3,5,OPTIMAL,0,0,0.027,0,1,cut-hide,,,
+43,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,3,,44,65,5,0,0,OPTIMAL,2,2,0.021,0,2,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+43,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,3,,44,65,5,0,0,OPTIMAL,2,2,0.021,1,3,5,OPTIMAL,0,0,0.026,0,1,cut-hide,,,
+43,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,3,,44,65,5,0,0,OPTIMAL,2,2,0.021,2,4,5,OPTIMAL,0,0,0.015,0,1,cut-hide,,,
+44,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,4,,43,65,5,0,0,OPTIMAL,2,2,0.019,0,2,5,OPTIMAL,0,0,0.017,0,1,cut-hide,,,
+44,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,4,,43,65,5,0,0,OPTIMAL,2,2,0.019,1,3,5,OPTIMAL,0,0,0.015,0,1,cut-hide,,,
+44,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,10,db,4,,43,65,5,0,0,OPTIMAL,2,2,0.019,2,4,5,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+45,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,2,,49,102,48,0,0,OPTIMAL,1,1,0.022,0,1,47,OPTIMAL,0,0,0.038,0,1,cut-hide,,,
+45,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,2,,49,102,48,0,0,OPTIMAL,1,1,0.022,1,2,46,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+45,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,2,,49,102,48,0,0,OPTIMAL,1,1,0.022,2,3,43,OPTIMAL,0,0,0.067,0,1,cut-hide,,,
+46,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,3,,48,102,50,0,0,OPTIMAL,1,1,0.024,0,1,48,OPTIMAL,0,0,0.028,0,1,cut-hide,,,
+46,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,3,,48,102,50,0,0,OPTIMAL,1,1,0.024,1,2,47,OPTIMAL,0,0,0.038,0,1,cut-hide,,,
+46,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,3,,48,102,50,0,0,OPTIMAL,1,1,0.024,2,3,45,OPTIMAL,0,0,0.053,0,1,cut-hide,,,
+47,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,4,,47,102,55,0,0,OPTIMAL,2,2,0.021,0,2,51,OPTIMAL,0,0,0.053,0,1,cut-hide,,,
+47,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,4,,47,102,55,0,0,OPTIMAL,2,2,0.021,1,3,50,OPTIMAL,0,0,0.055,0,1,cut-hide,,,
+47,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,60,20,db,4,,47,102,55,0,0,OPTIMAL,2,2,0.021,2,4,47,OPTIMAL,0,0,0.079,0,1,cut-hide,,,
+48,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,2,,80,123,7,0,0,OPTIMAL,1,1,0.037,0,1,7,OPTIMAL,0,0,0.013,0,1,cut-hide,,,
+48,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,2,,80,123,7,0,0,OPTIMAL,1,1,0.037,1,2,6,OPTIMAL,0,0,0.039,0,1,cut-hide,,,
+48,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,2,,80,123,7,0,0,OPTIMAL,1,1,0.037,2,3,6,OPTIMAL,0,0,0.029,0,1,cut-hide,,,
+49,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,3,,79,123,8,0,0,OPTIMAL,2,2,0.036,0,2,8,OPTIMAL,0,0,0.020,0,1,cut-hide,,,
+49,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,3,,79,123,8,0,0,OPTIMAL,2,2,0.036,1,3,7,OPTIMAL,0,0,0.038,0,1,cut-hide,,,
+49,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,3,,79,123,8,0,0,OPTIMAL,2,2,0.036,2,4,7,OPTIMAL,0,0,0.034,0,1,cut-hide,,,
+50,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,4,,78,123,8,0,0,OPTIMAL,2,2,0.037,0,2,8,OPTIMAL,0,0,0.035,0,1,cut-hide,,,
+50,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,4,,78,123,8,0,0,OPTIMAL,2,2,0.037,1,3,8,OPTIMAL,0,0,0.033,0,1,cut-hide,,,
+50,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,60,20,db,4,,78,123,8,0,0,OPTIMAL,2,2,0.037,2,4,7,OPTIMAL,0,0,0.039,0,1,cut-hide,,,
+51,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,2,,96,134,4,0,0,OPTIMAL,1,1,0.027,0,1,4,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+51,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,2,,96,134,4,0,0,OPTIMAL,1,1,0.027,1,2,4,OPTIMAL,0,0,0.029,0,1,cut-hide,,,
+51,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,2,,96,134,4,0,0,OPTIMAL,1,1,0.027,2,3,4,OPTIMAL,0,0,0.031,0,1,cut-hide,,,
+52,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,3,,95,134,4,0,0,OPTIMAL,2,2,0.029,0,2,4,OPTIMAL,0,0,0.022,0,1,cut-hide,,,
+52,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,3,,95,134,4,0,0,OPTIMAL,2,2,0.029,1,3,4,OPTIMAL,0,0,0.022,0,1,cut-hide,,,
+52,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,3,,95,134,4,0,0,OPTIMAL,2,2,0.029,2,4,4,OPTIMAL,0,0,0.024,0,1,cut-hide,,,
+53,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,4,,94,134,4,0,0,OPTIMAL,2,2,0.035,0,2,4,OPTIMAL,0,0,0.036,0,1,cut-hide,,,
+53,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,4,,94,134,4,0,0,OPTIMAL,2,2,0.035,1,3,4,OPTIMAL,0,0,0.023,0,1,cut-hide,,,
+53,datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,60,20,db,4,,94,134,4,0,0,OPTIMAL,2,2,0.035,2,4,4,OPTIMAL,0,0,0.022,0,1,cut-hide,,,
+# summary instances 54; agree with the exhaustive search 21 of 21 compared; support mismatches 0; method Lost mismatches 0; skipped by design 0; k above 0 not solved because the least Lost at k = 0 was not proven optimal 0

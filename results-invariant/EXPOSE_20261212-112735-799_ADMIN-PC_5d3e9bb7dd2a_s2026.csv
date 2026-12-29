@@ -1,0 +1,28 @@
+# run 20261212-112735-799_ADMIN-PC_5d3e9bb7dd2a_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario EXPOSE
+# options {machine=ADMIN-PC, dataset=datasets/bpi2017.txt, format=SPMF, sigma=7200, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, methods=hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax, timeLimit=1800, closure=necessary}
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,pattern,sup_no_before,sup_seq_before,sup_no_after,sup_seq_after,hidden_by_sequence_count,exposed,mask_count,status,sup_no_after_gplus1,sup_no_after_2gplus,sup_no_after_inf
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 23, 6, 9]]",p30,none,"[9, 23, 6, 9]",7960,6352,,,,,,,,,
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 23, 6, 9]]",p30,hha-original,"[9, 23, 6, 9]",7960,6352,7960,6352,1,1,0,,8039,8039,8884
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 23, 6, 9]]",p30,dbsh-original,"[9, 23, 6, 9]",7960,6352,7960,6352,1,1,0,,8039,8039,8884
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 23, 6, 9]]",p30,sbsh-original-r1,"[9, 23, 6, 9]",7960,6352,7960,6352,1,1,0,,8039,8039,8884
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 23, 6, 9]]",p30,sbsh-original-rmax,"[9, 23, 6, 9]",7960,6352,7960,6352,1,1,0,,8039,8039,8884
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 15, 6, 9]]",p70,none,"[9, 15, 6, 9]",9643,9596,,,,,,,,,
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 15, 6, 9]]",p70,hha-original,"[9, 15, 6, 9]",9643,9596,7246,7199,1,1,2397,,7649,7649,8813
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 15, 6, 9]]",p70,dbsh-original,"[9, 15, 6, 9]",9643,9596,7246,7199,1,1,2397,,7647,7647,8797
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 15, 6, 9]]",p70,sbsh-original-r1,"[9, 15, 6, 9]",9643,9596,7233,7199,1,1,2412,,7638,7638,8795
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 15, 6, 9]]",p70,sbsh-original-rmax,"[9, 15, 6, 9]",9643,9596,7233,7199,1,1,2412,,7638,7638,8795
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 6, 9]]",p90,none,"[9, 6, 9]",10356,7750,,,,,,,,,
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 6, 9]]",p90,hha-original,"[9, 6, 9]",10356,7750,9805,7199,1,1,551,,14587,14587,16388
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 6, 9]]",p90,dbsh-original,"[9, 6, 9]",10356,7750,9805,7199,1,1,551,,14690,14690,16388
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 6, 9]]",p90,sbsh-original-r1,"[9, 6, 9]",10356,7750,9607,7199,1,1,749,,14481,14481,16190
+datasets/bpi2017.txt,"[0,1]",7200,"[[9, 6, 9]]",p90,sbsh-original-rmax,"[9, 6, 9]",10356,7750,9607,7199,1,1,749,,14481,14481,16190

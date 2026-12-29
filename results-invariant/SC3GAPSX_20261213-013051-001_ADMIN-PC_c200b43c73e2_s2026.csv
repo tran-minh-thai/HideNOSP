@@ -1,0 +1,68 @@
+# run 20261213-013051-001_ADMIN-PC_c200b43c73e2_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC3GAPSX
+# options {machine=ADMIN-PC, dataset=datasets/fifa.txt, format=SPMF, sigma=3000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, hideGmax=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,hide_gap,sigma,sensitive_set,stratum,method_key,row,pattern,constraint,mask_count,lost,lost_rel,nonsensitive_before,sup_no_before,sup_no_after,status
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide,lost_at_hide_gap,,"[0,1]",630,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide,masked,"[17, 17, 17, 17]","[0,1]",630,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide,deleted,"[17, 17, 17, 17]","[0,1]",630,,,,4690,4052,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-rw-ls,lost_at_hide_gap,,"[0,1]",630,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-rw-ls,masked,"[17, 17, 17, 17]","[0,1]",630,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-rw-ls,deleted,"[17, 17, 17, 17]","[0,1]",630,,,,4690,4052,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,hha,lost_at_hide_gap,,"[0,1]",954,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,hha,masked,"[17, 17, 17, 17]","[0,1]",954,,,,4690,2994,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,hha,deleted,"[17, 17, 17, 17]","[0,1]",954,,,,4690,3727,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,dbsh,lost_at_hide_gap,,"[0,1]",1692,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,dbsh,masked,"[17, 17, 17, 17]","[0,1]",1692,,,,4690,2998,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,dbsh,deleted,"[17, 17, 17, 17]","[0,1]",1692,,,,4690,2998,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-r1,lost_at_hide_gap,,"[0,1]",1691,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-r1,masked,"[17, 17, 17, 17]","[0,1]",1691,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-r1,deleted,"[17, 17, 17, 17]","[0,1]",1691,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-rmax,lost_at_hide_gap,,"[0,1]",1691,0,0.000000,53,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-rmax,masked,"[17, 17, 17, 17]","[0,1]",1691,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17, 17]]",p30,sbsh-rmax,deleted,"[17, 17, 17, 17]","[0,1]",1691,,,,4690,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide,lost_at_hide_gap,,"[0,1]",917,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide,masked,"[17, 17, 17]","[0,1]",917,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide,deleted,"[17, 17, 17]","[0,1]",917,,,,4914,3988,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-rw-ls,lost_at_hide_gap,,"[0,1]",917,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-rw-ls,masked,"[17, 17, 17]","[0,1]",917,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-rw-ls,deleted,"[17, 17, 17]","[0,1]",917,,,,4914,3988,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,hha,lost_at_hide_gap,,"[0,1]",1220,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,hha,masked,"[17, 17, 17]","[0,1]",1220,,,,4914,2963,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,hha,deleted,"[17, 17, 17]","[0,1]",1220,,,,4914,3684,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,dbsh,lost_at_hide_gap,,"[0,1]",1949,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,dbsh,masked,"[17, 17, 17]","[0,1]",1949,,,,4914,2965,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,dbsh,deleted,"[17, 17, 17]","[0,1]",1949,,,,4914,2965,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-r1,lost_at_hide_gap,,"[0,1]",1915,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-r1,masked,"[17, 17, 17]","[0,1]",1915,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-r1,deleted,"[17, 17, 17]","[0,1]",1915,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-rmax,lost_at_hide_gap,,"[0,1]",1915,0,0.000000,52,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-rmax,masked,"[17, 17, 17]","[0,1]",1915,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17, 17]]",p70,sbsh-rmax,deleted,"[17, 17, 17]","[0,1]",1915,,,,4914,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide,lost_at_hide_gap,,"[0,1]",1512,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide,masked,"[17, 17]","[0,1]",1512,,,,5326,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide,deleted,"[17, 17]","[0,1]",1512,,,,5326,3799,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide-rw-ls,lost_at_hide_gap,,"[0,1]",1512,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide-rw-ls,masked,"[17, 17]","[0,1]",1512,,,,5326,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,cut-hide-rw-ls,deleted,"[17, 17]","[0,1]",1512,,,,5326,3799,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,hha,lost_at_hide_gap,,"[0,1]",1697,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,hha,masked,"[17, 17]","[0,1]",1697,,,,5326,2977,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,hha,deleted,"[17, 17]","[0,1]",1697,,,,5326,3611,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,dbsh,lost_at_hide_gap,,"[0,1]",2349,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,dbsh,masked,"[17, 17]","[0,1]",2349,,,,5326,2977,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,dbsh,deleted,"[17, 17]","[0,1]",2349,,,,5326,2977,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-r1,lost_at_hide_gap,,"[0,1]",2327,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-r1,masked,"[17, 17]","[0,1]",2327,,,,5326,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-r1,deleted,"[17, 17]","[0,1]",2327,,,,5326,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-rmax,lost_at_hide_gap,,"[0,1]",2327,0,0.000000,51,,,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-rmax,masked,"[17, 17]","[0,1]",2327,,,,5326,2999,
+datasets/fifa.txt,"[0,1]","[0,1]",3000,"[[17, 17]]",p90,sbsh-rmax,deleted,"[17, 17]","[0,1]",2327,,,,5326,2999,

@@ -118,6 +118,23 @@ Generation 10 (preregistration sections 25 to 27), after generation 9 on the sam
     g10-del                     SC5 on the cells of g9-gaps-g (options as there, without hideGmax): the masked events
                                 deleted instead of masked, F_sigma mined again, Ghost and hiding failure per method
 
+Generation 11 (preregistration section 32), run with --generation=11: the cells of g9-seq1-new that generation 9 had
+not finished, on the code of generation 9 with time-limit checks added to FPH, DBPH and SSPH of Zhao et al. (only
+src/main/java/hidenosp/baseline/Zhao2025.java differs). Without those checks SSPH ran past the limit of 1800 s per
+method and set, up to about 24,000 s on one set.
+
+    g11-seq1-new                the cells of g9-seq1-new, cell for cell; a cell with a complete file of this machine,
+                                from either generation, is done, so only the unfinished ones run
+
+Generation 12 (preregistration section 33), run with --generation=12: the cells of g9-ilpinst and g9-ilpgap with the
+exhaustive search of ILPINST stopped after 600 s per instance (--exactTimeLimit=600). Without that limit cell 27 of
+g9-ilpinst ran for more than a day on one instance. Only src/main/java/hidenosp/exp/IlpInstances.java differs from
+generation 11. The option is part of the cell, so a file of generation 9 never makes a cell of generation 12 done.
+
+    g12-ilpinst                 the cells of g9-ilpinst, cell for cell, plus exactTimeLimit=600
+    g12-ilpgap                  the cells of g9-ilpgap, cell for cell, plus exactTimeLimit=600; each solves the
+                                instances of the g12-ilpinst cell of the same options
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -250,6 +267,9 @@ PASS_CAPS = ("5", "10", "25")    # local-search passes; 0 is cut-hide-rw and 50 
 STEP_METHODS_S1 = ("cut-hide,cut-hide-rw," + ",".join("cut-hide-rw-ls@passes" + p for p in PASS_CAPS)
                    + ",cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax")
 ZHAO_METHODS = "cut-hide-rw-ls,cut-hide,fph,dbph,ssph,ssph-watched"
+# The batches g9-seq1-s5 and g9-seq1-new leave out ssph-watched (preregistration, section 30): it is not an algorithm of
+# Zhao et al. and took 89% of the time of g9-seq1-s1. A result file run with ZHAO_METHODS also counts for these cells.
+ZHAO_METHODS_NO_WATCHED = "cut-hide-rw-ls,cut-hide,fph,dbph,ssph"
 EXPOSE_METHODS = "hha-original,dbsh-original,sbsh-original-r1,sbsh-original-rmax"
 GAPS_METHODS = "cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax"
 GAP_WIDTHS = (("g9-gaps-g", 1), ("g9-gaps-2x", 2), ("g9-gaps-4x", 4), ("g9-gaps-inf", 0))   # 0: infinity
@@ -295,6 +315,19 @@ REP_DATASET = "planted-N2000-L60-I200-s1.0-K10-f0.03-c%s"
 BATCHES = BATCHES + G10_BATCHES
 GENERATION.update({b: "10" for b in G10_BATCHES})
 RERUNS["g10-sc6"] = "g4-sc6"
+# Generation 11 (preregistration section 32): the unfinished cells of g9-seq1-new with time-limit checks in the methods of
+# Zhao et al. Its lock follows the lock of generation 10, whose file this branch carries; only the measured code differs.
+G11_BATCHES = ("g11-seq1-new",)
+BATCHES = BATCHES + G11_BATCHES
+GENERATION.update({b: "11" for b in G11_BATCHES})
+RERUNS["g11-seq1-new"] = "g9-seq1-new"
+NEW_TABLE_BATCHES = NEW_TABLE_BATCHES + G11_BATCHES
+# Generation 12 (preregistration section 33): ILPINST and ILPGAP with the exhaustive search stopped at a time limit per
+# instance. Its lock follows the lock of generation 11, whose file this branch carries; only the measured code differs.
+EXACT_LIMIT = ("exactTimeLimit", "600")
+G12_BATCHES = ("g12-ilpinst", "g12-ilpgap")
+BATCHES = BATCHES + G12_BATCHES
+GENERATION.update({b: "12" for b in G12_BATCHES})
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -475,9 +508,9 @@ def expose_cell(c):
                 extra=[("methods", EXPOSE_METHODS), ("timeLimit", "1800"), CLOSURE_OPTION])
 
 
-def zhao_cell(c):
+def zhao_cell(c, methods=ZHAO_METHODS):
     options = {k: c[k] for k in sc3.IDENTITY if k not in ("pareto", "methods")}
-    options.update({"methods": ZHAO_METHODS, "r": "1"})
+    options.update({"methods": methods, "r": "1"})
     return cell("SC4Z", options, extra=[CLOSURE_OPTION])
 
 
@@ -535,9 +568,9 @@ def g9_cells(root, batch):
     if batch == "g9-seq1-s1":
         return [zhao_cell(c) for c in sc3.planned(root, 1)]
     if batch == "g9-seq1-s5":
-        return [zhao_cell(c) for c in sc3.planned(root, 5)]
+        return [zhao_cell(c, ZHAO_METHODS_NO_WATCHED) for c in sc3.planned(root, 5)]
     if batch == "g9-seq1-new":
-        return [zhao_cell(c) for size in (1, 5) for c in new_cells(root, size)]
+        return [zhao_cell(c, ZHAO_METHODS_NO_WATCHED) for size in (1, 5) for c in new_cells(root, size)]
     if batch == "g9-ilpinst":
         return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION]) for c in sc3.planned(root, 1)]
     if batch == "g9-ilpgap":
@@ -582,6 +615,14 @@ def batch_cells(root, batch):
         cells = g10_cells(root, batch)
         if cells is not None:
             return cells
+    if batch == "g11-seq1-new":
+        return batch_cells(root, "g9-seq1-new")
+    if batch == "g12-ilpinst":
+        return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT])
+                for c in sc3.planned(root, 1)]
+    if batch == "g12-ilpgap":
+        return [cell("ILPGAP", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT] + list(ILP_SOLVER))
+                for c in sc3.planned(root, 1)]
     if batch.startswith("g9-"):
         cells = g9_cells(root, batch)
         if cells is not None:
@@ -666,14 +707,15 @@ def label(c):
     for key, name in (("profile", ""), ("patternKind", ""), ("sensitiveSize", "S="), ("r", "r="), ("rs", "rs="),
                       ("sensitiveItems", "items="), ("window", "w="), ("carrying", "k1="),
                       ("methods", ""), ("epsilon", "eps="), ("hideGmax", "hide="), ("closure", "closure="),
-                      ("sensitivePool", "pool="), ("weights", "weights=")):
+                      ("sensitivePool", "pool="), ("weights", "weights="),
+                      ("exactTimeLimit", "exact<=")):
         if key in o:
             value = o[key]
             if key == "methods":
                 value = {"none": "pareto", sc3.REFINE: "refine", sc3.STOP: "stop", UNIFORM: "uniform",
                          CONSTANTS: "constants", ROB_METHODS: "robust",
                          TAU_GRID: "tau-grid", STEP_METHODS: "steps", STEP_METHODS_S1: "steps-passes",
-                         ZHAO_METHODS: "zhao", EXPOSE_METHODS: "original",
+                         ZHAO_METHODS: "zhao", ZHAO_METHODS_NO_WATCHED: "zhao-no-watched", EXPOSE_METHODS: "original",
                          EXPOSE_METHODS + ",cut-hide-rw-ls": "original+cut-hide", GAPS_METHODS: "gaps"}.get(value, "methods")
             parts.append(name + value)
     return " ".join(parts)
@@ -749,6 +791,9 @@ def is_done(c, files):
             given = options.get(key)
             if key == "dataset" and given is not None:
                 given = given.replace("\\", "/")
+            if (key == "methods" and c["scenario"] == "SC4Z" and given is not None
+                    and set(value.split(",")) <= set(given.split(","))):
+                continue    # an SC4Z file that ran every method the cell asks for, and more, holds the cell's rows
             if given != value:
                 same = False
                 break
@@ -1245,7 +1290,7 @@ def self_test():
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
                      "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20,
-                     "g10-steps": 180, "g10-sc6": 81})
+                     "g10-steps": 180, "g10-sc6": 81, "g12-ilpinst": 54, "g12-ilpgap": 54})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1416,6 +1461,28 @@ def self_test():
           and is_done(retimed[0], new_file) is not None and is_done(sources[0], new_file) is None)
     check("g10-sc6 is g4-sc6 cell for cell", batch_cells(REPO, "g10-sc6") == batch_cells(REPO, "g4-sc6")
           and len(batch_cells(REPO, "g10-sc6")) == 81, str(len(batch_cells(REPO, "g10-sc6"))))
+    check("g11-seq1-new alone belongs to generation 11 and is a declared rerun of g9-seq1-new",
+          {b for b in BATCHES if GENERATION[b] == "11"} == {"g11-seq1-new"}
+          and RERUNS.get("g11-seq1-new") == "g9-seq1-new")
+    check("g12-ilpinst and g12-ilpgap alone belong to generation 12",
+          {b for b in BATCHES if GENERATION[b] == "12"} == set(G12_BATCHES))
+    for later, earlier in (("g12-ilpinst", "g9-ilpinst"), ("g12-ilpgap", "g9-ilpgap")):
+        new, old = batch_cells(REPO, later), batch_cells(REPO, earlier)
+        check("%s is %s cell for cell plus exactTimeLimit=600, and a file of %s does not make its cell done"
+              % (later, earlier, earlier),
+              len(new) == len(old) == 54 and all(
+                  n["scenario"] == o["scenario"] and n["heap"] == o["heap"]
+                  and dict(n["options"]) == dict(dict(o["options"]), exactTimeLimit="600")
+                  and is_done(n, [(Path("results-invariant/x.csv"), o["scenario"],
+                                   dict(dict(o["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is None
+                  and is_done(n, [(Path("results-invariant/x.csv"), n["scenario"],
+                                   dict(dict(n["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")])
+                  is not None for n, o in zip(new, old)), "%d and %d cells" % (len(new), len(old)))
+    gap12, inst12 = batch_cells(REPO, "g12-ilpgap"), batch_cells(REPO, "g12-ilpinst")
+    check("each g12-ilpgap cell reads the g12-ilpinst cell of the same options, not the g9 one",
+          [ilp_source(c) for c in gap12] == [dict(c, heap=g["heap"]) for c, g in zip(inst12, gap12)]
+          and all("exact<=600" in label(c) for c in gap12 + inst12)
+          and not any("exact<=" in label(c) for c in batch_cells(REPO, "g9-ilpinst")))
     sc6 = batch_cells(REPO, "sc6")
     steps = batch_cells(REPO, "g9-steps-s1") + batch_cells(REPO, "g9-steps-s10")
     check("g9-steps-s1 and g9-steps-s10 are the cells of sc6, cell for cell, under SC6STEPS",
@@ -1432,6 +1499,36 @@ def self_test():
     check("g9-steps-seq1 times the methods of Zhao et al. under HIDE-SEQ with r = 1 on the sc3-s1 cells",
           len(seq1) == 54 and all(dict(c["options"])["r"] == "1" and dict(c["options"])["methods"] == ZHAO_METHODS
                                   for c in seq1))
+    seq_full = batch_cells(REPO, "g9-seq1-s1")
+    seq_lite = batch_cells(REPO, "g9-seq1-s5") + batch_cells(REPO, "g9-seq1-new")
+    check("g9-seq1-s1 keeps ssph-watched; g9-seq1-s5 and g9-seq1-new leave it out and keep the other five methods",
+          len(seq_full) == 54 and all(dict(c["options"])["methods"] == ZHAO_METHODS for c in seq_full)
+          and len(seq_lite) == 64 and all(dict(c["options"])["methods"] == ZHAO_METHODS_NO_WATCHED for c in seq_lite),
+          "%d and %d cells" % (len(seq_full), len(seq_lite)))
+    lite = seq_lite[0]
+    lite_options = dict(dict(lite["options"]), machine="XPS", **{HEADER_RULE: "necessary"})
+    full_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", dict(lite_options, methods=ZHAO_METHODS), "2026")]
+    lite_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", lite_options, "2026")]
+    less_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z",
+                  dict(lite_options, methods="cut-hide-rw-ls,cut-hide,fph,dbph"), "2026")]
+    full_cell = dict(lite, options=[(k, ZHAO_METHODS if k == "methods" else v) for k, v in lite["options"]])
+    other_file = [(Path("results-invariant/SC4Z_x.csv"), "SC4Z", dict(lite_options, methods=ZHAO_METHODS,
+                                                                       sigma="1"), "2026")]
+    gaps_file = [(Path("results-invariant/SC3GAPS_x.csv"), "SC3GAPS", dict(lite_options, methods=ZHAO_METHODS), "2026")]
+    check("an SC4Z file with every method of the cell and more is done; one with fewer, another sigma or another "
+          "scenario is not; a file without ssph-watched is not done for a cell that asks for it",
+          is_done(lite, full_file) is not None and is_done(lite, lite_file) is not None
+          and is_done(lite, less_file) is None and is_done(lite, other_file) is None
+          and is_done(dict(lite, scenario="SC3GAPS"), gaps_file) is None
+          and is_done(full_cell, lite_file) is None and is_done(full_cell, full_file) is not None)
+    check("the label names the cells without ssph-watched apart", label(lite).endswith("zhao-no-watched closure=necessary")
+          and " zhao " in label(full_cell) + " ", label(lite))
+    g11 = batch_cells(REPO, "g11-seq1-new")
+    g9_new = batch_cells(REPO, "g9-seq1-new")
+    check("g11-seq1-new is g9-seq1-new cell for cell, so a file of generation 9 makes its cell done",
+          g11 == g9_new and len(g11) == 30 and all(is_done(c, [(Path("results-invariant/SC4Z_x.csv"), "SC4Z",
+              dict(dict(c["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is not None for c in g11),
+          "%d and %d cells" % (len(g11), len(g9_new)))
     syn = batch_cells(REPO, "g9-syn")
     moved = [sum(1 for k, v in SYN_BASE if dict(c["options"])[k] != v) for c in syn]
     check("g9-syn is the base point and one parameter moved at a time, 17 distinct points",

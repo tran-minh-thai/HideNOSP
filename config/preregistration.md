@@ -1952,4 +1952,8 @@ one session, and methods are compared within `g10-steps` only.
 
 **What was seen before this section.** Times of `g10-steps`, among them those of the comparison above.
 
+**Note of 2026-12-29, after the run.** The measuring machine was running an earlier command block that still listed the
+batch, so 6 of its 81 cells ran before the run was stopped by hand. Their files are in
+`results/superseded/g10-sc6-dropped/` and are not read; the decision above stands.
+
 **Unchanged:** all of sections 1–33 apart from the lists above; the batch definition in `tools/campaign.py` stays.

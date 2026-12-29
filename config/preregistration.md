@@ -1921,3 +1921,35 @@ optimal sets.
   stopped search is reported as refused.
 
 **Unchanged:** all of sections 1–32.
+
+## 34. Addendum of 2026-12-29 — batch g10-sc6 dropped; the timing table is read from g10-steps (decision of the author, before any of its cells ran)
+
+**What changes.** Batch `g10-sc6` (SC6, 81 cells, section 28) is not run. None of its cells had started when this was
+decided. The running times of the paper are read from the SC6STEPS files of `g10-steps`.
+
+**Why.** The batch repeats measurements that `g10-steps` already holds, on the same machine, JDK, heap and code. Section 28
+registered both batches because the code change had superseded the files of both; that one covers the other was not
+checked then. It is checked now (`results-probe/timing-lot-overlap-20261229/`), against the superseded SC6 files, which
+have the cells and sets of `g10-sc6`: all 81 cells and all 392 instances are in `g10-steps`, for the three CUT-HIDE
+methods, HHA, DBSH and both SBSH, with equal |R| and Lost on 392 of 392 instances per method, and the mining of F_σ(D)
+is timed in all 81 cells.
+
+**What is no longer measured under the current code:** the running time of `occurrence` and `hha-stop`, and the index cost of
+19.3 (build, incremental update, rebuild after each mask). The version of the paper submitted before the change of code
+reports them (two rows of the timing table and one sentence); the revised version does not report a time for them. The
+mask counts and Lost of `occurrence` and `hha-stop` come from SC3 and stay.
+
+**How the times are measured.** As SC6STEPS measures them (24.5): one warm-up run, then three runs, of which the median is
+reported; a full collection is requested before each run and the heap in use is sampled every 5 ms during it. The
+total of a run is reported in the timing table, its steps in the breakdown. SC6 instead took the mean of at least three
+repetitions, without heap sampling. For the methods whose code did not change, the median time per instance is 1.05 to 1.11
+times as long under SC6STEPS as in the superseded SC6 files. Every method of a cell is measured under the same protocol in
+one session, and methods are compared within `g10-steps` only.
+
+**Sections changed.**
+- 19.3, 20.1 and 22.6: their reported times come from `g10-steps`; no row of SC6 enters the paper.
+- 28: the cell list is `g10-steps` alone; the check of the count columns of the g10-sc6 files falls away.
+
+**What was seen before this section.** Times of `g10-steps`, among them those of the comparison above.
+
+**Unchanged:** all of sections 1–33 apart from the lists above; the batch definition in `tools/campaign.py` stays.

@@ -33,7 +33,7 @@ value	ci\.(h3|h4a|h5a|h6)\..*	masks	confidence intervals of the mask ratios	SC3,
 value	(h5|h5r3|h6)\.(ratio|rstar)\..*	masks	mask ratio to |R|*; rows checked at |R|*	SC3, SC4
 value	lb\..*	masks	ratio to the lower bound LB_U	SC3
 value	opt\..*	masks	greedy and refined masks against the exact optimum	SC3 small instances
-value	cert\..*	masks	instances certified optimal by the lower bound	SC3
+value	cert\..*	lost	instances whose Lost is certified optimal by the lower bound on Lost	SC3
 value	diag\..*	masks	follow-up on HIDE-SEQ instances where HHA masks fewer	hha-mask-diagnostic
 value	lotc\.(h4ar|ratio)\..*	masks	mask ratios on the retained BIKE configuration	SC3 lot C
 value	sc3\.equal_count\..*	masks	equal mask counts occur only with one sensitive pattern	SC3
@@ -52,7 +52,9 @@ value	lostopt\..*	lost	distance to the optimal Lost	SC3 small instances
 value	seqlost\..*	lost	optimal Lost under HIDE-SEQ	SC4LOST
 value	refine\..*	lost	change of Lost by the refinement	SC3
 value	levels\..*	lost	Lost, SupDist and distance at each method's own solution	SC3
-value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.(?!excluded$).*	lost	Lost pairs and tests under HIDE-SEQ and a positive minimum gap	SC3, SC4
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.n	setup	instances of a family	SC3, SC4
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.(.*\.)?(ours_more|base_more)(\.(min|max))?	masks	instances where one method uses more masks than the other	SC3, SC4
+value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.(?!excluded$|n$)(?!(.*\.)?(ours_more|base_more)(\.(min|max))?$).*	lost	Lost pairs and tests under HIDE-SEQ and a positive minimum gap	SC3, SC4
 value	pairs\..*	lost	instances where CUT-HIDE loses more at equal masks	SC3
 value	several\..*	lost	the three stage keys give the same solution with several patterns	SC3
 value	sc4\.several\..*	lost	the same under HIDE-SEQ	SC4

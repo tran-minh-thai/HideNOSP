@@ -905,8 +905,14 @@ public final class CutHide implements HidingMethod {
             if (minimum) {
                 // With r = 1 no occurrence may remain: the sequence gets a hitting set of its occurrences of least
                 // size and then of least weight, the weight being that of the unmasked sequence.
-                OccurrenceHittingSet.Solution solution = OccurrenceHittingSet.solve(sequence, problem.sensitive(),
-                        problem.gap(), indexWeights(index, factorOut[0]), perSequenceNodes, perSequenceOccurrences);
+                OccurrenceHittingSet.Solution solution;
+                PhaseClock.enter("per-sequence-minimum");
+                try {
+                    solution = OccurrenceHittingSet.solve(sequence, problem.sensitive(), problem.gap(),
+                            indexWeights(index, factorOut[0]), perSequenceNodes, perSequenceOccurrences);
+                } finally {
+                    PhaseClock.exit();
+                }
                 result.recordCertification(solution.minimumProven());
                 if (solution.enumerated()) {
                     searched = solution.positions();

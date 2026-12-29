@@ -2064,3 +2064,90 @@ at the three limits.
 found") and the probes named above. No official row of the new rule exists.
 
 **Unchanged:** all of sections 1–34 apart from the two above.
+
+## 36. Addendum of 2026-12-29 — the running time under HIDE-SEQ with r = 1 and five sensitive patterns (generation 13; decision of the author, before any timed row of these cells)
+
+**Why.** Every timed row under HIDE-SEQ with r = 1 has one sensitive pattern (the cells of `g9-steps-seq1`, measured
+in `g10-steps`). Section 35 changed the rule of CUT-HIDE exactly where several patterns meet r = 1, and the 48
+five-pattern cells whose counts it reads have never been timed. The paper is to report the running time of CUT-HIDE
+there beside FPH, DBPH and SSPH, so these cells are timed once, on the measuring machine.
+
+**The lots (generation 13 of `tools/campaign.py`).**
+- `g13-steps-seq5`: SC6STEPS on the 48 five-pattern cells of `g9-seq1-s5` and `g9-seq1-new`, cell for cell, with
+  `r=1`, the methods `cut-hide,cut-hide-seq-greedy,fph,dbph`, `timeLimit=1800`, `repeats=3`, `weights=holders`,
+  `closure=necessary`, heap `-Xmx8g`: the options of the single-pattern timed cells.
+- `g13-steps-seq5-ssph`: the same cells with `ssph` alone.
+
+As everywhere in SC6STEPS, a cell times the first sensitive set drawn in each stratum (238 of the 910 sets of the 48
+cells), and per method and set one warm-up run is discarded and three instrumented runs are kept.
+
+SSPH has a lot of its own because it is by far the slowest method: read off the console seconds of the count runs, it
+would take about 21 of the roughly 30 hours of the two lots, and 10 of the 238 sets would stop at the limit. In its
+own lot it can run last and the first lot ends without waiting for it. The cost: within a cell, the times of SSPH and
+of CUT-HIDE come from two JVM sessions of the same locked environment, while FPH and DBPH share the session of
+CUT-HIDE. Both lots time the mining of F_sigma(D) of every cell with the same code (rows `mine-frequent`), so the
+ratio of the two mining times of a cell measures the drift between its two sessions; it is reported per cell, and a
+comparison with SSPH in a cell whose drift exceeds 10 % is marked.
+
+**What changes in the code.** One named step: in `CutHide`, listing the occurrences of a sequence and searching its
+set of masks of least size is timed as `per-sequence-minimum`. Before, that time was part of `multi-pattern-greedy`,
+which now holds the greedy rule alone (run beside a search that stopped at its limit, or alone). Compiled without
+debug information, 143 of the 144 classes are identical to those of the commit of the count run, and `CutHide` is the
+one that differs; the suite passes (174 tests).
+
+**What is inside the clock** (read from `Sc6Steps`, `Sc3MainComparison.create`, `CutHide` and `Zhao2025`).
+
+| | `cut-hide`, `cut-hide-seq-greedy` | `fph`, `dbph` | `ssph` |
+|---|---|---|---|
+| reading the dataset, drawing the sensitive sets, building the problem | outside | outside | outside |
+| mining F_sigma(D) | outside; taken as input | not used | not used |
+| building the method from its key | inside: the closure, the band B_eps and its weight factors, from F_sigma(D) | inside (nothing to compute) | inside (nothing to compute) |
+| the run on the database | inside: per sequence the index over the sensitive and band patterns, the search (`cut-hide` only), the greedy rule | inside: the matching sets and the choice of masks | inside: the matching sets, the counts of the frequent substrings it protects, the choice of masks |
+| check of the output | inside: the support of every sensitive pattern recomputed (step `verify`) | none | none |
+| Lost and the other measures of the output | outside | outside | outside |
+
+Nothing is kept from one run to the next: each run builds its method anew, and neither the database nor the problem
+caches a value. A method that stops at the limit in its warm-up run gets one row with status `OT`.
+
+CUT-HIDE is the only method that takes F_sigma(D) as input, and SC6STEPS mines it outside the clock. Every comparison
+of running times is therefore given in two readings: the time of the method alone, and, for CUT-HIDE, that time plus
+the median mining time of the cell. The second reading is the one unfavourable to CUT-HIDE and is given first. The
+check of the output is inside the clock for CUT-HIDE alone and stays there; its share is visible as step `verify`.
+
+**Implementation check, before any time is read.** `python tools/seq_minimum.py timed`: each timed set is the first
+set its stratum has in the count file of the cell; the repetitions of a method agree; the number of masks and Lost of
+every timed method and set equal those of its count row (`cut-hide` and `cut-hide-seq-greedy` in the count files of
+section 35, FPH, DBPH and SSPH in the files of generations 9 and 11). A disagreement stops the analysis: the code that
+was timed would not be the code that was counted. On one cell run as a trial under a scratch machine label, 25 of 25
+pairs agreed, and a shifted count was caught.
+
+**What the timed rows are expected to show, written before the run.** The only times seen so far are console seconds
+of count runs (0.1 s resolution, several cells at a time on the development machine for the new rule): they are not
+measurements.
+- H36.1: FPH and DBPH are faster than CUT-HIDE on every set. (Console seconds of the official count runs, earlier
+  rule: CUT-HIDE above both on 238 of 238 sets; FPH and DBPH take milliseconds.)
+- H36.2: against SSPH no direction is expected. With the earlier rule CUT-HIDE was below SSPH on 128 of the 238 sets
+  and SSPH stopped at the limit on 10. The count of sets on which CUT-HIDE is faster is reported in both readings, with
+  the sets on which SSPH stops listed apart.
+- H36.3: the new rule is faster than the earlier rule in at least half of the cells with g+ <= 3 (median over the sets
+  of a cell of the ratio of the per-set medians), and slower in the cells with g+ = 10. In the probe of section 35 it
+  was faster in six of eight cells, equal on msnbc with gap [0,10] and about four times slower on dna_mt745584 with
+  gap [0,10].
+- H36.4: where the new rule is slower than the earlier rule, step `per-sequence-minimum` takes more than half of its
+  time.
+Each is reported with its counts whichever way it turns out.
+
+**Analysis.** Per method and set, the median of the three instrumented runs; a ratio is given with the two times it
+divides. Per cell, the median over its sets. The paper states the running time of CUT-HIDE on these cells with its
+range, the two readings against FPH, DBPH and SSPH, and the change against the earlier rule; the peak heap is read
+from the same rows. A set on which a method stops at the limit or runs out of memory is counted and named, never
+dropped.
+
+**Environment.** Generation 13 follows the lock of generation 12 on the same machine: JDK 25.0.4.1+1 (Temurin), only
+the measured code differs. The lots run one after the other, nothing else on the machine.
+
+**What was seen before this section.** The count rows of section 35 as far as its official run had gone, the console
+seconds named above, and one trial cell under a scratch machine label, whose times are not used. No timed row of these
+cells on the measuring machine exists.
+
+**Unchanged:** all of sections 1–35.

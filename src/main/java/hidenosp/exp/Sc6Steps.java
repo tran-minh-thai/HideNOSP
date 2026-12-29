@@ -41,7 +41,9 @@ import java.util.Map;
  * stage i), {@code allocate} (the allocation across sequences, stage ii), {@code index} (the Nettree indices of the
  * adaptive stage and of the rule for several patterns), {@code adaptive-weights}, {@code lost-evaluation} (Lost of
  * the candidates of the adaptive stage), {@code local-search} (stage iii), {@code multi-pattern-greedy} (the rule for
- * several patterns), {@code verify} (the support check on the output). {@code other} is the time of the run outside
+ * several patterns), {@code per-sequence-minimum} (under HIDE-SEQ with r = 1 and several patterns: listing the
+ * occurrences of a sequence and searching its set of masks of least size; the greedy rule run beside a search that
+ * stopped at its limit stays in {@code multi-pattern-greedy}), {@code verify} (the support check on the output). {@code other} is the time of the run outside
  * every named step, building the method included. A baseline has no named step: its whole time is {@code other}.
  *
  * <p>Peak heap: before each instrumented run a full collection is requested and the heap in use is read

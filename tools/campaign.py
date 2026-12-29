@@ -135,6 +135,15 @@ generation 11. The option is part of the cell, so a file of generation 9 never m
     g12-ilpgap                  the cells of g9-ilpgap, cell for cell, plus exactTimeLimit=600; each solves the
                                 instances of the g12-ilpinst cell of the same options
 
+Generation 13 (preregistration section 36), run with --generation=13: the running time under HIDE-SEQ with r = 1 and
+five sensitive patterns, on the cells whose counts tools/seq_minimum.py reads. CUT-HIDE gives each sequence a set of
+masks of least size there (preregistration section 35), and no timed row existed for several patterns with r = 1.
+
+    g13-steps-seq5              SC6STEPS with r = 1 on the five-pattern cells of g9-seq1-s5 and g9-seq1-new: cut-hide,
+                                cut-hide-seq-greedy (the earlier rule), fph and dbph
+    g13-steps-seq5-ssph         the same cells with ssph alone: by far the slowest method, in a lot of its own so that
+                                the lot above ends first
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -328,6 +337,13 @@ EXACT_LIMIT = ("exactTimeLimit", "600")
 G12_BATCHES = ("g12-ilpinst", "g12-ilpgap")
 BATCHES = BATCHES + G12_BATCHES
 GENERATION.update({b: "12" for b in G12_BATCHES})
+# Generation 13 (preregistration section 36): the timed lot of HIDE-SEQ with r = 1 and five sensitive patterns. Its lock
+# follows the lock of generation 12; only the measured code differs.
+SEQ5_METHODS = "cut-hide,cut-hide-seq-greedy,fph,dbph"
+SEQ5_SSPH = "ssph"
+G13_BATCHES = ("g13-steps-seq5", "g13-steps-seq5-ssph")
+BATCHES = BATCHES + G13_BATCHES
+GENERATION.update({b: "13" for b in G13_BATCHES})
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -604,6 +620,11 @@ def g10_cells(root, batch):
     return None
 
 
+def seq5_cells(root):
+    """The five-pattern cells of the group tables, earlier logs then the logs added in the revision."""
+    return list(sc3.planned(root, 5)) + new_cells(root, 5)
+
+
 def ilp_source(c):
     """The ILPINST cell whose instances an ILPGAP cell solves."""
     solver = {k for k, _ in ILP_SOLVER}
@@ -617,6 +638,9 @@ def batch_cells(root, batch):
             return cells
     if batch == "g11-seq1-new":
         return batch_cells(root, "g9-seq1-new")
+    if batch in G13_BATCHES:
+        methods = SEQ5_SSPH if batch.endswith("-ssph") else SEQ5_METHODS
+        return [steps_cell(c, methods, extra=[("r", "1"), WEIGHT_OPTION]) for c in seq5_cells(root)]
     if batch == "g12-ilpinst":
         return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT])
                 for c in sc3.planned(root, 1)]
@@ -716,6 +740,7 @@ def label(c):
                          CONSTANTS: "constants", ROB_METHODS: "robust",
                          TAU_GRID: "tau-grid", STEP_METHODS: "steps", STEP_METHODS_S1: "steps-passes",
                          ZHAO_METHODS: "zhao", ZHAO_METHODS_NO_WATCHED: "zhao-no-watched", EXPOSE_METHODS: "original",
+                         SEQ5_METHODS: "seq-minimum", SEQ5_SSPH: "ssph",
                          EXPOSE_METHODS + ",cut-hide-rw-ls": "original+cut-hide", GAPS_METHODS: "gaps"}.get(value, "methods")
             parts.append(name + value)
     return " ".join(parts)
@@ -1290,7 +1315,8 @@ def self_test():
                      "g9-expose-s5": 34, "g9-expose-s10": 27, "g9-expose-s20": 21, "g9-expose-medical": 2,
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
                      "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20,
-                     "g10-steps": 180, "g10-sc6": 81, "g12-ilpinst": 54, "g12-ilpgap": 54})
+                     "g10-steps": 180, "g10-sc6": 81, "g12-ilpinst": 54, "g12-ilpgap": 54,
+                     "g13-steps-seq5": 48, "g13-steps-seq5-ssph": 48})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1466,6 +1492,37 @@ def self_test():
           and RERUNS.get("g11-seq1-new") == "g9-seq1-new")
     check("g12-ilpinst and g12-ilpgap alone belong to generation 12",
           {b for b in BATCHES if GENERATION[b] == "12"} == set(G12_BATCHES))
+    check("the two lots of generation 13 alone belong to it",
+          {b for b in BATCHES if GENERATION[b] == "13"} == set(G13_BATCHES))
+    seq5, seq5_ssph = batch_cells(REPO, "g13-steps-seq5"), batch_cells(REPO, "g13-steps-seq5-ssph")
+    counted = [c for b in ("g9-seq1-s5", "g9-seq1-new") for c in batch_cells(REPO, b)
+               if dict(c["options"])["sensitiveSize"] == "5"]
+    shared = [k for k in CELL_KEYS if k in dict(counted[0]["options"])]
+    check("g13-steps-seq5 times the five-pattern cells of g9-seq1-s5 and g9-seq1-new, cell for cell, with r = 1",
+          len(seq5) == len(counted) == 48 and len(shared) >= 9
+          and all(c["scenario"] == "SC6STEPS" and dict(c["options"])["r"] == "1"
+                  and dict(c["options"])["methods"] == SEQ5_METHODS and dict(c["options"])["repeats"] == "3"
+                  and dict(c["options"])["timeLimit"] == "1800" and dict(c["options"])["weights"] == "holders"
+                  and dict(c["options"])["closure"] == "necessary" and c["heap"] == HEAP
+                  and all(dict(c["options"])[k] == dict(z["options"])[k] for k in shared)
+                  for c, z in zip(seq5, counted)), "%d cells, %d shared keys" % (len(seq5), len(shared)))
+    check("g13-steps-seq5-ssph is the same cells with ssph alone, and a file of one lot never makes a cell of the "
+          "other done",
+          len(seq5_ssph) == 48 and all(
+              [kv for kv in a["options"] if kv[0] != "methods"] == [kv for kv in b["options"] if kv[0] != "methods"]
+              and dict(b["options"])["methods"] == SEQ5_SSPH for a, b in zip(seq5, seq5_ssph))
+          and all(is_done(b, [(Path("results/SC6STEPS_x.csv"), "SC6STEPS",
+                               dict(dict(a["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is None
+                  and is_done(a, [(Path("results/SC6STEPS_x.csv"), "SC6STEPS",
+                                   dict(dict(a["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is not None
+                  for a, b in zip(seq5, seq5_ssph)))
+    check("the single-pattern timed cells with r = 1 (g9-steps-seq1) share no cell with generation 13",
+          not any(is_done(c, [(Path("results/SC6STEPS_x.csv"), "SC6STEPS",
+                               dict(dict(o["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is not None
+                  for c in seq5 for o in batch_cells(REPO, "g9-steps-seq1")))
+    check("the labels of the two lots of generation 13 differ",
+          label(seq5[0]) != label(seq5_ssph[0]) and "seq-minimum" in label(seq5[0]) and " ssph " in label(seq5_ssph[0]) + " ",
+          label(seq5[0]) + " | " + label(seq5_ssph[0]))
     for later, earlier in (("g12-ilpinst", "g9-ilpinst"), ("g12-ilpgap", "g9-ilpgap")):
         new, old = batch_cells(REPO, later), batch_cells(REPO, earlier)
         check("%s is %s cell for cell plus exactTimeLimit=600, and a file of %s does not make its cell done"

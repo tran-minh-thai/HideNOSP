@@ -7,6 +7,10 @@ file of these scenarios without that line was written before, under the subseque
 files of ONE rule: rows of two rules describe different quantities, and merged as reruns of one cell they would be
 averaged into one row without a word.
 
+keep() also leaves out the runs on the planted databases of the repetition sweep (batch g10-rep, preregistration section
+26; option sensitivePool=planted). They carry the scenario name SC3 but belong to no table of the main comparison; their
+own analysis reads them with planted=True.
+
     python tools/closure_rule.py --self-test
 """
 import io
@@ -18,6 +22,7 @@ from collections import defaultdict
 RULES = ("necessary", "subsequence")
 EARLIER_RULE = "subsequence"
 HEADER = "# closure "
+PLANTED = "sensitivePool=planted"
 
 
 def closure_of(path):
@@ -31,13 +36,28 @@ def closure_of(path):
     return EARLIER_RULE
 
 
-def keep(paths, rule):
-    """(the paths written under rule, a dict rule -> count of every rule found among paths)."""
+def is_planted(path):
+    """Whether the options line of a result file draws the sensitive sets from the planted patterns."""
+    with io.open(path, encoding="utf-8-sig", newline="") as f:
+        for line in f:
+            if not line.startswith("#"):
+                break
+            if line.startswith("# options ") and PLANTED in line:
+                return True
+    return False
+
+
+def keep(paths, rule, planted=False):
+    """(the paths written under rule, a dict rule -> count of every rule found among paths).
+
+    Only the runs on planted databases when planted is true, only the others when it is false."""
     if rule not in RULES:
         raise ValueError("the closure rule is one of %s, got %r" % (", ".join(RULES), rule))
     found = defaultdict(int)
     kept = []
     for p in paths:
+        if is_planted(p) != planted:
+            continue
         r = closure_of(p)
         found[r] += 1
         if r == rule:
@@ -68,6 +88,11 @@ def self_test():
     kept, found = keep([path(n) for n in sorted(files)], "subsequence")
     if sorted(os.path.basename(p) for p in kept) != ["late.csv", "old.csv", "sub.csv"]:
         failures.append("keep subsequence: %s" % kept)
+    io.open(path("planted.csv"), "w", encoding="utf-8").write(
+        "# run x\n# options {sigma=40, sensitivePool=planted, epsilon=0.5}\n# closure necessary\ncol\n1\n")
+    both = [path("new.csv"), path("planted.csv")]
+    if keep(both, "necessary") != ([both[0]], {"necessary": 1}) or keep(both, "necessary", planted=True) != ([both[1]], {"necessary": 1}):
+        failures.append("keep: a run on a planted database is read only when it is asked for")
     if describe("SC3", "necessary", ["x"], {"necessary": 1, "subsequence": 3}) != \
             "SC3 files under closure rule necessary: 1 read (left out: 3 of rule subsequence)":
         failures.append("describe")

@@ -127,10 +127,10 @@ def self_test():
                   "value\th2\\..*\tlost\tLost at equal masks\tSC3\n"
                   "value\th2r\\..*\tlost\tLost, repeated\tSC3\n"
                   "value\th3\\..*\tmasks\tmask ratio\tSC3\n"
-                  "value\tsc6\\..*\tcost\ttime\tSC6\n"
+                  "value\ttime\\..*\tcost\ttime\tSC6STEPS\n"
                   "table\twide\tmixed\tmasks and Lost\tSC3WIDE\n"
                   "table\th2\tlost\tLost table\tSC3\n")
-    keys = {"value": {"h2.n", "h2r.n", "h3.main.max", "sc6.cv.median"}, "table": {"wide", "h2"}}
+    keys = {"value": {"h2.n", "h2r.n", "h3.main.max", "time.cv.median"}, "table": {"wide", "h2"}}
     cases = {
         "the table as written": (rules_text, keys, 0, (0, 0)),
         "a key no line matches": (rules_text, {"value": keys["value"] | {"lotf.x"}, "table": keys["table"]}, 1, (1, 0)),

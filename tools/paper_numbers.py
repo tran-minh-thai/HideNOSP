@@ -25,8 +25,8 @@ It never falls back to a default value.
 preregistration section 21). Every table tool that reads S-plus is run with it, and the files read here are the files
 of that rule. Under the corrected rule the small instances come from the same machine (--small-machine defaults to
 --machine) and the Pareto fronts, run under the earlier rule only and not quoted by the manuscript, are not read.
-The running times (SC6) were measured under the earlier rule; timing_table checks them against the SC3 files of the
-rule the SC6 files name.
+The running times come from the SC6STEPS files of batch g10-steps (preregistration section 34); timing_table checks
+their |R| and Lost against the SC3 files of the same rule.
 """
 import ast
 import csv
@@ -54,9 +54,7 @@ RULE = ["necessary"]   # set by main from --closure
 CLOSURE_TOOLS = ("preregistered_analysis.py", "lower_bound_table.py", "reduced_optimum_table.py", "lost_optimum_table.py",
                  "cert_table.py", "levels_table.py", "dataset_sensitivity.py", "timing_table.py")
 # Every scenario whose methods or measures read S-plus, so that files() keeps the files of one rule.
-# The running time was measured under both rules, so SC6 belongs here too: without it the repetitions
-# and the spread would be read from the files of both rules at once.
-CLOSURE_SCENARIOS = ("SC3", "SC3LOST", "SC3CERT", "SC3OPT", "SC3PARETO", "SC6", "SC4", "SC4LOST")
+CLOSURE_SCENARIOS = ("SC3", "SC3LOST", "SC3CERT", "SC3OPT", "SC3PARETO", "SC6STEPS", "SC4", "SC4LOST")
 TOOLS = ROOT / "tools"
 INV = ROOT / "results-invariant"
 TIMED = ROOT / "results"
@@ -1429,94 +1427,65 @@ def datasets_table(nums):
 # ---------------------------------------------------------------- timing and platform
 
 def timing(nums, machine):
-    text = run_tool(["timing_table.py", "--machine=%s" % machine], "timing_table")
+    """The running times of batch g10-steps. Block main gives the timing table; the steps are those of CUT-HIDE."""
+    import timing_table as tt
     src = "timing_table.py --machine=%s" % machine
-    head = one(r"^SC6 files of \S+: (\d+) \(one mining row checked in (\d+)\); timed rows (\d+), joined with an SC3 row (\d+)",
-               text, src)
-    head = [int(x) for x in head]
-    if head[0] != head[1] or head[2] != head[3]:
-        raise Missing("timing_table header %s: files and mining rows, or timed and joined rows, differ" % head)
-    nums.put("sc6.n_cells", head[0], src)
-    nums.put("sc6.n_timed", head[2], src)
-    rows = []
-    for scope, size, body in re.findall(r"^== (distinct|repeated) scope, \|S\| = (\d+)\n   method[^\n]*\n((?:   .*\n)+)", text, re.M):
-        for line in body.splitlines():
-            m = re.match(r"^   (\S+?)(\*?)\s+(\d+)\s+([\d.]+)(?:\s+\(cells, not sets\))?\s*$", line)
-            if m:
-                rows.append({"scope": scope, "size": int(size), "method": m.group(1), "reads_frequent": m.group(2) == "*",
-                             "n": int(m.group(3)), "median_ms": float(m.group(4))})
-                continue
-            m = re.match(r"^   mine F_sigma\s+(\d+)\s+([\d.]+)\s+\(cells, not sets\)\s*$", line)
-            if m:
-                rows.append({"scope": scope, "size": int(size), "method": "mine F_sigma", "reads_frequent": False,
-                             "n": int(m.group(1)), "median_ms": float(m.group(2))})
-                continue
-            m = re.match(r"^   index: build median ([\d.]+) ms over \d+ sets; rebuild / incremental median ([\d.]+)", line)
-            if m:
-                rows.append({"scope": scope, "size": int(size), "method": "index", "build_ms": float(m.group(1)),
-                             "rebuild_over_incremental": float(m.group(2))})
-                continue
-            raise Missing("timing_table: line not understood: %r" % line)
-    blocks = {(r["scope"], r["size"]) for r in rows}
-    if len(blocks) != 4:
-        raise Missing("timing_table: %d blocks, expected 4" % len(blocks))
+    try:
+        data = tt.compute(ROOT, machine, RULE[0])
+    except tt.Broken as e:
+        raise Missing("timing_table: %s" % e)
+    main = data["blocks"]["main"]
+    if sorted(main["groups"]) != [(s, z) for s in ("distinct", "repeated") for z in (1, 10)]:
+        raise Missing("timing_table: blocks %s" % sorted(main["groups"]))
+    repeats = set(data["info"]["repeats"])
+    if len(repeats) != 1:
+        raise Missing("timing_table: the number of timed runs varies: %s" % sorted(repeats))
+    nums.put("time.n_cells", main["cells"], src)
+    nums.put("time.n_joined", data["info"]["joined"], src)
+    nums.put("time.repetitions", repeats.pop(), src)
+    nums.put("time.cv.median", main["cv_median"], src)
+    rows, step_rows = [], []
+    for (scope, size), g in sorted(main["groups"].items()):
+        for m in tt.METHODS:
+            if m in g["methods"]:
+                v = g["methods"][m]
+                rows.append({"scope": scope, "size": size, "method": m, "reads_frequent": m in tt.READS, "n": v["n"],
+                             "median_ms": v["ms"], "max_ms": v["ms_max"], "heap_sampled_mb": v["heap_low"]})
+        rows.append({"scope": scope, "size": size, "method": "mine F_sigma", "reads_frequent": False, "n": g["cells"],
+                     "median_ms": g["mine_ms"]})
+        for step, v in sorted(g["steps"].items(), key=lambda e: -e[1]["share"]):
+            step_rows.append({"scope": scope, "size": size, "step": step, "share": v["share"], "median_ms": v["ms"]})
     nums.table("timing", ["scope", "size", "method"], rows, src)
-    for key, pick in (("mine", lambda r: r["method"] == "mine F_sigma"), ("ours", lambda r: r["method"] == OURS),
-                      ("holm", lambda r: r["method"] in ("hha", "dbsh") + RIVALS)):
-        for size in (1, 10):
-            vals = [r["median_ms"] for r in rows if r["size"] == size and pick(r)]
-            nums.put("sc6.%s.ms.s%d.min" % (key, size), min(vals), src)
-            nums.put("sc6.%s.ms.s%d.max" % (key, size), max(vals), src)
-    # The conclusion compares CUT-HIDE with HHA as a ratio of the two medians of each block.
-    ratios = []
-    for (scope, size) in sorted(blocks):
-        b = {r["method"]: r for r in rows if (r["scope"], r["size"]) == (scope, size)}
-        ratios.append(b[OURS]["median_ms"] / b["hha"]["median_ms"])
-    nums.put("sc6.ratio.ours_hha.min", min(ratios), src)
-    nums.put("sc6.ratio.ours_hha.max", max(ratios), src)
-    # CUT-HIDE over each method that does not read F_sigma(D) (HHA, DBSH and the two stopping rivals), per size, over
-    # both scopes: the factor the text states for |S| = 1 and |S| = 10.
+    nums.table("timing_steps", ["scope", "size", "step"], step_rows, src)
+    at = {(r["scope"], r["size"], r["method"]): r for r in rows}
+    blocks = sorted(main["groups"])
+    # CUT-HIDE over each method that does not read F_sigma(D): the ratio of the two medians of the table, per size.
     for size in (1, 10):
-        fast = []
-        for (scope, sz) in sorted(blocks):
-            if sz != size:
-                continue
-            b = {r["method"]: r for r in rows if (r["scope"], r["size"]) == (scope, sz)}
-            fast += [b[OURS]["median_ms"] / b[m]["median_ms"] for m in ("hha", "dbsh") + RIVALS]
-        nums.put("sc6.ratio.fast.s%d.min" % size, min(fast), src)
-        nums.put("sc6.ratio.fast.s%d.max" % size, max(fast), src)
-    # How much longer the mining is than CUT-HIDE on one set, the smallest margin over the four blocks.
-    nums.put("sc6.mine_over_ours.min", min(
-        next(r for r in rows if (r["scope"], r["size"], r["method"]) == (sc, sz, "mine F_sigma"))["median_ms"] /
-        next(r for r in rows if (r["scope"], r["size"], r["method"]) == (sc, sz, OURS))["median_ms"]
-        for (sc, sz) in blocks), src)
-    index = [r for r in rows if r["method"] == "index"]
-    if len(index) != 4:
-        raise Missing("timing_table: %d index lines, expected 4" % len(index))
-    nums.put("sc6.index.build_ms.min", min(r["build_ms"] for r in index), src)
-    nums.put("sc6.index.build_ms.max", max(r["build_ms"] for r in index), src)
-    nums.put("sc6.index.ratio.min", min(r["rebuild_over_incremental"] for r in index), src)
-    nums.put("sc6.index.ratio.max", max(r["rebuild_over_incremental"] for r in index), src)
-    if min(r["rebuild_over_incremental"] for r in index) <= 1:
-        raise Missing("timing_table: the incremental update is not faster than a rebuild in some block")
-    for (scope, size) in blocks:
-        b = {r["method"]: r for r in rows if (r["scope"], r["size"]) == (scope, size)}
-        if not b["mine F_sigma"]["median_ms"] > b[OURS]["median_ms"]:
-            raise Missing("timing %s |S|=%d: mining is not longer than CUT-HIDE on one set" % (scope, size))
-    reps = Counter()
-    cv = []
-    for path in files(TIMED, "SC6", machine):
-        for r in rows_of(path):
-            reps[int(r["repetitions"])] += 1
-            if r.get("wall_ms_sd") and float(r["wall_ms_mean"]) > 0:
-                cv.append(float(r["wall_ms_sd"]) / float(r["wall_ms_mean"]))
-            if r["warmups"] != "1":
-                raise Missing("SC6 row with %s warm-up runs" % r["warmups"])
-    nums.put("sc6.repetitions.min", min(reps), "SC6 files of %s" % machine)
-    nums.put("sc6.repetitions.max", max(reps), "SC6 files of %s" % machine)
-    if len(cv) != sum(reps.values()):
-        raise Missing("SC6: %d rows carry a standard deviation, %d rows in all" % (len(cv), sum(reps.values())))
-    nums.put("sc6.cv.median", statistics.median(cv), "SC6 files of %s: wall_ms_sd / wall_ms_mean" % machine)
+        fast = [at[(s, z, OURS)]["median_ms"] / at[(s, z, m)]["median_ms"] for (s, z) in blocks if z == size
+                for m in ("hha", "dbsh")]
+        nums.put("time.ratio.fast.s%d.min" % size, min(fast), src)
+        nums.put("time.ratio.fast.s%d.max" % size, max(fast), src)
+    hha = [at[(s, z, OURS)]["median_ms"] / at[(s, z, "hha")]["median_ms"] for (s, z) in blocks]
+    nums.put("time.ratio.ours_hha.min", min(hha), src)
+    nums.put("time.ratio.ours_hha.max", max(hha), src)
+    margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
+    if margin <= 1:
+        raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")
+    nums.put("time.mine_over_ours.min", margin, src)
+    nums.put("time.ours.longest_ms", max(at[(s, z, OURS)]["max_ms"] for (s, z) in blocks), src)
+    # Steps: for one pattern the four steps the text names; for several patterns the greedy selection alone.
+    share = {(r["scope"], r["size"], r["step"]): r["share"] for r in step_rows}
+    named = ("allocate", "exact-curve", "lost-evaluation", "index")
+    four = []
+    for scope in ("distinct", "repeated"):
+        top = [r["step"] for r in step_rows if (r["scope"], r["size"]) == (scope, 1)][:4]
+        if set(top) != set(named):
+            raise Missing("timing: the four longest steps of CUT-HIDE (%s, one pattern) are %s" % (scope, top))
+        four.append(sum(share[(scope, 1, s)] for s in named))
+        for s in named:
+            nums.put("time.step.%s.%s" % (scope, s), share[(scope, 1, s)], src)
+    nums.put("time.step.four.min", min(four), src)
+    nums.put("time.step.greedy.min", min(share[(s, 10, "multi-pattern-greedy")] for s in ("distinct", "repeated")), src)
 
 
 MACHINE_KEYS = ("cpu", "logical_processors", "ram_bytes", "os", "java_vendor", "java_runtime_version", "hostname")
@@ -1556,7 +1525,7 @@ def platform(nums, machine):
     for k in MACHINE_KEYS:
         nums.put("platform.%s" % k, lock[k], src)
     heaps = Counter()
-    for tree, scenario in ((TIMED, "SC6"), (INV, "SC3")):
+    for tree, scenario in ((TIMED, "SC6STEPS"), (INV, "SC3")):
         for path in files(tree, scenario, machine):
             # The Pareto-front batch (methods=none) runs apart, without a time limit and with its own heap.
             kind = "SC3PARETO" if scenario == "SC3" and options_of(path).get("methods") == "none" else scenario
@@ -1565,10 +1534,10 @@ def platform(nums, machine):
                     if line.startswith("# heap_max_bytes "):
                         heaps[(kind, int(line.split()[2]))] += 1
                         break
-    sc6 = {h for (s, h) in heaps if s == "SC6"}
-    if len(sc6) != 1:
-        raise Missing("SC6 files run with %d heap sizes: %s" % (len(sc6), heaps))
-    nums.put("platform.heap_bytes.sc6", sc6.pop(), "heap_max_bytes of the SC6 files")
+    timed = {h for (s, h) in heaps if s == "SC6STEPS"}
+    if len(timed) != 1:
+        raise Missing("SC6STEPS files run with %d heap sizes: %s" % (len(timed), heaps))
+    nums.put("platform.heap_bytes.time", timed.pop(), "heap_max_bytes of the SC6STEPS files")
     # The Pareto fronts exist under the earlier rule only (see build); their heap is read with them.
     kinds = [("SC3", "platform.heap_bytes.sc3")]
     if RULE[0] == "subsequence":
@@ -1585,7 +1554,8 @@ def platform(nums, machine):
 
 # ---------------------------------------------------------------- main
 
-TIMING_PREFIXES = ("sc6.", "platform.")
+TIMING_PREFIXES = ("time.", "platform.")
+TIMING_TABLES = ("timing", "timing_steps")
 
 
 def build(machine, small_machine):
@@ -1914,15 +1884,16 @@ def git(*args):
 
 
 def write(nums, out_dir, machine, small_machine, argv):
+    changed = git("status", "--porcelain", "--", ".", ":(exclude)results-probe").splitlines()
     meta = {"command": "python tools/paper_numbers.py " + " ".join(argv), "commit": git("rev-parse", "HEAD"),
-            "tree": "clean" if not git("status", "--porcelain") else "MODIFIED (%d files)" % len(
-                git("status", "--porcelain").splitlines()),
+            # results-probe/ is left out: no number is read from it, and probes stay uncommitted there.
+            "tree": "MODIFIED (%d files)" % len(changed) if changed else "clean",
             "tool_sha256": sha12(__file__), "python": sys.version.split()[0], "machine": machine,
             "small_machine": small_machine, "closure": RULE[0]}
     inv = {"_meta": meta, "values": {k: v for k, v in sorted(nums.values.items()) if not k.startswith(TIMING_PREFIXES)},
-           "tables": {k: v for k, v in sorted(nums.tables.items()) if k != "timing"}}
+           "tables": {k: v for k, v in sorted(nums.tables.items()) if k not in TIMING_TABLES}}
     tim = {"_meta": meta, "values": {k: v for k, v in sorted(nums.values.items()) if k.startswith(TIMING_PREFIXES)},
-           "tables": {k: v for k, v in nums.tables.items() if k == "timing"}}
+           "tables": {k: v for k, v in nums.tables.items() if k in TIMING_TABLES}}
     paths = []
     for data, sub, name in ((inv, "results-invariant", "paper_numbers.json"), (tim, "results", "paper_numbers_timing.json")):
         target = (Path(out_dir) / sub) if out_dir else (ROOT / sub)

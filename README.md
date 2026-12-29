@@ -66,7 +66,7 @@ python3 tools/campaign.py run  --machine=NAME --batch=sc1
 
 then the batches `sc2`, `sc3-s1`, `sc3-s5`, `sc3-s10`, `sc3-s20`, `sc3-degenerate`, `sc3-refine`, `sc3lb`,
 `sc3opt`, `sc3-pareto`, and, with `--generation=2` (after `lock --generation=2`), `sc3lost`, `sc3-stop`,
-`sc3cert` and `sc6`. With `--generation=3` (after `lock --generation=3`), the `g3-` batches rerun the invariant
+`sc3cert`. With `--generation=3` (after `lock --generation=3`), the `g3-` batches rerun the invariant
 batches that read S-plus with its corrected definition (`config/preregistration.md`, section 21); the numbers of
 the paper come from them. A batch resumes where it stopped. `python3 tools/campaign.py plan` prints the cells
 of each batch; `tools/compare_invariant.py --machine=NAME` compares your invariant files with the
@@ -84,7 +84,7 @@ committed ones cell by cell.
 | Distance to the exact optimum on small instances | `SC3OPT` | `reduced_optimum_table.py` |
 | Exact optimum of Lost on small single-pattern instances | `SC3LOST` | `lost_optimum_table.py` |
 | Certified lower bound on the optimum Lost | `SC3CERT` | `cert_table.py` |
-| SC4, running time | `SC6` | `timing_table.py` |
+| Running time and its split by step | `SC6STEPS` | `timing_table.py` |
 | Sensitivity analysis with the dataset as the unit | `SC3` | `dataset_sensitivity.py` |
 
 Scenarios `SC4`, `SC5`, `SC7`, `SC8` and `SIGMA` of the runner are implemented but not reported in the
@@ -109,7 +109,7 @@ paper (`SIGMA` applies the sigma rule of `config/protocol.yaml`).
 | small instances (SC3LOST, SC3CERT) | windows of 15 events, 5 sequences with the pattern and 5 without | `Sc3LostOptimum` |
 | small instances (SC3OPT) | 8 and 16 sequences | `tools/campaign.py` |
 | tests | alpha 0.05, practical threshold 0.02 on Lost_rel, equivalence margins 0.02 (Lost_rel) and 0.01 (SupDist), at most 10% excluded instances | `config/preregistration.md` |
-| timing | one warm-up run, then 15, 10, 5 or 3 repetitions by duration | `config/protocol.yaml` rows 8 and 9 |
+| timing | one warm-up run, then 3 timed runs; the median is reported | `config/preregistration.md`, sections 24.5 and 34 |
 
 ## Result files
 

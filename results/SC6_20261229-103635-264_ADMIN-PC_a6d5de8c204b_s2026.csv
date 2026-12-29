@@ -1,0 +1,52 @@
+# run 20261229-103635-264_ADMIN-PC_a6d5de8c204b_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind TIMED
+# scenario SC6
+# options {machine=ADMIN-PC, dataset=datasets/fifa.txt, format=SPMF, sigma=3000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, warmups=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# sets: the first set drawn in each stratum (3 of 3)
+# closure necessary
+dataset,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,method_key,method,reads_frequent,mask_count,lost,wall_ms_mean,wall_ms_sd,cpu_ms_mean,repetitions,warmups,note,status
+datasets/fifa.txt,"[0,1]",3000,repeated,1,,,mine-frequent,F_sigma(D) with l_max = 4: 54 patterns,false,,,77817.584,138.517,77509.375,5,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,630,0,357.092,7.811,353.125,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,630,0,2218.165,17.588,2207.813,10,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,630,0,2219.495,10.610,2198.438,10,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,hha,HHA,false,954,0,39.310,1.057,39.583,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,dbsh,DBSH,false,1692,0,37.378,3.733,37.500,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,sbsh-r1,SBSH-r1,true,1691,0,42.012,3.007,42.708,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,sbsh-rmax,SBSH-r4,true,1691,0,38.268,0.950,38.542,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,occurrence,occurrence-count-heuristic,false,935,0,21.556,0.521,21.875,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,hha-stop,HHA-stop,false,949,0,55.404,2.068,55.208,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,index-build,NettreeCutIndex,false,,,32.138,1.093,32.292,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,index-incremental,maskPosition after each mask,false,630,,4.269,0.272,4.167,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17, 17]]",p30,index-rebuild,rebuild after each mask,false,630,,12.324,0.277,12.500,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,917,0,165.890,3.218,164.583,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,917,0,1016.166,8.152,1007.813,10,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,917,0,1031.058,11.335,1021.875,10,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,hha,HHA,false,1220,0,33.846,1.678,33.333,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,dbsh,DBSH,false,1949,0,28.704,0.401,29.167,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,sbsh-r1,SBSH-r1,true,1915,0,31.054,0.657,30.208,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,sbsh-rmax,SBSH-r3,true,1915,0,31.272,0.614,31.250,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,occurrence,occurrence-count-heuristic,false,1156,0,17.982,0.376,17.708,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,hha-stop,HHA-stop,false,1202,0,44.638,0.762,44.792,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,index-build,NettreeCutIndex,false,,,28.410,0.547,27.083,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,index-incremental,maskPosition after each mask,false,917,,3.806,0.313,4.167,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17, 17]]",p70,index-rebuild,rebuild after each mask,false,917,,12.459,0.293,12.500,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,1512,0,125.192,3.402,125.000,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,1512,0,764.829,6.728,757.292,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,1512,0,780.548,8.689,776.042,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,hha,HHA,false,1697,0,27.403,0.891,27.083,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,dbsh,DBSH,false,2349,0,25.318,0.595,25.000,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,sbsh-r1,SBSH-r1,true,2327,0,26.592,0.772,25.000,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,sbsh-rmax,SBSH-r2,true,2327,0,26.607,0.629,26.042,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,occurrence,occurrence-count-heuristic,false,1620,0,15.520,0.320,15.625,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,hha-stop,HHA-stop,false,1685,0,38.127,0.745,37.500,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,index-build,NettreeCutIndex,false,,,25.639,0.410,25.000,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,index-incremental,maskPosition after each mask,false,1512,,3.517,0.047,4.167,15,1,,
+datasets/fifa.txt,"[0,1]",3000,repeated,1,"[[17, 17]]",p90,index-rebuild,rebuild after each mask,false,1512,,12.817,0.385,13.542,15,1,,

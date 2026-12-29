@@ -1,0 +1,39 @@
+# cell SC6STEPS dna_mt745584 [0,1] sigma=4000 repeated S=1 steps-passes closure=necessary weights=holders
+# machine ADMIN-PC
+# exit 0 after 16 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = effef0a51cb2
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6STEPS running time per step of each method and its peak heap, one set per stratum
+# run 20261207-001927-755_ADMIN-PC_effef0a51cb2_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, repeated-item pool 2 candidates, 2 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 0 -> 0, p50: 1 -> 1, p70: 0 -> 0, p90: 1 -> 1
+mining F_sigma(D): 6 patterns, 83.8 ms
+p50 cut-hide                           51.1 ms  peak heap 22.4 MB (sampled) 30.4 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p50 cut-hide-rw                       229.3 ms  peak heap 255.2 MB (sampled) 259.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights]
+p50 cut-hide-rw-ls@passes5            227.2 ms  peak heap 259.2 MB (sampled) 267.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p50 cut-hide-rw-ls@passes10           218.9 ms  peak heap 259.3 MB (sampled) 267.3 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p50 cut-hide-rw-ls@passes25           218.3 ms  peak heap 267.2 MB (sampled) 267.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p50 cut-hide-rw-ls                    228.9 ms  peak heap 267.3 MB (sampled) 267.3 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p50 hha                                14.0 ms  peak heap 2.1 MB (sampled) 10.1 MB (pools)  steps []
+p50 dbsh                               15.0 ms  peak heap 2.4 MB (sampled) 10.4 MB (pools)  steps []
+p50 sbsh-r1                            19.6 ms  peak heap 6.4 MB (sampled) 10.4 MB (pools)  steps []
+p50 sbsh-rmax                          19.2 ms  peak heap 2.4 MB (sampled) 10.4 MB (pools)  steps []
+p90 cut-hide                           52.7 ms  peak heap 22.5 MB (sampled) 34.5 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 cut-hide-rw                       309.2 ms  peak heap 294.4 MB (sampled) 307.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights]
+p90 cut-hide-rw-ls@passes5            317.4 ms  peak heap 298.4 MB (sampled) 307.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 cut-hide-rw-ls@passes10           318.1 ms  peak heap 298.4 MB (sampled) 307.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 cut-hide-rw-ls@passes25           321.8 ms  peak heap 302.3 MB (sampled) 307.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 cut-hide-rw-ls                    316.2 ms  peak heap 294.4 MB (sampled) 307.2 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 hha                                15.2 ms  peak heap 6.2 MB (sampled) 14.2 MB (pools)  steps []
+p90 dbsh                               13.4 ms  peak heap 2.5 MB (sampled) 10.5 MB (pools)  steps []
+p90 sbsh-r1                            18.1 ms  peak heap 14.5 MB (sampled) 14.5 MB (pools)  steps []
+p90 sbsh-rmax                          17.9 ms  peak heap 2.5 MB (sampled) 14.5 MB (pools)  steps []
+done in 14.1 s

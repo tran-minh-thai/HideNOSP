@@ -1,0 +1,52 @@
+# run 20261229-103522-215_ADMIN-PC_6ba87273c308_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind TIMED
+# scenario SC6
+# options {machine=ADMIN-PC, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, warmups=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# sets: the first set drawn in each stratum (3 of 3)
+# closure necessary
+dataset,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,method_key,method,reads_frequent,mask_count,lost,wall_ms_mean,wall_ms_sd,cpu_ms_mean,repetitions,warmups,note,status
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,,,mine-frequent,F_sigma(D) with l_max = 4: 16 patterns,false,,,230.126,29.988,226.042,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,83,0,79.846,19.863,80.208,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,83,0,272.729,3.405,272.917,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,83,0,275.973,4.620,276.042,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,hha,HHA,false,200,0,14.877,0.813,14.583,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,dbsh,DBSH,false,249,0,12.905,0.631,12.500,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,sbsh-r1,SBSH-r1,true,249,0,47.468,1.582,47.917,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,sbsh-rmax,SBSH-r3,true,249,0,44.411,1.195,44.792,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,occurrence,occurrence-count-heuristic,false,161,0,5.277,0.108,5.208,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,hha-stop,HHA-stop,false,199,0,18.445,0.549,16.667,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,index-build,NettreeCutIndex,false,,,4.657,0.145,5.208,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,index-incremental,maskPosition after each mask,false,83,,0.699,0.021,1.042,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4, 4]]",p30,index-rebuild,rebuild after each mask,false,83,,0.862,0.027,0.000,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,1064,0,89.576,1.938,88.542,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,1064,0,481.184,3.841,476.042,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,1064,0,486.959,6.364,485.417,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,hha,HHA,false,1616,3,13.064,0.326,12.500,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,dbsh,DBSH,false,2129,3,10.484,0.227,10.417,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,sbsh-r1,SBSH-r1,true,2128,3,51.428,1.418,51.042,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,sbsh-rmax,SBSH-r2,true,2128,3,50.355,0.689,50.000,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,occurrence,occurrence-count-heuristic,false,1562,1,7.387,0.628,7.292,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,hha-stop,HHA-stop,false,1613,3,16.213,0.468,15.625,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,index-build,NettreeCutIndex,false,,,3.590,0.147,3.125,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,index-incremental,maskPosition after each mask,false,1064,,3.844,0.027,3.125,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[1, 1]]",p70,index-rebuild,rebuild after each mask,false,1064,,7.398,0.263,7.292,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,1321,0,108.266,3.448,108.333,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,1321,0,569.813,5.365,566.667,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,1321,0,576.255,10.208,571.875,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,hha,HHA,false,1937,2,14.257,0.261,13.542,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,dbsh,DBSH,false,2615,3,11.418,0.382,10.417,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,sbsh-r1,SBSH-r1,true,2614,3,49.853,1.337,50.000,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,sbsh-rmax,SBSH-r2,true,2614,3,48.334,0.758,47.917,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,occurrence,occurrence-count-heuristic,false,1878,2,8.221,0.033,8.333,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,hha-stop,HHA-stop,false,1937,2,17.337,0.282,16.667,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,index-build,NettreeCutIndex,false,,,3.625,0.185,4.167,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,index-incremental,maskPosition after each mask,false,1321,,4.237,0.156,4.167,15,1,,
+datasets/dna_mt745584.txt,"[0,1]",2500,repeated,1,"[[4, 4]]",p90,index-rebuild,rebuild after each mask,false,1321,,8.959,0.248,9.375,15,1,,

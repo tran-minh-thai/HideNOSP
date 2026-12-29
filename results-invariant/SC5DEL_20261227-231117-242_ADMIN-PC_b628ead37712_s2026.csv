@@ -1,0 +1,44 @@
+# run 20261227-231117-242_ADMIN-PC_b628ead37712_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=ADMIN-PC, dataset=datasets/protein_sdb4.txt, format=SPMF, sigma=900, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 5 candidates, 5 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 1 -> 1, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,cut-hide,46,0.000000,0,1.000000,0,0,63,63,62,0.000294,0.000262,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,cut-hide-rw-ls,46,0.000000,0,1.000000,0,0,63,63,62,0.000294,0.000262,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,hha,92,0.000000,0,0.000000,0,0,63,62,62,0.000978,0.000690,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,dbsh,92,0.000000,0,0.000000,0,0,63,62,62,0.000997,0.000703,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,sbsh-r1,92,0.000000,0,0.000000,0,0,63,62,62,0.000882,0.000652,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 17]]",p10,sbsh-rmax,92,0.000000,0,0.000000,0,0,63,62,62,0.000882,0.000652,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,cut-hide,52,0.000000,0,1.000000,0,0,63,63,62,0.000358,0.000300,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,cut-hide-rw-ls,52,0.000000,0,1.000000,0,0,63,63,62,0.000358,0.000300,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,hha,103,0.000000,0,0.000000,0,0,63,62,62,0.001125,0.000805,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,dbsh,104,0.000000,0,0.000000,0,0,63,62,62,0.001285,0.000914,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,sbsh-r1,103,0.000000,0,0.000000,0,0,63,62,62,0.001170,0.000895,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 2]]",p30,sbsh-rmax,103,0.000000,0,0.000000,0,0,63,62,62,0.001170,0.000895,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,cut-hide,159,0.000000,0,1.000000,0,0,63,63,62,0.001395,0.001024,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,cut-hide-rw-ls,159,0.000000,0,1.000000,0,0,63,63,62,0.001395,0.001024,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,hha,251,0.000000,2,1.000000,2,1,63,62,62,0.003474,0.002348,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,dbsh,258,0.000000,2,0.000000,2,0,63,60,62,0.003602,0.002559,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,sbsh-r1,258,0.000000,2,0.000000,1,0,63,61,62,0.003410,0.002489,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 9]]",p50,sbsh-rmax,258,0.000000,2,0.000000,1,0,63,61,62,0.003410,0.002489,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,cut-hide,149,0.000000,1,1.000000,0,0,63,63,62,0.001222,0.000915,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,cut-hide-rw-ls,149,0.000000,1,1.000000,0,0,63,63,62,0.001222,0.000915,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,hha,262,0.000000,1,1.000000,1,0,63,62,62,0.003199,0.002425,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,dbsh,269,0.000000,1,0.000000,1,0,63,61,62,0.003589,0.002719,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,sbsh-r1,269,0.000000,1,0.000000,1,0,63,61,62,0.003385,0.002546,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 5]]",p70,sbsh-rmax,269,0.000000,1,0.000000,1,0,63,61,62,0.003385,0.002546,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,cut-hide,718,0.000000,0,1.000000,0,1,63,64,62,0.006170,0.004448,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,cut-hide-rw-ls,718,0.000000,0,1.000000,0,1,63,64,62,0.006170,0.004448,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,hha,890,0.000000,2,1.000000,0,1,63,64,62,0.010670,0.007128,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,dbsh,990,0.000000,2,0.000000,0,0,63,62,62,0.012534,0.008651,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,sbsh-r1,988,0.000000,2,0.000000,0,0,63,62,62,0.012302,0.008504,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 0]]",p90,sbsh-rmax,988,0.000000,2,0.000000,0,0,63,62,62,0.012302,0.008504,

@@ -1,0 +1,64 @@
+# run 20261229-110921-966_ADMIN-PC_354381c32137_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind TIMED
+# scenario SC6
+# options {machine=ADMIN-PC, dataset=datasets/bible.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, warmups=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# sets: the first set drawn in each stratum (4 of 4)
+# closure necessary
+dataset,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,method_key,method,reads_frequent,mask_count,lost,wall_ms_mean,wall_ms_sd,cpu_ms_mean,repetitions,warmups,note,status
+datasets/bible.txt,"[0,1]",2000,repeated,1,,,mine-frequent,F_sigma(D) with l_max = 4: 78 patterns,false,,,298519.552,288.080,297583.333,3,1,three repetitions: a single run exceeds two minutes,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,4,0,151.300,17.111,150.000,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,4,0,868.658,8.543,857.292,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,4,0,893.546,9.231,878.125,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,hha,HHA,false,8,0,58.696,1.064,58.333,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,dbsh,DBSH,false,8,0,61.323,4.550,61.458,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,sbsh-r1,SBSH-r1,true,8,0,93.858,2.927,88.542,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,sbsh-rmax,SBSH-r3,true,8,0,92.618,1.575,91.667,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,occurrence,occurrence-count-heuristic,false,8,0,26.493,0.503,26.042,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,hha-stop,HHA-stop,false,8,0,84.247,2.147,83.333,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,index-build,NettreeCutIndex,false,,,52.456,0.883,52.083,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,index-incremental,maskPosition after each mask,false,4,,0.012,0.001,0.000,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 31, 10]]",p30,index-rebuild,rebuild after each mask,false,4,,0.010,0.002,0.000,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,844,0,137.342,4.009,136.458,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,844,0,849.008,7.669,836.458,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,844,0,872.325,9.097,857.292,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,hha,HHA,false,844,0,53.022,2.279,53.125,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,dbsh,DBSH,false,844,0,57.514,3.759,57.292,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,sbsh-r1,SBSH-r1,true,844,0,100.647,1.773,101.042,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,sbsh-rmax,SBSH-r2,true,844,0,101.604,2.993,101.042,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,occurrence,occurrence-count-heuristic,false,844,0,23.358,0.526,22.917,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,hha-stop,HHA-stop,false,844,0,72.480,2.006,70.833,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,index-build,NettreeCutIndex,false,,,35.494,1.018,34.375,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,index-incremental,maskPosition after each mask,false,844,,1.578,0.018,1.042,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[356, 356]]",p50,index-rebuild,rebuild after each mask,false,844,,1.401,0.022,2.083,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,964,0,197.378,2.239,195.833,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,964,0,1240.985,8.770,1203.125,10,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,964,0,1264.821,7.396,1245.313,10,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,hha,HHA,false,1311,0,69.143,0.929,68.750,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,dbsh,DBSH,false,1312,0,72.555,5.442,71.875,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,sbsh-r1,SBSH-r1,true,1311,0,131.122,2.002,129.167,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,sbsh-rmax,SBSH-r3,true,1311,0,130.651,3.638,128.125,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,occurrence,occurrence-count-heuristic,false,1191,0,32.719,0.714,32.292,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,hha-stop,HHA-stop,false,1311,0,96.371,1.452,95.833,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,index-build,NettreeCutIndex,false,,,52.636,0.857,52.083,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,index-incremental,maskPosition after each mask,false,964,,3.230,0.038,3.125,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[46, 10, 46]]",p70,index-rebuild,rebuild after each mask,false,964,,3.281,0.137,3.125,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,cut-hide,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase]",true,5395,1,571.304,6.655,566.667,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,cut-hide-rw,CUT-HIDE adaptive weight (6 iterations),true,5395,0,3730.743,33.655,3656.250,10,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,cut-hide-rw-ls,"CUT-HIDE adaptive weight (6 iterations) + local search (50 passes, 30 receivers)",true,5395,0,3757.796,17.248,3668.750,10,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,hha,HHA,false,5746,4,97.959,1.104,96.875,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,dbsh,DBSH,false,5975,2,97.710,2.621,95.833,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,sbsh-r1,SBSH-r1,true,5975,2,249.244,5.086,248.958,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,sbsh-rmax,SBSH-r3,true,5975,2,246.644,2.400,246.875,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,occurrence,occurrence-count-heuristic,false,5467,4,50.487,1.594,50.000,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,hha-stop,HHA-stop,false,5746,4,131.181,3.405,131.250,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,index-build,NettreeCutIndex,false,,,61.387,3.635,60.417,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,index-incremental,maskPosition after each mask,false,5395,,15.253,0.842,14.583,15,1,,
+datasets/bible.txt,"[0,1]",2000,repeated,1,"[[10, 46, 10]]",p90,index-rebuild,rebuild after each mask,false,5395,,15.510,0.769,15.625,15,1,,

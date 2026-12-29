@@ -1,0 +1,26 @@
+# run 20261227-195203-512_ADMIN-PC_80c8a42cce2a_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=ADMIN-PC, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=4000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 2 candidates, 2 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 0 -> 0, p50: 1 -> 1, p70: 0 -> 0, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,cut-hide,314,0.000000,0,1.000000,0,0,6,6,5,0.008978,0.008292,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,cut-hide-rw-ls,314,0.000000,0,1.000000,0,0,6,6,5,0.008978,0.008292,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,hha,494,0.000000,0,1.000000,0,0,6,6,5,0.014125,0.012438,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,dbsh,631,0.000000,0,0.000000,0,0,6,5,5,0.018042,0.016012,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,sbsh-r1,628,0.000000,0,0.000000,0,0,6,5,5,0.017957,0.015955,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,sbsh-rmax,628,0.000000,0,0.000000,0,0,6,5,5,0.017957,0.015955,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,cut-hide,557,0.000000,0,1.000000,0,0,6,6,5,0.016151,0.014933,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,cut-hide-rw-ls,557,0.000000,0,1.000000,0,0,6,6,5,0.016151,0.014933,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,hha,860,0.000000,0,1.000000,0,0,6,6,5,0.024937,0.022588,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,dbsh,1117,0.000000,0,0.000000,0,0,6,5,5,0.032389,0.029199,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,sbsh-r1,1114,0.000000,0,0.000000,0,0,6,5,5,0.032302,0.029112,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,sbsh-rmax,1114,0.000000,0,0.000000,0,0,6,5,5,0.032302,0.029112,

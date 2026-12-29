@@ -1,0 +1,38 @@
+# run 20261227-225054-225_ADMIN-PC_9e95d6e92847_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=ADMIN-PC, dataset=datasets/leviathan.txt, format=SPMF, sigma=500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide,cut-hide-rw-ls,hha,dbsh,sbsh-r1,sbsh-rmax, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,cut-hide,561,0.000000,0,1.000000,0,0,73,73,72,0.010157,0.009724,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,cut-hide-rw-ls,561,0.000000,0,1.000000,0,0,73,73,72,0.010157,0.009724,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,hha,596,0.000000,0,0.000000,0,0,73,72,72,0.012116,0.012116,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,dbsh,596,0.000000,0,0.000000,0,1,73,73,72,0.013831,0.013831,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,sbsh-r1,596,0.000000,0,0.000000,0,1,73,73,72,0.013713,0.013713,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,sbsh-rmax,596,0.000000,0,0.000000,0,1,73,73,72,0.013713,0.013713,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,cut-hide,292,0.000000,0,1.000000,0,0,73,73,72,0.010444,0.006900,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,cut-hide-rw-ls,292,0.000000,0,1.000000,0,0,73,73,72,0.010444,0.006900,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,hha,446,0.000000,0,1.000000,0,0,73,73,72,0.013335,0.010539,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,dbsh,782,0.000000,0,0.000000,0,0,73,72,72,0.018478,0.018478,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,sbsh-r1,742,0.000000,0,0.000000,0,0,73,72,72,0.017533,0.017533,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,sbsh-rmax,742,0.000000,0,0.000000,0,0,73,72,72,0.017533,0.017533,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,cut-hide,1399,0.000000,0,1.000000,0,0,73,73,71,0.025031,0.022484,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,cut-hide-rw-ls,1399,0.000000,0,1.000000,0,0,73,73,71,0.025031,0.022484,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,hha,1728,0.000000,0,1.000000,0,0,73,73,71,0.028993,0.027772,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,dbsh,2028,0.000000,0,0.000000,0,0,73,71,71,0.032593,0.032593,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,sbsh-r1,2019,0.000000,0,0.000000,0,0,73,71,71,0.032448,0.032448,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,sbsh-rmax,2019,0.000000,0,0.000000,0,0,73,71,71,0.032448,0.032448,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,cut-hide,2858,0.000000,0,1.000000,0,0,73,72,70,0.023690,0.023690,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,cut-hide-rw-ls,2858,0.000000,0,1.000000,0,0,73,72,70,0.023690,0.023690,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,hha,3043,0.000000,0,1.000000,0,0,73,73,70,0.025223,0.025223,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,dbsh,3334,0.000000,0,0.000000,0,0,73,70,70,0.027635,0.027627,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,sbsh-r1,3301,0.000000,0,0.000000,0,0,73,70,70,0.027361,0.027353,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,sbsh-rmax,3301,0.000000,0,0.000000,0,0,73,70,70,0.027361,0.027353,

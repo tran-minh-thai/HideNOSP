@@ -43,7 +43,10 @@ import java.util.Map;
  * the candidates of the adaptive stage), {@code local-search} (stage iii), {@code multi-pattern-greedy} (the rule for
  * several patterns), {@code per-sequence-minimum} (under HIDE-SEQ with r = 1 and several patterns: listing the
  * occurrences of a sequence and searching its set of masks of least size; the greedy rule run beside a search that
- * stopped at its limit stays in {@code multi-pattern-greedy}), {@code verify} (the support check on the output). {@code other} is the time of the run outside
+ * stopped at its limit stays in {@code multi-pattern-greedy}), {@code band-index} (under HIDE-SEQ with several
+ * patterns: the band patterns added to the index of a sequence that needs a mask; {@code index} is then the filter
+ * and the sensitive patterns, {@code weights} the position weights read off the index), {@code verify} (the support
+ * check on the output). {@code other} is the time of the run outside
  * every named step, building the method included. A baseline has no named step: its whole time is {@code other}.
  *
  * <p>Peak heap: before each instrumented run a full collection is requested and the heap in use is read

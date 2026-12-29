@@ -225,7 +225,11 @@ public final class CutHide implements HidingMethod {
         if (config.verifyPostcondition()) {
             PhaseClock.enter("verify");
             try {
-                verify(problem, result);
+                if (problem.sensitive().size() > 1 && !problem.isDatabaseMode()) {
+                    verifySequences(problem, result);
+                } else {
+                    verify(problem, result);
+                }
             } finally {
                 PhaseClock.exit();
             }
@@ -896,20 +900,33 @@ public final class CutHide implements HidingMethod {
         boolean minimum = config.minimumPerSequence() && problem.threshold() == 1;
         for (int s = 0; s < problem.database().size(); s++) {
             EventSequence sequence = problem.database().get(s);
-            double[][] factorOut = new double[1][];
-            NettreeCutIndex index = buildIndex(problem, sequence, factorOut);
+            // The sensitive patterns alone decide whether the sequence needs a mask; the band patterns, which only
+            // weigh the positions, are indexed for the sequences that do. A sequence in which no sensitive pattern is
+            // even a subsequence has no occurrence under any gap constraint and is passed without an index.
+            if (!someSensitiveSubsequence(problem, sequence)) {
+                continue;
+            }
+            NettreeCutIndex index = sensitiveIndex(problem, sequence);
             if (!needsMask(index, problem)) {
                 continue;
             }
+            double[] factor = addBand(problem, sequence, index);
             int[] searched = null;
             if (minimum) {
                 // With r = 1 no occurrence may remain: the sequence gets a hitting set of its occurrences of least
                 // size and then of least weight, the weight being that of the unmasked sequence.
+                double[] weights;
+                PhaseClock.enter("weights");
+                try {
+                    weights = indexWeights(index, factor);
+                } finally {
+                    PhaseClock.exit();
+                }
                 OccurrenceHittingSet.Solution solution;
                 PhaseClock.enter("per-sequence-minimum");
                 try {
-                    solution = OccurrenceHittingSet.solve(sequence, problem.sensitive(), problem.gap(),
-                            indexWeights(index, factorOut[0]), perSequenceNodes, perSequenceOccurrences);
+                    solution = OccurrenceHittingSet.solve(sequence, problem.sensitive(), problem.gap(), weights,
+                            perSequenceNodes, perSequenceOccurrences);
                 } finally {
                     PhaseClock.exit();
                 }
@@ -927,7 +944,7 @@ public final class CutHide implements HidingMethod {
             // The greedy rule: alone when the minimum is not asked for or the sequence has too many occurrences to
             // list, and beside a search that stopped early, where the smaller of the two sets is kept (the searched
             // one on a tie), so no sequence gets more masks than the greedy rule gives it.
-            List<Integer> greedy = greedyPerSequence(problem, sequence, index, factorOut[0], s);
+            List<Integer> greedy = greedyPerSequence(problem, sequence, index, factor, s);
             if (searched != null && searched.length <= greedy.size()) {
                 for (int position : searched) {
                     result.mask(s, position);
@@ -1038,25 +1055,86 @@ public final class CutHide implements HidingMethod {
     }
 
     /**
-     * The index of one sequence over the sensitive patterns and the band patterns of {@link #bandToIndex};
-     * {@code factorOut[0]} gets the factor of every pattern of the index, zero for the sensitive ones. A
-     * band pattern left out keeps no vital position on a position a mask may take, and masks only remove
-     * nodes, so it stays without one as the masks accumulate.
+     * True when some sensitive pattern is a subsequence of the sequence with the gaps ignored: a condition every
+     * occurrence under a gap constraint meets, checked in one pass per pattern without building anything.
      */
-    private NettreeCutIndex buildIndex(HideProblem problem, EventSequence sequence, double[][] factorOut) {
+    private static boolean someSensitiveSubsequence(HideProblem problem, EventSequence sequence) {
+        PhaseClock.enter("index");
+        try {
+            for (Pattern p : problem.sensitive()) {
+                if (isSubsequence(p, sequence)) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            PhaseClock.exit();
+        }
+    }
+
+    /** True when the pattern is a subsequence of the unmasked events of the sequence, the gaps ignored. */
+    public static boolean isSubsequence(Pattern p, EventSequence sequence) {
+        int matched = 0;
+        int m = p.length();
+        for (int i = 0, n = sequence.length(); i < n && matched < m; i++) {
+            int item = sequence.at(i);
+            if (item != EventSequence.MASK && item == p.at(matched)) {
+                matched++;
+            }
+        }
+        return matched == m;
+    }
+
+    /**
+     * The check of the output under HIDE-SEQ with several patterns: as {@link #verify}, with the support computed
+     * only where the pattern is still a subsequence of the masked sequence; elsewhere it is zero.
+     */
+    private void verifySequences(HideProblem problem, Sanitization result) {
+        var sanitized = problem.database().mask(result.masked());
+        for (Pattern p : problem.sensitive()) {
+            for (int s = 0; s < sanitized.size(); s++) {
+                if (!isSubsequence(p, sanitized.get(s))) {
+                    continue;
+                }
+                int support = SupportNO.of(p, sanitized.get(s), problem.gap());
+                if (support >= problem.threshold()) {
+                    throw new IllegalStateException("post-condition failed for " + p
+                            + " in sequence " + s + ": sup_NO = " + support
+                            + " >= r = " + problem.threshold());
+                }
+            }
+        }
+    }
+
+    /** The index of one sequence over the sensitive patterns, in their order. */
+    private NettreeCutIndex sensitiveIndex(HideProblem problem, EventSequence sequence) {
         PhaseClock.enter("index");
         try {
             NettreeCutIndex index = new NettreeCutIndex(sequence, problem.gap());
             for (Pattern p : problem.sensitive()) {
                 index.add(p, true);
             }
+            return index;
+        } finally {
+            PhaseClock.exit();
+        }
+    }
+
+    /**
+     * Adds the band patterns of {@link #bandToIndex} to an index that holds the sensitive patterns, and returns the
+     * factor of every pattern of the index, zero for the sensitive ones. A band pattern left out keeps no vital
+     * position on a position a mask may take, and masks only remove nodes, so it stays without one as the masks
+     * accumulate.
+     */
+    private double[] addBand(HideProblem problem, EventSequence sequence, NettreeCutIndex index) {
+        PhaseClock.enter("band-index");
+        try {
             int[] band = bandToIndex(problem, sequence);
             double[] factor = new double[problem.sensitive().size() + band.length];
             for (int k : band) {
                 factor[index.add(nearThreshold.get(k), false)] = nearThresholdFactor[k];
             }
-            factorOut[0] = factor;
-            return index;
+            return factor;
         } finally {
             PhaseClock.exit();
         }

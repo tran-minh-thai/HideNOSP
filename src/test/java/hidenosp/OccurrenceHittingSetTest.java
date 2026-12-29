@@ -255,6 +255,163 @@ class OccurrenceHittingSetTest {
     }
 
     @Test
+    @DisplayName("the subsequence filter: true exactly when the pattern occurs under the unbounded gap, so never false "
+            + "where it occurs under a gap constraint")
+    void subsequenceFilter() {
+        Random random = new Random(20261231L);
+        int occurring = 0;
+        int subsequenceOnly = 0;
+        int neither = 0;
+        int masked = 0;
+        for (int trial = 0; trial < 4000; trial++) {
+            Instance instance = Instance.random(random, 14);
+            EventSequence sequence = instance.sequence();
+            if (random.nextBoolean()) {
+                Set<Integer> positions = new TreeSet<>();
+                for (int i = 0; i < sequence.length(); i++) {
+                    if (random.nextInt(4) == 0) {
+                        positions.add(i);
+                    }
+                }
+                sequence = sequence.mask(positions);
+                masked++;
+            }
+            for (Pattern p : instance.patterns()) {
+                boolean filter = CutHide.isSubsequence(p, sequence);
+                String where = p + " in " + sequence + " gap " + instance.gap();
+                assertEquals(SupportNO.of(p, sequence, GapConstraint.unbounded(0)) > 0, filter, where);
+                boolean occurs = SupportNO.of(p, sequence, instance.gap()) > 0;
+                assertTrue(filter || !occurs, where);
+                if (occurs) {
+                    occurring++;
+                } else if (filter) {
+                    subsequenceOnly++;
+                } else {
+                    neither++;
+                }
+            }
+        }
+        assertTrue(occurring > 500 && subsequenceOnly > 200 && neither > 500 && masked > 1000,
+                occurring + " occurring, " + subsequenceOnly + " subsequence only, " + neither + " neither, " + masked + " masked");
+        System.out.println("subsequence filter: " + occurring + " patterns occurring under their gap, " + subsequenceOnly
+                + " subsequences without an occurrence, " + neither + " not a subsequence; " + masked + " sequences with masks");
+    }
+
+    @Test
+    @DisplayName("CUT-HIDE under HIDE-SEQ with r = 1 and a band: among the sets of least size, one of least weight, the "
+            + "weights recomputed from their definition")
+    void bandWeightsDecideAmongMinimumSets() {
+        Random random = new Random(20270101L);
+        int instances = 0;
+        int sequences = 0;
+        int decided = 0;
+        for (int trial = 0; trial < 6000 && instances < 300; trial++) {
+            int alphabet = 3 + random.nextInt(2);
+            List<EventSequence> list = new ArrayList<>();
+            int count = 2 + random.nextInt(3);
+            for (int s = 0; s < count; s++) {
+                int[] events = new int[5 + random.nextInt(6)];
+                for (int i = 0; i < events.length; i++) {
+                    events[i] = random.nextInt(alphabet);
+                }
+                list.add(new EventSequence(s, events));
+            }
+            SequenceDatabase db = new SequenceDatabase(list);
+            GapConstraint gap = GapConstraint.of(0, 1 + random.nextInt(3));
+            List<Pattern> sensitive = new ArrayList<>();
+            List<Pattern> band = new ArrayList<>();
+            for (int k = 0; k < 7; k++) {
+                int[] items = new int[2 + random.nextInt(2)];
+                for (int j = 0; j < items.length; j++) {
+                    items[j] = random.nextInt(alphabet);
+                }
+                Pattern p = new Pattern(items);
+                if (sensitive.contains(p) || band.contains(p) || SupportNO.of(p, db, gap) == 0) {
+                    continue;
+                }
+                if (sensitive.size() < 2 || (k < 3 && sensitive.size() < 3)) {
+                    sensitive.add(p);
+                } else {
+                    band.add(p);
+                }
+            }
+            if (sensitive.size() < 2 || band.isEmpty()) {
+                continue;
+            }
+            instances++;
+            double[] factor = new double[band.size()];
+            for (int j = 0; j < factor.length; j++) {
+                factor[j] = (1 + random.nextInt(4)) / 4.0;
+            }
+            String where = sensitive + " band " + band + " in " + list + " gap " + gap;
+            HideProblem problem = new HideProblem(db, sensitive, gap, HideProblem.Mode.HIDE_SEQ, 1, 0.5, 3, 2);
+            Sanitization out = CutHide.forBand(CutHideConfig.standard(), band, factor).run(problem);
+            for (int s = 0; s < db.size(); s++) {
+                EventSequence sequence = db.get(s);
+                int n = sequence.length();
+                // The weight of a position, from the definition: the factors of the band patterns whose support in
+                // the sequence falls when that position alone is masked.
+                double[] w = new double[n];
+                for (int j = 0; j < band.size(); j++) {
+                    int before = SupportNO.of(band.get(j), sequence, gap);
+                    for (int i = 0; i < n; i++) {
+                        if (SupportNO.of(band.get(j), sequence.mask(i), gap) < before) {
+                            w[i] += factor[j];
+                        }
+                    }
+                }
+                int least = Integer.MAX_VALUE;
+                double lightest = 0;
+                double heaviest = 0;
+                for (int subset = 0; subset < (1 << n); subset++) {
+                    int size = Integer.bitCount(subset);
+                    if (size > least) {
+                        continue;
+                    }
+                    Set<Integer> positions = new TreeSet<>();
+                    double weight = 0;
+                    for (int i = 0; i < n; i++) {
+                        if ((subset >> i & 1) != 0) {
+                            positions.add(i);
+                            weight += w[i];
+                        }
+                    }
+                    EventSequence masked = sequence.mask(positions);
+                    boolean hides = true;
+                    for (Pattern p : sensitive) {
+                        hides &= SupportNO.of(p, masked, gap) == 0;
+                    }
+                    if (!hides) {
+                        continue;
+                    }
+                    if (size < least) {
+                        least = size;
+                        lightest = weight;
+                        heaviest = weight;
+                    } else {
+                        lightest = Math.min(lightest, weight);
+                        heaviest = Math.max(heaviest, weight);
+                    }
+                }
+                Set<Integer> chosen = out.masked().getOrDefault(s, Set.of());
+                double weight = 0;
+                for (int i : chosen) {
+                    weight += w[i];
+                }
+                assertEquals(least, chosen.size(), "masks in sequence " + s + ": " + where);
+                assertEquals(lightest, weight, 1e-9, "weight in sequence " + s + ": " + where);
+                sequences++;
+                if (heaviest > lightest) {
+                    decided++;
+                }
+            }
+        }
+        assertTrue(instances == 300 && decided > 100, instances + " instances, " + decided + " sequences decided by weight");
+        System.out.println("band weights: " + instances + " databases, " + sequences + " sequences at the least size and "
+                + "the least weight; the weight decides among sets of least size in " + decided);
+    }
+
+    @Test
     @DisplayName("CUT-HIDE under HIDE-SEQ with r = 1: every sequence at its minimum; r = 2 and one pattern unchanged")
     void insideCutHide() {
         Random random = new Random(20261230L);

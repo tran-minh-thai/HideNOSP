@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "command": "python tools/paper_numbers.py ",
-  "commit": "e648541e5e2452a6d73764ef5cad31dfe806d980",
+  "command": "python tools/paper_numbers.py --machine=ADMIN-PC",
+  "commit": "c819670b25b6c5c45443c5de5b0daa48384d4428",
   "tree": "clean",
-  "tool_sha256": "55acaa3952d6",
+  "tool_sha256": "0398a21146ff",
   "python": "3.14.6",
   "machine": "ADMIN-PC",
   "small_machine": "ADMIN-PC",
@@ -12,159 +12,135 @@
  "values": {
   "platform.cpu": {
    "value": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.heap_bytes.sc3": {
    "value": 8589934592,
    "source": "heap_max_bytes of the SC3 files"
   },
-  "platform.heap_bytes.sc6": {
+  "platform.heap_bytes.time": {
    "value": 8589934592,
-   "source": "heap_max_bytes of the SC6 files"
+   "source": "heap_max_bytes of the SC6STEPS files"
   },
   "platform.hostname": {
    "value": "ADMIN-PC",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.java_runtime_version": {
    "value": "25.0.4.1+1-LTS",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.java_vendor": {
    "value": "Eclipse Adoptium",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.lock": {
-   "value": "campaign_ADMIN-PC_g8/ENV_LOCK.json",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "value": "campaign_ADMIN-PC_g12/ENV_LOCK.json",
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.logical_processors": {
    "value": "12",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.n_locks": {
-   "value": 8,
+   "value": 12,
    "source": "results-invariant/campaign_ADMIN-PC*/ENV_LOCK.json"
   },
   "platform.os": {
    "value": "Windows-11-10.0.26300-SP0",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
   "platform.ram_bytes": {
    "value": "68452814848",
-   "source": "results-invariant/campaign_ADMIN-PC_g8/ENV_LOCK.json"
+   "source": "results-invariant/campaign_ADMIN-PC_g12/ENV_LOCK.json"
   },
-  "sc6.cv.median": {
-   "value": 0.015587529976019187,
-   "source": "SC6 files of ADMIN-PC: wall_ms_sd / wall_ms_mean"
-  },
-  "sc6.holm.ms.s1.max": {
-   "value": 29.031,
+  "time.cv.median": {
+   "value": 0.011758055030959738,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.holm.ms.s1.min": {
-   "value": 5.915,
+  "time.mine_over_ours.min": {
+   "value": 1.4469680084908139,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.holm.ms.s10.max": {
-   "value": 615.644,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.holm.ms.s10.min": {
-   "value": 93.17,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.index.build_ms.max": {
-   "value": 285.275,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.index.build_ms.min": {
-   "value": 4.414,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.index.ratio.max": {
-   "value": 2.9468,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.index.ratio.min": {
-   "value": 1.1389,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.mine.ms.s1.max": {
-   "value": 10112.223,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.mine.ms.s1.min": {
-   "value": 8631.944,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.mine.ms.s10.max": {
-   "value": 10802.886,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.mine.ms.s10.min": {
-   "value": 10618.108,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.mine_over_ours.min": {
-   "value": 1.040361101467336,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.n_cells": {
+  "time.n_cells": {
    "value": 81,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.n_timed": {
-   "value": 3528,
+  "time.n_joined": {
+   "value": 2744,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ours.ms.s1.max": {
-   "value": 2581.307,
+  "time.ours.longest_ms": {
+   "value": 73189.061,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ours.ms.s1.min": {
-   "value": 1973.955,
+  "time.ratio.fast.s1.max": {
+   "value": 76.81368516452872,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ours.ms.s10.max": {
-   "value": 10383.785,
+  "time.ratio.fast.s1.min": {
+   "value": 52.830696014277216,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ours.ms.s10.min": {
-   "value": 1656.619,
+  "time.ratio.fast.s10.max": {
+   "value": 42.61833078327822,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ratio.fast.s1.max": {
-   "value": 333.720202874049,
+  "time.ratio.fast.s10.min": {
+   "value": 11.953789188051,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ratio.fast.s1.min": {
-   "value": 88.91553856222659,
+  "time.ratio.ours_hha.max": {
+   "value": 68.03850191428924,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ratio.fast.s10.max": {
-   "value": 44.829382331227954,
+  "time.ratio.ours_hha.min": {
+   "value": 11.953789188051,
    "source": "timing_table.py --machine=ADMIN-PC"
   },
-  "sc6.ratio.fast.s10.min": {
-   "value": 8.243977327580629,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.ratio.ours_hha.max": {
-   "value": 149.87130817705565,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.ratio.ours_hha.min": {
-   "value": 8.243977327580629,
-   "source": "timing_table.py --machine=ADMIN-PC"
-  },
-  "sc6.repetitions.max": {
-   "value": 15,
-   "source": "SC6 files of ADMIN-PC"
-  },
-  "sc6.repetitions.min": {
+  "time.repetitions": {
    "value": 3,
-   "source": "SC6 files of ADMIN-PC"
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.distinct.allocate": {
+   "value": 0.3556673788005896,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.distinct.exact-curve": {
+   "value": 0.126450677225538,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.distinct.index": {
+   "value": 0.195014337208015,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.distinct.lost-evaluation": {
+   "value": 0.265052649839122,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.four.min": {
+   "value": 0.9107401213118459,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.greedy.min": {
+   "value": 0.9877022530875356,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.repeated.allocate": {
+   "value": 0.23737677017172254,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.repeated.exact-curve": {
+   "value": 0.2822220448736292,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.repeated.index": {
+   "value": 0.18440503085851576,
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "time.step.repeated.lost-evaluation": {
+   "value": 0.20673627540797845,
+   "source": "timing_table.py --machine=ADMIN-PC"
   }
  },
  "tables": {
@@ -181,7 +157,9 @@
      "method": "cut-hide-rw-ls",
      "reads_frequent": true,
      "n": 84,
-     "median_ms": 1973.955
+     "median_ms": 1101.8155000000002,
+     "max_ms": 33590.085,
+     "heap_sampled_mb": 533.45
     },
     {
      "scope": "distinct",
@@ -189,7 +167,9 @@
      "method": "cut-hide-rw",
      "reads_frequent": true,
      "n": 84,
-     "median_ms": 1875.83
+     "median_ms": 1101.664,
+     "max_ms": 33088.429,
+     "heap_sampled_mb": 526.75
     },
     {
      "scope": "distinct",
@@ -197,7 +177,9 @@
      "method": "cut-hide",
      "reads_frequent": true,
      "n": 84,
-     "median_ms": 459.204
+     "median_ms": 133.3995,
+     "max_ms": 5343.31,
+     "heap_sampled_mb": 275.15
     },
     {
      "scope": "distinct",
@@ -205,15 +187,9 @@
      "method": "hha",
      "reads_frequent": false,
      "n": 84,
-     "median_ms": 13.171
-    },
-    {
-     "scope": "distinct",
-     "size": 1,
-     "method": "hha-stop",
-     "reads_frequent": false,
-     "n": 84,
-     "median_ms": 16.648
+     "median_ms": 16.194000000000003,
+     "max_ms": 140.26,
+     "heap_sampled_mb": 24.1
     },
     {
      "scope": "distinct",
@@ -221,7 +197,9 @@
      "method": "dbsh",
      "reads_frequent": false,
      "n": 84,
-     "median_ms": 11.967
+     "median_ms": 14.344000000000001,
+     "max_ms": 128.676,
+     "heap_sampled_mb": 18.7
     },
     {
      "scope": "distinct",
@@ -229,7 +207,9 @@
      "method": "sbsh-r1",
      "reads_frequent": true,
      "n": 84,
-     "median_ms": 456.524
+     "median_ms": 476.31399999999996,
+     "max_ms": 3472.51,
+     "heap_sampled_mb": 319.54999999999995
     },
     {
      "scope": "distinct",
@@ -237,15 +217,9 @@
      "method": "sbsh-rmax",
      "reads_frequent": true,
      "n": 84,
-     "median_ms": 456.026
-    },
-    {
-     "scope": "distinct",
-     "size": 1,
-     "method": "occurrence",
-     "reads_frequent": false,
-     "n": 84,
-     "median_ms": 5.915
+     "median_ms": 470.525,
+     "max_ms": 3509.805,
+     "heap_sampled_mb": 331.15
     },
     {
      "scope": "distinct",
@@ -253,14 +227,7 @@
      "method": "mine F_sigma",
      "reads_frequent": false,
      "n": 17,
-     "median_ms": 8631.944
-    },
-    {
-     "scope": "distinct",
-     "size": 1,
-     "method": "index",
-     "build_ms": 4.414,
-     "rebuild_over_incremental": 1.534
+     "median_ms": 8792.738
     },
     {
      "scope": "distinct",
@@ -268,7 +235,9 @@
      "method": "cut-hide-rw-ls",
      "reads_frequent": true,
      "n": 45,
-     "median_ms": 1656.619
+     "median_ms": 4317.45,
+     "max_ms": 35015.754,
+     "heap_sampled_mb": 430.3
     },
     {
      "scope": "distinct",
@@ -276,7 +245,9 @@
      "method": "cut-hide-rw",
      "reads_frequent": true,
      "n": 45,
-     "median_ms": 1670.841
+     "median_ms": 4318.781,
+     "max_ms": 34391.407,
+     "heap_sampled_mb": 426.4
     },
     {
      "scope": "distinct",
@@ -284,7 +255,9 @@
      "method": "cut-hide",
      "reads_frequent": true,
      "n": 45,
-     "median_ms": 1670.001
+     "median_ms": 4327.782,
+     "max_ms": 34019.584,
+     "heap_sampled_mb": 445.2
     },
     {
      "scope": "distinct",
@@ -292,15 +265,9 @@
      "method": "hha",
      "reads_frequent": false,
      "n": 45,
-     "median_ms": 200.949
-    },
-    {
-     "scope": "distinct",
-     "size": 10,
-     "method": "hha-stop",
-     "reads_frequent": false,
-     "n": 45,
-     "median_ms": 179.754
+     "median_ms": 205.252,
+     "max_ms": 1305.487,
+     "heap_sampled_mb": 315.7
     },
     {
      "scope": "distinct",
@@ -308,7 +275,9 @@
      "method": "dbsh",
      "reads_frequent": false,
      "n": 45,
-     "median_ms": 93.17
+     "median_ms": 101.305,
+     "max_ms": 669.078,
+     "heap_sampled_mb": 200.7
     },
     {
      "scope": "distinct",
@@ -316,7 +285,9 @@
      "method": "sbsh-r1",
      "reads_frequent": true,
      "n": 45,
-     "median_ms": 1508.359
+     "median_ms": 1597.941,
+     "max_ms": 4789.92,
+     "heap_sampled_mb": 495.4
     },
     {
      "scope": "distinct",
@@ -324,15 +295,9 @@
      "method": "sbsh-rmax",
      "reads_frequent": true,
      "n": 45,
-     "median_ms": 1509.766
-    },
-    {
-     "scope": "distinct",
-     "size": 10,
-     "method": "occurrence",
-     "reads_frequent": false,
-     "n": 45,
-     "median_ms": 97.503
+     "median_ms": 1580.698,
+     "max_ms": 4833.127,
+     "heap_sampled_mb": 462.7
     },
     {
      "scope": "distinct",
@@ -340,14 +305,7 @@
      "method": "mine F_sigma",
      "reads_frequent": false,
      "n": 9,
-     "median_ms": 10618.108
-    },
-    {
-     "scope": "distinct",
-     "size": 10,
-     "method": "index",
-     "build_ms": 37.672,
-     "rebuild_over_incremental": 2.9468
+     "median_ms": 10638.306
     },
     {
      "scope": "repeated",
@@ -355,7 +313,9 @@
      "method": "cut-hide-rw-ls",
      "reads_frequent": true,
      "n": 173,
-     "median_ms": 2581.307
+     "median_ms": 1332.126,
+     "max_ms": 53138.19,
+     "heap_sampled_mb": 508.9
     },
     {
      "scope": "repeated",
@@ -363,7 +323,9 @@
      "method": "cut-hide-rw",
      "reads_frequent": true,
      "n": 173,
-     "median_ms": 2572.217
+     "median_ms": 1358.375,
+     "max_ms": 52912.577,
+     "heap_sampled_mb": 496.2
     },
     {
      "scope": "repeated",
@@ -371,7 +333,9 @@
      "method": "cut-hide",
      "reads_frequent": true,
      "n": 173,
-     "median_ms": 1001.455
+     "median_ms": 253.76,
+     "max_ms": 8787.058,
+     "heap_sampled_mb": 304.2
     },
     {
      "scope": "repeated",
@@ -379,15 +343,9 @@
      "method": "hha",
      "reads_frequent": false,
      "n": 173,
-     "median_ms": 22.019
-    },
-    {
-     "scope": "repeated",
-     "size": 1,
-     "method": "hha-stop",
-     "reads_frequent": false,
-     "n": 173,
-     "median_ms": 29.031
+     "median_ms": 25.215,
+     "max_ms": 220.437,
+     "heap_sampled_mb": 42.3
     },
     {
      "scope": "repeated",
@@ -395,7 +353,9 @@
      "method": "dbsh",
      "reads_frequent": false,
      "n": 173,
-     "median_ms": 19.498
+     "median_ms": 21.565,
+     "max_ms": 203.262,
+     "heap_sampled_mb": 35.3
     },
     {
      "scope": "repeated",
@@ -403,7 +363,9 @@
      "method": "sbsh-r1",
      "reads_frequent": true,
      "n": 173,
-     "median_ms": 395.405
+     "median_ms": 416.627,
+     "max_ms": 6484.221,
+     "heap_sampled_mb": 344.3
     },
     {
      "scope": "repeated",
@@ -411,15 +373,9 @@
      "method": "sbsh-rmax",
      "reads_frequent": true,
      "n": 173,
-     "median_ms": 394.144
-    },
-    {
-     "scope": "repeated",
-     "size": 1,
-     "method": "occurrence",
-     "reads_frequent": false,
-     "n": 173,
-     "median_ms": 10.51
+     "median_ms": 413.133,
+     "max_ms": 6421.034,
+     "heap_sampled_mb": 342.8
     },
     {
      "scope": "repeated",
@@ -427,14 +383,7 @@
      "method": "mine F_sigma",
      "reads_frequent": false,
      "n": 37,
-     "median_ms": 10112.223
-    },
-    {
-     "scope": "repeated",
-     "size": 1,
-     "method": "index",
-     "build_ms": 12.082,
-     "rebuild_over_incremental": 1.1389
+     "median_ms": 10248.983
     },
     {
      "scope": "repeated",
@@ -442,7 +391,9 @@
      "method": "cut-hide-rw-ls",
      "reads_frequent": true,
      "n": 90,
-     "median_ms": 10383.785
+     "median_ms": 7522.0115000000005,
+     "max_ms": 73189.061,
+     "heap_sampled_mb": 427.65
     },
     {
      "scope": "repeated",
@@ -450,7 +401,9 @@
      "method": "cut-hide-rw",
      "reads_frequent": true,
      "n": 90,
-     "median_ms": 10396.544
+     "median_ms": 7549.7155,
+     "max_ms": 72983.032,
+     "heap_sampled_mb": 425.05
     },
     {
      "scope": "repeated",
@@ -458,7 +411,9 @@
      "method": "cut-hide",
      "reads_frequent": true,
      "n": 90,
-     "median_ms": 10345.51
+     "median_ms": 7517.343000000001,
+     "max_ms": 73232.188,
+     "heap_sampled_mb": 450.8
     },
     {
      "scope": "repeated",
@@ -466,15 +421,9 @@
      "method": "hha",
      "reads_frequent": false,
      "n": 90,
-     "median_ms": 555.394
-    },
-    {
-     "scope": "repeated",
-     "size": 10,
-     "method": "hha-stop",
-     "reads_frequent": false,
-     "n": 90,
-     "median_ms": 615.644
+     "median_ms": 629.2574999999999,
+     "max_ms": 2576.749,
+     "heap_sampled_mb": 405.95000000000005
     },
     {
      "scope": "repeated",
@@ -482,7 +431,9 @@
      "method": "dbsh",
      "reads_frequent": false,
      "n": 90,
-     "median_ms": 297.21
+     "median_ms": 318.06600000000003,
+     "max_ms": 1270.249,
+     "heap_sampled_mb": 610.65
     },
     {
      "scope": "repeated",
@@ -490,7 +441,9 @@
      "method": "sbsh-r1",
      "reads_frequent": true,
      "n": 90,
-     "median_ms": 2166.855
+     "median_ms": 2228.8465,
+     "max_ms": 23897.081,
+     "heap_sampled_mb": 728.15
     },
     {
      "scope": "repeated",
@@ -498,15 +451,9 @@
      "method": "sbsh-rmax",
      "reads_frequent": true,
      "n": 90,
-     "median_ms": 2181.591
-    },
-    {
-     "scope": "repeated",
-     "size": 10,
-     "method": "occurrence",
-     "reads_frequent": false,
-     "n": 90,
-     "median_ms": 231.629
+     "median_ms": 2246.4049999999997,
+     "max_ms": 23903.973,
+     "heap_sampled_mb": 714.2
     },
     {
      "scope": "repeated",
@@ -514,14 +461,185 @@
      "method": "mine F_sigma",
      "reads_frequent": false,
      "n": 18,
-     "median_ms": 10802.886
+     "median_ms": 10884.11
+    }
+   ],
+   "source": "timing_table.py --machine=ADMIN-PC"
+  },
+  "timing_steps": {
+   "columns": [
+    "scope",
+    "size",
+    "step"
+   ],
+   "rows": [
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "allocate",
+     "share": 0.3556673788005896,
+     "median_ms": 22.325
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "lost-evaluation",
+     "share": 0.265052649839122,
+     "median_ms": 408.9815
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "index",
+     "share": 0.195014337208015,
+     "median_ms": 215.02300000000002
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "exact-curve",
+     "share": 0.126450677225538,
+     "median_ms": 97.9315
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "local-search",
+     "share": 0.018057695488285355,
+     "median_ms": 0.745
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "weights",
+     "share": 0.017589269656534814,
+     "median_ms": 24.772
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "verify",
+     "share": 0.013614776745546538,
+     "median_ms": 20.2745
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "adaptive-weights",
+     "share": 0.005609613599394477,
+     "median_ms": 5.6705
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "step": "other",
+     "share": 0.0029436014369742395,
+     "median_ms": 4.4475
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "step": "multi-pattern-greedy",
+     "share": 0.9925332293967611,
+     "median_ms": 4286.722
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "step": "verify",
+     "share": 0.007416030434542251,
+     "median_ms": 30.698
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "step": "other",
+     "share": 5.074016869653503e-05,
+     "median_ms": 0.307
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "exact-curve",
+     "share": 0.2822220448736292,
+     "median_ms": 310.261
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "allocate",
+     "share": 0.23737677017172254,
+     "median_ms": 70.831
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "lost-evaluation",
+     "share": 0.20673627540797845,
+     "median_ms": 210.502
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "index",
+     "share": 0.18440503085851576,
+     "median_ms": 263.639
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "weights",
+     "share": 0.02811778614222187,
+     "median_ms": 51.844
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "local-search",
+     "share": 0.02651256175900879,
+     "median_ms": 0.954
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "verify",
+     "share": 0.02397583834897823,
+     "median_ms": 47.084
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "adaptive-weights",
+     "share": 0.006183186954308048,
+     "median_ms": 9.178
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "step": "other",
+     "share": 0.004470505483637152,
+     "median_ms": 8.71
     },
     {
      "scope": "repeated",
      "size": 10,
-     "method": "index",
-     "build_ms": 285.275,
-     "rebuild_over_incremental": 1.34
+     "step": "multi-pattern-greedy",
+     "share": 0.9877022530875356,
+     "median_ms": 7425.7945
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "step": "verify",
+     "share": 0.012263190075561384,
+     "median_ms": 94.62700000000001
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "step": "other",
+     "share": 3.455683690305065e-05,
+     "median_ms": 0.3345
     }
    ],
    "source": "timing_table.py --machine=ADMIN-PC"

@@ -115,6 +115,9 @@ public final class Sanitization {
      * Counts the pairs (S, k) whose cost was certified optimal by the lambda sweep of P6(d), that
      * is those with ceiling(LB) = UB. The design doc asks for this ratio to be reported as a
      * quantity of the paper, not hidden inside the algorithm.
+     *
+     * <p>Under HIDE-SEQ with r = 1 and several sensitive patterns the unit is the sequence that needs a mask, and it
+     * is certified when its number of masks is proven least ({@link OccurrenceHittingSet}).
      */
     public void recordCertification(boolean certified) {
         totalPairs++;

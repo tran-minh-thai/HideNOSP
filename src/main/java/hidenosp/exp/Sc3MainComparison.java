@@ -21,6 +21,7 @@ import hidenosp.hide.CutHide;
 import hidenosp.hide.CutHideConfig;
 import hidenosp.hide.HideProblem;
 import hidenosp.hide.MaskLocalSearch;
+import hidenosp.hide.OccurrenceHittingSet;
 import hidenosp.hide.PrimalDualCover;
 import hidenosp.hide.Sanitization;
 import hidenosp.io.CsvWriter;
@@ -629,6 +630,25 @@ public final class Sc3MainComparison implements Scenario {
                 List<Pattern> band = FrequentPatterns.nearThreshold(frequent, sigma, epsilon, closure);
                 double[] factor = FrequentPatterns.weightFactors(band, frequent, sigma);
                 return CutHide.forBand(CutHideConfig.standard(), band, factor);
+            }
+            case "cut-hide-seq-greedy": {
+                // CUT-HIDE with the rule used under HIDE-SEQ before preregistration section 35: with several patterns
+                // and r = 1, the greedy of step 7 inside each sequence instead of the per-sequence minimum. It
+                // reproduces the earlier rows; elsewhere it is cut-hide unchanged.
+                Set<Pattern> closure = problem.closureOf(frequent.keySet());
+                List<Pattern> band = FrequentPatterns.nearThreshold(frequent, sigma, epsilon, closure);
+                double[] factor = FrequentPatterns.weightFactors(band, frequent, sigma);
+                return CutHide.forBand(CutHideConfig.standard().withGreedyPerSequence(), band, factor);
+            }
+            case "cut-hide-seq-n20k":
+            case "cut-hide-seq-n2m": {
+                // cut-hide with another node limit in the search of the per-sequence minimum (default 200,000):
+                // the sensitivity of the share of sequences proven to that limit. Elsewhere it is cut-hide unchanged.
+                Set<Pattern> closure = problem.closureOf(frequent.keySet());
+                List<Pattern> band = FrequentPatterns.nearThreshold(frequent, sigma, epsilon, closure);
+                double[] factor = FrequentPatterns.weightFactors(band, frequent, sigma);
+                return CutHide.forBand(CutHideConfig.standard(), band, factor).withPerSequenceLimits(
+                        name.equalsIgnoreCase("cut-hide-seq-n20k") ? 20_000 : 2_000_000, OccurrenceHittingSet.OCCURRENCE_LIMIT);
             }
             case "cut-hide-refine": {
                 // A probe of proposition P15, not in the H2 set: with several patterns, the greedy of

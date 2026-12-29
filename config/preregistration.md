@@ -1957,3 +1957,110 @@ batch, so 6 of its 81 cells ran before the run was stopped by hand. Their files 
 `results/superseded/g10-sc6-dropped/` and are not read; the decision above stands.
 
 **Unchanged:** all of sections 1–33 apart from the lists above; the batch definition in `tools/campaign.py` stays.
+
+## 35. Addendum of 2026-12-29 — under HIDE-SEQ with r = 1 and several sensitive patterns CUT-HIDE gives each sequence a set of masks of least size (decision of the author, before any official row of the new rule)
+
+**What was found.** In the official five-pattern cells of SC4Z (HIDE-SEQ, r = 1; 48 cells, 910 instances with a row of both
+methods) DBPH of Zhao et al. uses fewer masks than CUT-HIDE on 196 of 417 instances with distinct items and on 407 of 493
+with repeated items. Two probes on the development machine looked for the cause
+(`results-probe/seq-refine-20261229/`, hypotheses written there before each run).
+- Deleting redundant masks inside each sequence after the greedy rule does not close the gap: on the 34 cells of
+  `g9-seq1-s5` DBPH still uses fewer masks on 139 of 257 and 263 of 385 instances (before: 157 and 320). The hypothesis
+  of that probe, at most 5 %, is refuted.
+- The number of masks of the greedy rule is above the least possible number in many sequences. A search for the least
+  number per sequence, run on eight of those cells, uses at most as many masks as DBPH on 143 of 143 sensitive sets.
+
+**The object.** Under HIDE-SEQ the sequences are independent. With r = 1 a pattern P is hidden in a sequence S exactly
+when sup_NO(P, S) = 0, that is, when no occurrence of P under the gap constraint is left in S. A set of positions is
+therefore feasible for S exactly when it meets every occurrence of every sensitive pattern in S, and the least number of
+masks of an instance is the sum over its sequences of the least size of such a set. For r >= 2 this does not hold (a
+pattern may keep occurrences), and nothing changes there.
+
+**What changes.**
+- New class `hidenosp.hide.OccurrenceHittingSet`. For one sequence it lists the occurrences of the sensitive patterns
+  (the source-to-sink paths of their Nettrees), sorted by last position, and searches for a set of positions that meets
+  them all, of least size and, among those, of least total position weight (the weights CUT-HIDE gives the positions of
+  the unmasked sequence, in multiples of 2^-20). The search branches on the positions of the first occurrence not yet
+  met. A state is that occurrence together with the masks among the W positions that end at its last position, W being
+  the largest span of an occurrence; what the rest of the sequence needs depends on the state alone, so a table keeps a
+  lower bound per state, and there are at most n * 2^(W-1) states for a sequence of length n. A second bound counts
+  occurrences that are not met and share no position. The search starts from a greedy set made minimal under inclusion.
+- Two limits make the result independent of the machine: 200,000 nodes per run of the search (one run for the size, one
+  for the weight) and 2,000,000 occurrences listed per sequence. A sequence whose search ends within the limit has a
+  set of proven least size. Where the search stops at the limit, the greedy rule of CUT-HIDE (22.8) also runs on the
+  sequence and the smaller of the two sets is kept, the searched one on a tie. Where the occurrences exceed the limit,
+  the greedy rule runs alone. So no sequence gets more masks than under the earlier rule.
+- `CutHideConfig` gains the component `minimumPerSequence`, on in the standard configuration; it acts only under
+  HIDE-SEQ with r = 1 and at least two sensitive patterns. The method key `cut-hide` (and `cut-hide-rw-ls`, which is
+  `cut-hide` with several patterns) therefore changes in exactly those cells. The new key `cut-hide-seq-greedy` is the
+  earlier rule, kept to reproduce the earlier rows.
+- The columns `certified_pairs` and `total_pairs` of a row of `cut-hide` in those cells count the sequences whose number
+  of masks is proven least and the sequences that need a mask.
+- Three more keys exist for analysis: `cut-hide-seq-greedy` (above), and `cut-hide-seq-n20k` and `cut-hide-seq-n2m`,
+  which are `cut-hide` with 20,000 and 2,000,000 nodes per run in place of 200,000.
+
+**Where the limits come from.** 200,000 nodes is the limit of the diagnostic search of the second probe, set before
+that search had produced a number; 2,000,000 occurrences is far above what was counted in five of the probe cells (at
+most 6,687 occurrences in one sequence). Neither was tuned on a result.
+
+**What does not change.** HIDE-DB; HIDE-SEQ with r >= 2; HIDE-SEQ with one sensitive pattern; every baseline. Of the
+official files, the 48 five-pattern files of SC4Z are the only ones whose rows of `cut-hide` and `cut-hide-rw-ls` come
+from the changed routine: the other HIDE-SEQ files with r = 1 (70 of SC4Z, 54 of SC4LOST, 54 of SC6STEPS) have one
+sensitive pattern, and SC4 and SC4R use r = 2 and r = 3. No timed row changes, and no number of the manuscript is read
+from the 48 files yet.
+
+**Evidence before the official run (2026-12-29, development machine).**
+- Compiled without debug information, 138 of the 141 classes of the last commit are identical byte for byte; the three
+  that differ are `CutHide`, `CutHideConfig` and `Sc3MainComparison`, the classes edited (`Sanitization`, where only a
+  comment changed, is among the identical ones). `OccurrenceHittingSet` adds three class files.
+- `OccurrenceHittingSetTest`: the search equals an exhaustive search over all subsets of positions on 1,500 random
+  instances in number of masks and in weight (704 with two or more masks, 253 with an unbounded gap); a search stopped
+  at 0 or 1 node still returns a feasible set that is minimal under inclusion; inside CUT-HIDE every sequence of 300
+  random databases is at its exhaustive minimum and certified, r = 2 and one pattern give the same masks as before; with
+  the search stopped, 7,983 sequences of 4,000 databases keep the smaller of the searched and the greedy set (the greedy
+  one on 247, the searched one on 1,287), and with no occurrence listed the result is the greedy rule's. 18 of 18
+  faults injected into the search and into its use are caught. The whole suite: 174 tests, no failure.
+- Probe on eight five-pattern cells (143 instances; `results-probe/seq-minimum-20261229/`, counts only). The rows of
+  `cut-hide-seq-greedy` equal the official rows of `cut-hide` in every count column on 143 of 143 instances. The new
+  rule uses fewer masks than the earlier rule on 129 instances and never more; at most the masks of DBPH on 143 of 143
+  (fewer on 121; the earlier rule: 28 of 143), of FPH on 143 of 143 and of SSPH on 143 of 143. Its Lost is at most that
+  of DBPH on 132 instances and at most that of the earlier rule on 104. Sequences proven least: 510,804 of 512,299;
+  all of them in six cells, 145,817 of 145,875 on msnbc with gap [0,10], and 8,523 of 9,960 on dna_mt745584 with gap
+  [0,10], where 5 of the 20 sensitive sets have every sequence proven and the lowest set has 78 of 498.
+
+**Hypotheses for the official run, written before it.**
+- H35.1 (follows from the construction, checked as an implementation check): on every instance `cut-hide` uses at most
+  as many masks as `cut-hide-seq-greedy`, and at most as many as every other method wherever every sequence is proven.
+- H35.2: `cut-hide` uses at most as many masks as DBPH on every instance of the 48 cells.
+- H35.3: at least 99 % of the sequences that need a mask are proven least in every cell with g+ <= 3, and at least
+  80 % in every cell.
+- H35.4: the Lost of `cut-hide` is at most that of DBPH on at least 85 % of the instances. No dominance in Lost is
+  claimed: the rule minimises the number of masks first and the position weight second.
+Each is reported with its counts whichever way it turns out; an instance against H35.2 is listed with its share of
+sequences proven.
+
+**The official run.** `python tools/seq_minimum.py run --machine=dev`: each of the 48 five-pattern cells of
+`g9-seq1-s5` and `g9-seq1-new`, with its options unchanged and the methods `cut-hide,cut-hide-seq-greedy`. The rows are
+counts that do not depend on the machine (the search is limited by nodes; the time limit of 1,800 s per method and
+instance is far above the minutes a cell takes), so the cells run on the development machine, under the same JDK
+(25.0.4.1+1, Temurin) as the measuring machine. `python tools/seq_minimum.py check` then compares the new files with
+the official ones instance by instance and stops on the first failed comparison: the earlier rule reproduced, H35.1,
+and the counts of H35.2 to H35.4. For the paper, the rows of `cut-hide` of these cells are read from the new files and
+the rows of FPH, DBPH and SSPH from the files of generations 9 and 11, which stay in place.
+
+**Sensitivity to the node limit.** After the run, every cell in which fewer than 99.9 % of the sequences are proven
+runs once more with `cut-hide-seq-n20k` and `cut-hide-seq-n2m`; the share proven and the number of masks are reported
+at the three limits.
+
+**Sections changed.**
+- 22.8: under HIDE-SEQ with r = 1 and several patterns its greedy rule no longer decides alone; it runs where the
+  search stops early or the occurrences are too many to list. For r >= 2 it stands as written.
+- 24 (analysis of SC4Z, descriptive counts and the tested difference in Lost): on the five-pattern cells the CUT-HIDE
+  side of every comparison is the new `cut-hide` row. The same counts are given for `cut-hide-seq-greedy`, so the
+  effect of the change is visible next to the comparison with FPH, DBPH and SSPH. The one-pattern cells are read as
+  before.
+
+**What was seen before this section.** The official SC4Z rows of generations 9 and 11 (the counts under "What was
+found") and the probes named above. No official row of the new rule exists.
+
+**Unchanged:** all of sections 1–34 apart from the two above.

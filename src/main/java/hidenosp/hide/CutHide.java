@@ -62,13 +62,28 @@ public final class CutHide implements HidingMethod {
     private record BandFilter(HideProblem problem, int[] kept, PrefixTrie trie) {
     }
 
+    private long perSequenceNodes = OccurrenceHittingSet.NODE_LIMIT;
+    private int perSequenceOccurrences = OccurrenceHittingSet.OCCURRENCE_LIMIT;
+
     public CutHide(CutHideConfig config) {
         this.config = config;
     }
 
+    /**
+     * Other limits for the search of the per-sequence minimum ({@link OccurrenceHittingSet}): nodes per run and
+     * occurrences listed per sequence. The experiments keep the defaults.
+     */
+    public CutHide withPerSequenceLimits(long nodes, int occurrences) {
+        this.perSequenceNodes = nodes;
+        this.perSequenceOccurrences = occurrences;
+        return this;
+    }
+
     @Override
     public String name() {
-        return "CUT-HIDE " + config;
+        return "CUT-HIDE " + config + (perSequenceNodes == OccurrenceHittingSet.NODE_LIMIT
+                && perSequenceOccurrences == OccurrenceHittingSet.OCCURRENCE_LIMIT ? ""
+                : " per-sequence limits " + perSequenceNodes + " nodes, " + perSequenceOccurrences + " occurrences");
     }
 
     /**
@@ -869,41 +884,84 @@ public final class CutHide implements HidingMethod {
     }
 
     /**
-     * HIDE-SEQ with several patterns: the sequences are independent, so one loop each. A candidate is a
+     * HIDE-SEQ with several patterns: the sequences are independent, so one loop each. With r = 1 and the
+     * configuration's {@code minimumPerSequence}, a sequence gets a set of masks of least size, proven or, where the
+     * search stops early, no larger than what the greedy rule gives. In the greedy rule a candidate is a
      * position vital for a pattern still at or above r; its score is the exact drop it causes, summed over
      * those patterns and capped per pattern at what the pattern still needs ({@link #exactDropPerPosition}),
      * divided by 1 + w(i). A position of a repeated item can carry several nodes of one pattern, so masking
      * it can lower that support by more than one; counting each vital pattern once would miss this.
      */
     private void runMultiPatternPerSequence(HideProblem problem, Sanitization result) {
+        boolean minimum = config.minimumPerSequence() && problem.threshold() == 1;
         for (int s = 0; s < problem.database().size(); s++) {
             EventSequence sequence = problem.database().get(s);
             double[][] factorOut = new double[1][];
             NettreeCutIndex index = buildIndex(problem, sequence, factorOut);
-            while (needsMask(index, problem)) {
-                double[] weights = indexWeights(index, factorOut[0]);
-                double[] vital = sensitiveDropPerPosition(index, sequence.length(), problem.threshold());
-                double[] drop = exactDropPerPosition(index, sequence, problem, vital);
-                int target = -1;
-                double bestRatio = 0;
-                for (int i = 0; i < sequence.length(); i++) {
-                    if (index.isMasked(i) || drop[i] <= 0) {
-                        continue;
-                    }
-                    double ratio = drop[i] / (1 + weights[i]);
-                    if (ratio > bestRatio) {
-                        bestRatio = ratio;
-                        target = i;
-                    }
+            if (!needsMask(index, problem)) {
+                continue;
+            }
+            int[] searched = null;
+            if (minimum) {
+                // With r = 1 no occurrence may remain: the sequence gets a hitting set of its occurrences of least
+                // size and then of least weight, the weight being that of the unmasked sequence.
+                OccurrenceHittingSet.Solution solution = OccurrenceHittingSet.solve(sequence, problem.sensitive(),
+                        problem.gap(), indexWeights(index, factorOut[0]), perSequenceNodes, perSequenceOccurrences);
+                result.recordCertification(solution.minimumProven());
+                if (solution.enumerated()) {
+                    searched = solution.positions();
                 }
-                if (target < 0) {
-                    throw new IllegalStateException("no position lowers a sensitive support in "
-                            + "sequence " + s + ", yet the limit is still exceeded");
+                if (solution.minimumProven()) {
+                    for (int position : searched) {
+                        result.mask(s, position);
+                    }
+                    continue;
                 }
-                index.maskPosition(target);
-                result.mask(s, target);
+            }
+            // The greedy rule: alone when the minimum is not asked for or the sequence has too many occurrences to
+            // list, and beside a search that stopped early, where the smaller of the two sets is kept (the searched
+            // one on a tie), so no sequence gets more masks than the greedy rule gives it.
+            List<Integer> greedy = greedyPerSequence(problem, sequence, index, factorOut[0], s);
+            if (searched != null && searched.length <= greedy.size()) {
+                for (int position : searched) {
+                    result.mask(s, position);
+                }
+            } else {
+                for (int position : greedy) {
+                    result.mask(s, position);
+                }
             }
         }
+    }
+
+    /** The masks the greedy rule of HIDE-SEQ gives one sequence, in the order chosen; the index is masked along. */
+    private List<Integer> greedyPerSequence(HideProblem problem, EventSequence sequence, NettreeCutIndex index,
+                                            double[] factor, int s) {
+        List<Integer> chosen = new ArrayList<>();
+        while (needsMask(index, problem)) {
+            double[] weights = indexWeights(index, factor);
+            double[] vital = sensitiveDropPerPosition(index, sequence.length(), problem.threshold());
+            double[] drop = exactDropPerPosition(index, sequence, problem, vital);
+            int target = -1;
+            double bestRatio = 0;
+            for (int i = 0; i < sequence.length(); i++) {
+                if (index.isMasked(i) || drop[i] <= 0) {
+                    continue;
+                }
+                double ratio = drop[i] / (1 + weights[i]);
+                if (ratio > bestRatio) {
+                    bestRatio = ratio;
+                    target = i;
+                }
+            }
+            if (target < 0) {
+                throw new IllegalStateException("no position lowers a sensitive support in "
+                        + "sequence " + s + ", yet the limit is still exceeded");
+            }
+            index.maskPosition(target);
+            chosen.add(target);
+        }
+        return chosen;
     }
 
     /** True while some sensitive pattern still exceeds the per-sequence limit r of HIDE-SEQ. */

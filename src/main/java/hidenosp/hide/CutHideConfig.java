@@ -8,12 +8,15 @@ package hidenosp.hide;
  */
 public record CutHideConfig(Weighting weighting, boolean refineLambda, AllocationRule allocation,
                             boolean verifyPostcondition, Curves curves, boolean refineSeveral,
-                            boolean exactDropDatabase) {
+                            boolean exactDropDatabase, boolean minimumPerSequence) {
 
-    /** The configurations written before the exact-drop score of HIDE-DB existed: that score off. */
+    /**
+     * The configurations written before the exact-drop score of HIDE-DB and the per-sequence minimum of HIDE-SEQ
+     * existed: both off.
+     */
     public CutHideConfig(Weighting weighting, boolean refineLambda, AllocationRule allocation,
                          boolean verifyPostcondition, Curves curves, boolean refineSeveral) {
-        this(weighting, refineLambda, allocation, verifyPostcondition, curves, refineSeveral, false);
+        this(weighting, refineLambda, allocation, verifyPostcondition, curves, refineSeveral, false, false);
     }
 
     public enum Weighting {
@@ -54,26 +57,28 @@ public record CutHideConfig(Weighting weighting, boolean refineLambda, Allocatio
     public static CutHideConfig standard() {
         // The exact-drop score of the HIDE-DB greedy is part of CUT-HIDE since preregistration section 23.9, as the
         // greedy of HIDE-SEQ has been since preregistration section 22.8; withCountScoreDatabase() gives the earlier rule.
+        // The per-sequence minimum of HIDE-SEQ with r = 1 and several patterns is part of CUT-HIDE since
+        // preregistration section 35; withGreedyPerSequence() gives the earlier rule.
         return new CutHideConfig(Weighting.VITAL_NODE, true, AllocationRule.DYNAMIC_PROGRAM, true,
-                Curves.FRONTIER_DP, false, true);
+                Curves.FRONTIER_DP, false, true, true);
     }
 
     /** The variant without side-effect weights, the first row of SC7. */
     public static CutHideConfig uniformWeights() {
         return new CutHideConfig(Weighting.UNIFORM, true, AllocationRule.DYNAMIC_PROGRAM, true,
-                Curves.FRONTIER_DP, false, true);
+                Curves.FRONTIER_DP, false, true, true);
     }
 
     /** This configuration with the other weighting, everything else unchanged. */
     public CutHideConfig withWeighting(Weighting other) {
         return new CutHideConfig(other, refineLambda, allocation, verifyPostcondition, curves, refineSeveral,
-                exactDropDatabase);
+                exactDropDatabase, minimumPerSequence);
     }
 
     /** This configuration with the curves computed the other way, for SC7 and the ablations. */
     public CutHideConfig withCurves(Curves other) {
         return new CutHideConfig(weighting, refineLambda, allocation, verifyPostcondition, other,
-                refineSeveral, exactDropDatabase);
+                refineSeveral, exactDropDatabase, minimumPerSequence);
     }
 
     /**
@@ -84,7 +89,7 @@ public record CutHideConfig(Weighting weighting, boolean refineLambda, Allocatio
      */
     public CutHideConfig withRefineSeveral() {
         return new CutHideConfig(weighting, refineLambda, allocation, verifyPostcondition, curves, true,
-                exactDropDatabase);
+                exactDropDatabase, minimumPerSequence);
     }
 
     /**
@@ -94,7 +99,7 @@ public record CutHideConfig(Weighting weighting, boolean refineLambda, Allocatio
      */
     public CutHideConfig withExactDropDatabase() {
         return new CutHideConfig(weighting, refineLambda, allocation, verifyPostcondition, curves, refineSeveral,
-                true);
+                true, minimumPerSequence);
     }
 
     /**
@@ -103,7 +108,17 @@ public record CutHideConfig(Weighting weighting, boolean refineLambda, Allocatio
      */
     public CutHideConfig withCountScoreDatabase() {
         return new CutHideConfig(weighting, refineLambda, allocation, verifyPostcondition, curves, refineSeveral,
-                false);
+                false, minimumPerSequence);
+    }
+
+    /**
+     * This configuration with the rule used under HIDE-SEQ before preregistration section 35 whatever r is: with
+     * several sensitive patterns, the greedy of step 7 inside each sequence. On, and with r = 1, each sequence gets
+     * a hitting set of its occurrences of least size and then least weight ({@link OccurrenceHittingSet}).
+     */
+    public CutHideConfig withGreedyPerSequence() {
+        return new CutHideConfig(weighting, refineLambda, allocation, verifyPostcondition, curves, refineSeveral,
+                exactDropDatabase, false);
     }
 
     @Override
@@ -112,6 +127,6 @@ public record CutHideConfig(Weighting weighting, boolean refineLambda, Allocatio
         // display name already written in the result files.
         return "CutHide[" + weighting + ", refineLambda=" + refineLambda + ", " + allocation + ", "
                 + curves + (refineSeveral ? ", refineSeveral" : "") + (exactDropDatabase ? ", exactDropDatabase" : "")
-                + "]";
+                + (minimumPerSequence ? ", minimumPerSequence" : "") + "]";
     }
 }

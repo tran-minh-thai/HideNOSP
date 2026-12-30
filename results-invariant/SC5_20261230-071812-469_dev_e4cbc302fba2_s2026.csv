@@ -1,0 +1,26 @@
+# run 20261230-071812-469_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002780,0.006213,83,83,1.000000,75,75,0,,16,15,15,0,0.000000,0.006213,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002780,0.006213,83,83,1.000000,75,75,0,,16,15,15,0,0.000000,0.006213,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.007669,0.012472,229,83,2.759036,0,0,0,,16,15,15,0,0.000000,0.012472,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.008339,0.012786,249,83,3.000000,0,0,0,,16,15,15,0,0.000000,0.012786,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,1,0.066667,0,0.056865,0.041009,1698,1064,1.595865,408,408,0,,16,15,14,1,0.066667,0.041009,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,3,0.200000,0,0.056865,0.056815,1698,1064,1.595865,362,362,0,,16,15,12,3,0.200000,0.056815,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,hha-deleting,"HHA deleting, repeated",,0.000000,3,0.200000,0,0.065003,0.064749,1941,1064,1.824248,0,0,0,,16,15,12,3,0.200000,0.064749,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,dbsh-deleting,"DBSH deleting, repeated",,0.000000,3,0.200000,0,0.071299,0.072637,2129,1064,2.000940,0,0,0,,16,15,12,3,0.200000,0.072637,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,1,0.071429,0,0.071969,0.054574,2149,1321,1.626798,458,458,0,,16,14,13,1,0.071429,0.054574,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,2,0.142857,0,0.071969,0.079412,2149,1321,1.626798,392,392,0,,16,14,12,2,0.142857,0.079412,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,hha-deleting,"HHA deleting, repeated",,0.000000,3,0.214286,0,0.080107,0.091248,2392,1321,1.810749,0,0,0,,16,14,11,3,0.214286,0.091248,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,dbsh-deleting,"DBSH deleting, repeated",,0.000000,3,0.214286,0,0.087575,0.101819,2615,1321,1.979561,0,0,0,,16,14,11,3,0.214286,0.101819,14,

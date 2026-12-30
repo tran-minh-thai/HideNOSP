@@ -1,0 +1,42 @@
+# run 20261230-150828-569_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/bpi2012.txt, format=SPMF, sigma=4000, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 14 candidates, 14 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 3 -> 3, p50: 3 -> 3, p70: 3 -> 3, p90: 3 -> 3
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/bpi2012.txt,"[0,3]",4000,"[[12, 15, 21, 21]]",p10,sbsh-r1-deleting,855,0.000000,0,0.000000,0,0,138,137,137,0.015979,0.005721,
+datasets/bpi2012.txt,"[0,3]",4000,"[[12, 15, 21, 21]]",p10,sbsh-rmax-deleting,855,0.000000,0,0.000000,0,0,138,137,137,0.015979,0.005721,
+datasets/bpi2012.txt,"[0,3]",4000,"[[12, 21, 21]]",p10,sbsh-r1-deleting,856,0.000000,5,0.000000,5,0,138,131,136,0.015450,0.005342,
+datasets/bpi2012.txt,"[0,3]",4000,"[[12, 21, 21]]",p10,sbsh-rmax-deleting,856,0.000000,5,0.000000,5,0,138,131,136,0.015450,0.005342,
+datasets/bpi2012.txt,"[0,3]",4000,"[[14, 12, 21, 21]]",p30,sbsh-r1-deleting,856,0.000000,2,0.000000,1,0,138,136,137,0.011839,0.001571,
+datasets/bpi2012.txt,"[0,3]",4000,"[[14, 12, 21, 21]]",p30,sbsh-rmax-deleting,856,0.000000,2,0.000000,1,0,138,136,137,0.011839,0.001571,
+datasets/bpi2012.txt,"[0,3]",4000,"[[14, 15, 21, 21]]",p30,sbsh-r1-deleting,855,0.000000,0,0.000000,0,0,138,137,137,0.012459,0.002126,
+datasets/bpi2012.txt,"[0,3]",4000,"[[14, 15, 21, 21]]",p30,sbsh-rmax-deleting,855,0.000000,0,0.000000,0,0,138,137,137,0.012459,0.002126,
+datasets/bpi2012.txt,"[0,3]",4000,"[[15, 21, 21]]",p30,sbsh-r1-deleting,855,0.000000,0,0.000000,0,0,138,135,135,0.014181,0.003832,
+datasets/bpi2012.txt,"[0,3]",4000,"[[15, 21, 21]]",p30,sbsh-rmax-deleting,855,0.000000,0,0.000000,0,0,138,135,135,0.014181,0.003832,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20, 20, 20]]",p50,sbsh-r1-deleting,2402,0.000000,0,0.000000,0,0,138,137,137,0.008977,0.008977,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20, 20, 20]]",p50,sbsh-rmax-deleting,2402,0.000000,0,0.000000,0,0,138,137,137,0.008977,0.008977,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20, 20]]",p50,sbsh-r1-deleting,3793,0.000000,0,0.000000,0,0,138,136,136,0.009543,0.009543,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20, 20]]",p50,sbsh-rmax-deleting,3793,0.000000,0,0.000000,0,0,138,136,136,0.009543,0.009543,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19, 19, 19]]",p50,sbsh-r1-deleting,4435,0.000000,1,0.000000,0,0,138,137,137,0.021156,0.016327,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19, 19, 19]]",p50,sbsh-rmax-deleting,4435,0.000000,1,0.000000,0,0,138,137,137,0.021156,0.016327,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21, 21, 21]]",p70,sbsh-r1-deleting,4750,0.000000,24,0.000000,0,0,138,137,137,0.036349,0.017815,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21, 21, 21]]",p70,sbsh-rmax-deleting,4750,0.000000,24,0.000000,0,0,138,137,137,0.036349,0.017815,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20]]",p70,sbsh-r1-deleting,5424,0.000000,0,0.000000,0,0,138,135,135,0.006905,0.006905,
+datasets/bpi2012.txt,"[0,3]",4000,"[[20, 20]]",p70,sbsh-rmax-deleting,5424,0.000000,0,0.000000,0,0,138,135,135,0.006905,0.006905,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19, 19]]",p70,sbsh-r1-deleting,6657,0.000000,1,0.000000,0,0,138,136,136,0.023234,0.016392,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19, 19]]",p70,sbsh-rmax-deleting,6657,0.000000,1,0.000000,0,0,138,136,136,0.023234,0.016392,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21, 21]]",p90,sbsh-r1-deleting,8319,0.000000,29,0.000000,0,0,138,136,136,0.055939,0.021153,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21, 21]]",p90,sbsh-rmax-deleting,8319,0.000000,29,0.000000,0,0,138,136,136,0.055939,0.021153,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19]]",p90,sbsh-r1-deleting,9894,0.000000,7,0.000000,1,2,138,136,135,0.025157,0.009295,
+datasets/bpi2012.txt,"[0,3]",4000,"[[19, 19]]",p90,sbsh-rmax-deleting,9894,0.000000,7,0.000000,1,2,138,136,135,0.025157,0.009295,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21]]",p90,sbsh-r1-deleting,13099,0.000000,30,0.000000,4,0,138,126,130,0.087615,0.021857,
+datasets/bpi2012.txt,"[0,3]",4000,"[[21, 21]]",p90,sbsh-rmax-deleting,13099,0.000000,30,0.000000,4,0,138,126,130,0.087615,0.021857,

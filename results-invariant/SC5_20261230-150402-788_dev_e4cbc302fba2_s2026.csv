@@ -1,0 +1,32 @@
+# run 20261230-150402-788_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=distinct, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, pool 9 candidates, 9 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 1 -> 1, p30: 2 -> 2, p50: 2 -> 2, p70: 2 -> 2, p90: 2 -> 2
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 2]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.003617,0.004481,108,90,1.200000,0,0,0,,16,15,15,0,0.000000,0.004481,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 2]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.003617,0.004481,108,90,1.200000,0,0,0,,16,15,15,0,0.000000,0.004481,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 3]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.007133,0.006072,213,176,1.210227,0,0,0,,16,15,15,0,0.000000,0.006072,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 3]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.007133,0.006072,213,176,1.210227,0,0,0,,16,15,15,0,0.000000,0.006072,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 2]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.008473,0.008964,253,215,1.176744,0,0,0,,16,15,15,0,0.000000,0.008964,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 2]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.008473,0.008964,253,215,1.176744,0,0,0,,16,15,15,0,0.000000,0.008964,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[2, 1]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.066667,0,0.011989,0.012493,358,285,1.256140,0,0,0,,16,15,14,1,0.066667,0.012493,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[2, 1]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.066667,0,0.011989,0.012493,358,285,1.256140,0,0,0,,16,15,14,1,0.066667,0.012493,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[2, 4]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.066667,0,0.011520,0.012629,344,288,1.194444,0,0,0,,16,15,14,1,0.066667,0.012629,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[2, 4]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.066667,0,0.011520,0.012629,344,288,1.194444,0,0,0,,16,15,14,1,0.066667,0.012629,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[3, 4]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.066667,0,0.021266,0.020874,635,545,1.165138,0,0,0,,16,15,14,1,0.066667,0.020874,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[3, 4]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.066667,0,0.021266,0.020874,635,545,1.165138,0,0,0,,16,15,14,1,0.066667,0.020874,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 3]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.066667,0,0.027830,0.026307,831,708,1.173729,0,0,0,,16,15,14,1,0.066667,0.026307,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 3]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.066667,0,0.027830,0.026307,831,708,1.173729,0,0,0,,16,15,14,1,0.066667,0.026307,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 4]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.266667,0,0.054655,0.073295,1632,1183,1.379544,0,0,0,,16,15,11,4,0.266667,0.073295,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 4]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,4,0.266667,0,0.054655,0.073295,1632,1183,1.379544,0,0,0,,16,15,11,4,0.266667,0.073295,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 1]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.266667,0,0.055191,0.075968,1648,1210,1.361983,0,0,0,,16,15,11,4,0.266667,0.075968,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 1]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,4,0.266667,0,0.055191,0.075968,1648,1210,1.361983,0,0,0,,16,15,11,4,0.266667,0.075968,15,

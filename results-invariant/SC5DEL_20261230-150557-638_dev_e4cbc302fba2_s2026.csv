@@ -1,0 +1,40 @@
+# run 20261230-150557-638_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/leviathan.txt, format=SPMF, sigma=500, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 13 candidates, 13 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 3 -> 3, p50: 2 -> 2, p70: 3 -> 3, p90: 3 -> 3
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/leviathan.txt,"[0,3]",500,"[[8, 14, 8]]",p10,sbsh-r1-deleting,4,0.000000,0,0.000000,0,0,108,107,107,0.000074,0.000056,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 14, 8]]",p10,sbsh-rmax-deleting,4,0.000000,0,0.000000,0,0,108,107,107,0.000074,0.000056,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 18, 8, 18]]",p10,sbsh-r1-deleting,28,0.000000,0,0.000000,0,0,108,107,107,0.000972,0.000916,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 18, 8, 18]]",p10,sbsh-rmax-deleting,28,0.000000,0,0.000000,0,0,108,107,107,0.000972,0.000916,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8, 8]]",p30,sbsh-r1-deleting,87,0.000000,0,0.000000,0,0,108,107,107,0.001938,0.001827,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8, 8]]",p30,sbsh-rmax-deleting,87,0.000000,0,0.000000,0,0,108,107,107,0.001938,0.001827,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 8, 8]]",p30,sbsh-r1-deleting,104,0.000000,0,0.000000,0,0,108,107,107,0.003115,0.002904,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 8, 8]]",p30,sbsh-rmax-deleting,104,0.000000,0,0.000000,0,0,108,107,107,0.003115,0.002904,
+datasets/leviathan.txt,"[0,3]",500,"[[71, 71]]",p30,sbsh-r1-deleting,121,0.000000,0,0.000000,0,0,108,107,107,0.001164,0.001090,
+datasets/leviathan.txt,"[0,3]",500,"[[71, 71]]",p30,sbsh-rmax-deleting,121,0.000000,0,0.000000,0,0,108,107,107,0.001164,0.001090,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8, 18]]",p50,sbsh-r1-deleting,231,0.000000,1,0.000000,1,0,108,106,107,0.006446,0.006167,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8, 18]]",p50,sbsh-rmax-deleting,231,0.000000,1,0.000000,1,0,108,106,107,0.006446,0.006167,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 18]]",p50,sbsh-r1-deleting,497,0.000000,2,0.000000,1,0,108,106,107,0.011168,0.009852,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 18]]",p50,sbsh-rmax-deleting,497,0.000000,2,0.000000,1,0,108,106,107,0.011168,0.009852,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 8, 18]]",p70,sbsh-r1-deleting,501,0.000000,1,0.000000,1,0,108,105,106,0.015677,0.014369,
+datasets/leviathan.txt,"[0,3]",500,"[[18, 8, 18]]",p70,sbsh-rmax-deleting,501,0.000000,1,0.000000,1,0,108,105,106,0.015677,0.014369,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1, 1, 1]]",p70,sbsh-r1-deleting,852,0.000000,0,0.000000,0,0,108,107,107,0.015903,0.015890,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1, 1, 1]]",p70,sbsh-rmax-deleting,852,0.000000,0,0.000000,0,0,108,107,107,0.015903,0.015890,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 18, 8]]",p70,sbsh-r1-deleting,1380,0.000000,6,0.000000,5,0,108,101,106,0.043298,0.040235,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 18, 8]]",p70,sbsh-rmax-deleting,1380,0.000000,6,0.000000,5,0,108,101,106,0.043298,0.040235,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8]]",p90,sbsh-r1-deleting,2069,0.000000,4,0.000000,3,0,108,101,104,0.045350,0.041232,
+datasets/leviathan.txt,"[0,3]",500,"[[8, 8]]",p90,sbsh-rmax-deleting,2069,0.000000,4,0.000000,3,0,108,101,104,0.045350,0.041232,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1, 1]]",p90,sbsh-r1-deleting,2093,0.000000,0,0.000000,0,0,108,106,106,0.026471,0.026446,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1, 1]]",p90,sbsh-rmax-deleting,2093,0.000000,0,0.000000,0,0,108,106,106,0.026471,0.026446,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1]]",p90,sbsh-r1-deleting,3339,0.000000,0,0.000000,0,0,108,105,105,0.021640,0.021582,
+datasets/leviathan.txt,"[0,3]",500,"[[1, 1]]",p90,sbsh-rmax-deleting,3339,0.000000,0,0.000000,0,0,108,105,105,0.021640,0.021582,

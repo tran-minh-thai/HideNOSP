@@ -1,0 +1,30 @@
+# run 20261230-072604-478_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/leviathan.txt, format=SPMF, sigma=500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[8, 18, 8]]",p30,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002844,0.009984,561,561,1.000000,493,493,0,,73,72,72,0,0.000000,0.009984,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[8, 18, 8]]",p30,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002844,0.009984,561,561,1.000000,493,493,0,,73,72,72,0,0.000000,0.009984,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[8, 18, 8]]",p30,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.003022,0.012116,596,561,1.062389,0,0,0,,73,72,72,0,0.000000,0.012116,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[8, 18, 8]]",p30,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.003022,0.013831,596,561,1.062389,0,0,0,,73,72,72,0,0.000000,0.013831,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1, 1]]",p50,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.003752,0.017651,740,292,2.534247,34,34,0,,73,72,72,0,0.000000,0.017651,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1, 1]]",p50,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.003752,0.017651,740,292,2.534247,34,34,0,,73,72,72,0,0.000000,0.017651,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1, 1]]",p50,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.003762,0.017927,742,292,2.541096,0,0,0,,73,72,72,0,0.000000,0.017927,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1, 1]]",p50,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.003964,0.018478,782,292,2.678082,0,0,0,,73,72,72,0,0.000000,0.018478,72,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1]]",p70,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.010226,0.032505,2017,1399,1.441744,1052,1052,0,,73,71,71,0,0.000000,0.032505,71,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1]]",p70,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.010226,0.032505,2017,1399,1.441744,1052,1052,0,,73,71,71,0,0.000000,0.032505,71,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1]]",p70,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.010236,0.032529,2019,1399,1.443174,0,0,0,,73,71,71,0,0.000000,0.032529,71,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1, 1]]",p70,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.010281,0.032593,2028,1399,1.449607,0,0,0,,73,71,71,0,0.000000,0.032593,71,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1]]",p90,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.016725,0.027345,3299,2858,1.154304,1090,1090,0,,73,70,70,0,0.000000,0.027345,70,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1]]",p90,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.016725,0.027345,3299,2858,1.154304,1090,1090,0,,73,70,70,0,0.000000,0.027345,70,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1]]",p90,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.016725,0.027345,3299,2858,1.154304,0,0,0,,73,70,70,0,0.000000,0.027345,70,
+datasets/leviathan.txt,"N=5834,len=197251","[0,1]",500,"[[1, 1]]",p90,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.016902,0.027635,3334,2858,1.166550,0,0,0,,73,70,70,0,0.000000,0.027635,70,

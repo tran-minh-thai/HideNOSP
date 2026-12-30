@@ -1,0 +1,54 @@
+# run 20261230-162430-108_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/msnbc.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 195 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 39 -> 4, p30: 39 -> 4, p50: 39 -> 4, p70: 39 -> 4, p90: 39 -> 4
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 10]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.000703,0.001159,298,95,3.136842,0,0,0,,309,308,308,0,0.000000,0.001159,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 10]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.000703,0.001159,298,95,3.136842,0,0,0,,309,308,308,0,0.000000,0.001159,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[14, 14, 1, 14]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.000271,0.000613,115,37,3.108108,0,0,0,,309,308,308,0,0.000000,0.000613,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[14, 14, 1, 14]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.000271,0.000613,115,37,3.108108,0,0,0,,309,308,308,0,0.000000,0.000613,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 6, 1, 6]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.003247,0,0.001307,0.003298,554,277,2.000000,0,0,0,,309,308,307,1,0.003247,0.003298,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 6, 1, 6]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.003247,0,0.001307,0.003298,554,277,2.000000,0,0,0,,309,308,307,1,0.003247,0.003298,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[12, 12, 12]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,2,0.006494,0,0.001364,0.000941,578,193,2.994819,0,0,0,,309,308,306,2,0.006494,0.000941,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[12, 12, 12]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,2,0.006494,0,0.001364,0.000941,578,193,2.994819,0,0,0,,309,308,306,2,0.006494,0.000941,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[6, 6, 7, 6]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.003247,0,0.002249,0.005648,953,313,3.044728,0,0,0,,309,308,307,1,0.003247,0.005648,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[6, 6, 7, 6]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.003247,0,0.002249,0.005648,953,313,3.044728,0,0,0,,309,308,307,1,0.003247,0.005648,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 7, 7]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.012987,0,0.001817,0.007911,770,383,2.010444,0,0,0,,309,308,304,4,0.012987,0.007911,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 7, 7]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,4,0.012987,0,0.001817,0.007911,770,383,2.010444,0,0,0,,309,308,304,4,0.012987,0.007911,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 14, 14, 1]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,5,0.016234,0,0.003502,0.013403,1484,729,2.035665,0,0,0,,309,308,303,5,0.016234,0.013403,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 14, 14, 1]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,5,0.016234,0,0.003502,0.013403,1484,729,2.035665,0,0,0,,309,308,303,5,0.016234,0.013403,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[10, 1, 1]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,2,0.006536,0,0.003582,0.004724,1518,1053,1.441595,0,0,0,,309,306,304,2,0.006536,0.004724,306,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[10, 1, 1]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,2,0.006536,0,0.003582,0.004724,1518,1053,1.441595,0,0,0,,309,306,304,2,0.006536,0.004724,306,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 12, 1, 12]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,8,0.025974,0,0.004580,0.014763,1941,936,2.073718,0,0,0,,309,308,300,8,0.025974,0.014763,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 12, 1, 12]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,8,0.025974,0,0.004580,0.014763,1941,936,2.073718,0,0,0,,309,308,300,8,0.025974,0.014763,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 6, 1]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.012987,0,0.004118,0.010134,1745,802,2.175810,0,0,0,,309,308,304,4,0.012987,0.010134,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 6, 1]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,4,0.012987,0,0.004118,0.010134,1745,802,2.175810,0,0,0,,309,308,304,4,0.012987,0.010134,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[2, 2, 1, 2]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.012987,0,0.004649,0.018697,1970,797,2.471769,0,0,0,,309,308,304,4,0.012987,0.018697,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[2, 2, 1, 2]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,3,0.009740,0,0.004651,0.018730,1971,797,2.473024,0,0,0,,309,308,305,3,0.009740,0.018730,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[6, 1, 6]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,1,0.003268,0,0.003651,0.007479,1547,770,2.009091,0,0,0,,309,306,305,1,0.003268,0.007479,306,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[6, 1, 6]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,1,0.003268,0,0.003651,0.007479,1547,770,2.009091,0,0,0,,309,306,305,1,0.003268,0.007479,306,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 12]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,13,0.042208,0,0.008863,0.023563,3756,2026,1.853899,0,0,0,,309,308,295,13,0.042208,0.023563,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 12]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,13,0.042208,0,0.008863,0.023563,3756,2026,1.853899,0,0,0,,309,308,295,13,0.042208,0.023563,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[12, 1, 1, 1]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,8,0.025974,0,0.006489,0.019015,2750,1450,1.896552,0,0,0,,309,308,300,8,0.025974,0.019015,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[12, 1, 1, 1]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,8,0.025974,0,0.006489,0.019015,2750,1450,1.896552,0,0,0,,309,308,300,8,0.025974,0.019015,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[2, 2, 1, 1]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,6,0.019481,0,0.006704,0.027820,2841,1659,1.712477,0,0,0,,309,308,302,6,0.019481,0.027820,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[2, 2, 1, 1]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,6,0.019481,0,0.006810,0.028439,2886,1659,1.739602,0,0,0,,309,308,302,6,0.019481,0.028439,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 14]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,8,0.025974,0,0.007228,0.022059,3063,1290,2.374419,0,0,0,,309,308,300,8,0.025974,0.022059,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 1, 1, 14]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,8,0.025974,0,0.007228,0.022059,3063,1290,2.374419,0,0,0,,309,308,300,8,0.025974,0.022059,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 4, 1]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,14,0.046053,0,0.015732,0.032316,6667,4914,1.356736,0,0,0,,309,304,290,12,0.039735,0.031157,302,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 4, 1]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,14,0.046053,0,0.015732,0.032316,6667,4914,1.356736,0,0,0,,309,304,290,12,0.039735,0.031157,302,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[7, 4, 4]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,15,0.049342,0,0.015968,0.047406,6767,3961,1.708407,0,0,0,,309,304,289,15,0.049505,0.044781,303,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[7, 4, 4]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,15,0.049342,0,0.015968,0.047406,6767,3961,1.708407,0,0,0,,309,304,289,15,0.049505,0.044781,303,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[4, 7, 4]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,18,0.059406,0,0.019978,0.053856,8466,5123,1.652547,0,0,0,,309,303,285,17,0.056291,0.052068,302,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[4, 7, 4]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,18,0.059406,0,0.019978,0.053856,8466,5123,1.652547,0,0,0,,309,303,285,17,0.056291,0.052068,302,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 2, 1, 1]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,29,0.094156,0,0.025856,0.082077,10957,6499,1.685952,0,0,0,,309,308,279,29,0.094156,0.082077,308,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",2000,"[[1, 2, 1, 1]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,29,0.094156,0,0.025856,0.082077,10957,6499,1.685952,0,0,0,,309,308,279,29,0.094156,0.082077,308,

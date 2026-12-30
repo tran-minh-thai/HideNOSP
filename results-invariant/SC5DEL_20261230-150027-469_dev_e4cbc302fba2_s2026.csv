@@ -1,0 +1,22 @@
+# run 20261230-150027-469_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/leviathan.txt, format=SPMF, sigma=500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,sbsh-r1-deleting,596,0.000000,0,0.000000,0,1,73,73,72,0.013713,0.013713,
+datasets/leviathan.txt,"[0,1]",500,"[[8, 18, 8]]",p30,sbsh-rmax-deleting,596,0.000000,0,0.000000,0,1,73,73,72,0.013713,0.013713,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,sbsh-r1-deleting,742,0.000000,0,0.000000,0,0,73,72,72,0.017533,0.017533,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1, 1]]",p50,sbsh-rmax-deleting,742,0.000000,0,0.000000,0,0,73,72,72,0.017533,0.017533,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,sbsh-r1-deleting,2019,0.000000,0,0.000000,0,0,73,71,71,0.032448,0.032448,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1, 1]]",p70,sbsh-rmax-deleting,2019,0.000000,0,0.000000,0,0,73,71,71,0.032448,0.032448,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,sbsh-r1-deleting,3301,0.000000,0,0.000000,0,0,73,70,70,0.027361,0.027353,
+datasets/leviathan.txt,"[0,1]",500,"[[1, 1]]",p90,sbsh-rmax-deleting,3301,0.000000,0,0.000000,0,0,73,70,70,0.027361,0.027353,

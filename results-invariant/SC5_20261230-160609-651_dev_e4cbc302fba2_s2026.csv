@@ -1,0 +1,54 @@
+# run 20261230-160609-651_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/sepsis.txt, format=SPMF, sigma=300, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 140 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 28 -> 4, p30: 28 -> 4, p50: 28 -> 4, p70: 28 -> 4, p90: 28 -> 4
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[3, 2, 6, 2]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.000066,0.000113,1,1,1.000000,0,0,0,,455,454,454,0,0.000000,0.000113,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[3, 2, 6, 2]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.000066,0.000113,1,1,1.000000,0,0,0,,455,454,454,0,0.000000,0.000113,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 1, 2, 2]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,6,0.013216,0,0.002235,0.007650,34,31,1.096774,0,0,0,,455,454,448,6,0.013216,0.007650,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 1, 2, 2]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,6,0.013216,0,0.002366,0.007814,36,31,1.161290,0,0,0,,455,454,448,6,0.013216,0.007814,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 7, 1, 2]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,2,0.004405,0,0.000657,0.001569,10,10,1.000000,0,0,0,,455,454,452,2,0.004405,0.001569,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 7, 1, 2]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,2,0.004405,0,0.000657,0.001569,10,10,1.000000,0,0,0,,455,454,452,2,0.004405,0.001569,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 8, 9, 8]]",p10,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.000263,0.000462,4,2,2.000000,0,0,0,,455,454,454,0,0.000000,0.000462,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 8, 9, 8]]",p10,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.000263,0.000462,4,2,2.000000,0,0,0,,455,454,454,0,0.000000,0.000462,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[4, 9, 1, 9]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,6,0.013216,0,0.005850,0.016995,89,89,1.000000,0,0,0,,455,454,448,6,0.013216,0.016995,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[4, 9, 1, 9]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,6,0.013216,0,0.005850,0.016995,89,89,1.000000,0,0,0,,455,454,448,6,0.013216,0.016995,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 2, 9]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,22,0.048458,0,0.006704,0.020492,102,72,1.416667,0,0,0,,455,454,432,22,0.048458,0.020492,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 2, 9]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,20,0.044053,0,0.007033,0.020424,107,72,1.486111,0,0,0,,455,454,434,20,0.044053,0.020424,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 6, 9, 2]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,15,0.033040,0,0.005784,0.022233,88,80,1.100000,0,0,0,,455,454,439,15,0.033040,0.022233,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 6, 9, 2]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,15,0.033040,0,0.005784,0.022233,88,80,1.100000,0,0,0,,455,454,439,15,0.033040,0.022233,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 9, 9]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,20,0.044053,0,0.006639,0.019879,101,79,1.278481,0,0,0,,455,454,434,20,0.044053,0.019879,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 9, 9]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,19,0.041850,0,0.008479,0.020445,129,79,1.632911,0,0,0,,455,454,435,19,0.041850,0.020445,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 2, 2, 2]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,21,0.046256,0,0.006770,0.022234,103,32,3.218750,0,0,0,,455,454,433,21,0.046256,0.022234,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 2, 2, 2]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,21,0.046256,0,0.006770,0.022234,103,32,3.218750,0,0,0,,455,454,433,21,0.046256,0.022234,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[4, 2, 1, 2]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,10,0.022026,0,0.007427,0.023290,113,113,1.000000,0,0,0,,455,454,444,10,0.022026,0.023290,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[4, 2, 1, 2]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,10,0.022026,0,0.007625,0.023529,116,113,1.026549,0,0,0,,455,454,444,10,0.022026,0.023529,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[5, 2, 1, 2]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,4,0.008811,0,0.006179,0.015279,94,94,1.000000,0,0,0,,455,454,450,4,0.008811,0.015279,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[5, 2, 1, 2]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,4,0.008811,0,0.006179,0.015279,94,94,1.000000,0,0,0,,455,454,450,4,0.008811,0.015279,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[6, 2, 2]]",p50,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,18,0.039823,0,0.006770,0.018467,103,97,1.061856,0,0,0,,455,452,434,16,0.035635,0.017758,449,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[6, 2, 2]]",p50,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,18,0.039823,0,0.006770,0.018467,103,97,1.061856,0,0,0,,455,452,434,16,0.035635,0.017758,449,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 2]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,69,0.154018,0,0.019982,0.061099,304,232,1.310345,0,0,0,,455,448,379,67,0.150224,0.059789,446,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[1, 2, 2]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,69,0.154018,0,0.019982,0.061099,304,232,1.310345,0,0,0,,455,448,379,67,0.150224,0.059789,446,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 2, 10]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,14,0.030973,0,0.010254,0.012115,156,150,1.040000,0,0,0,,455,452,438,12,0.026726,0.010904,449,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 2, 10]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,14,0.030973,0,0.010254,0.012115,156,150,1.040000,0,0,0,,455,452,438,12,0.026726,0.010904,449,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 9, 2, 9]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,68,0.149780,0,0.023465,0.078037,357,215,1.660465,0,0,0,,455,454,386,68,0.149780,0.078037,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[8, 9, 2, 9]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,64,0.140969,0,0.024385,0.078899,371,215,1.725581,0,0,0,,455,454,390,64,0.140969,0.078899,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 8, 9, 9]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,43,0.094714,0,0.015052,0.048550,229,110,2.081818,0,0,0,,455,454,411,43,0.094714,0.048550,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 8, 9, 9]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,39,0.085903,0,0.014920,0.048457,227,110,2.063636,0,0,0,,455,454,415,39,0.085903,0.048457,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 9, 2, 2]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,61,0.134361,0,0.039963,0.116417,608,310,1.961290,0,0,0,,455,454,393,61,0.134361,0.116417,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 9, 2, 2]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,57,0.125551,0,0.040620,0.114260,618,310,1.993548,0,0,0,,455,454,397,57,0.125551,0.114260,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 2, 2, 9]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,44,0.096916,0,0.032864,0.083381,500,187,2.673797,0,0,0,,455,454,410,44,0.096916,0.083381,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[2, 2, 2, 9]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,40,0.088106,0,0.034113,0.084226,519,187,2.775401,0,0,0,,455,454,414,40,0.088106,0.084226,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 9, 9, 2]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,47,0.103524,0,0.040029,0.101686,609,238,2.558824,0,0,0,,455,454,407,47,0.103524,0.101686,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 9, 9, 2]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,48,0.105727,0,0.039635,0.100605,603,238,2.533613,0,0,0,,455,454,406,48,0.105727,0.100605,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 2, 2, 9]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,109,0.240088,0,0.054555,0.169847,830,483,1.718427,0,0,0,,455,454,345,109,0.240088,0.169847,454,
+datasets/sepsis.txt,"N=1050,len=15214","[0,3]",300,"[[9, 2, 2, 9]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,110,0.242291,0,0.054226,0.168938,825,483,1.708075,0,0,0,,455,454,344,110,0.242291,0.168938,454,

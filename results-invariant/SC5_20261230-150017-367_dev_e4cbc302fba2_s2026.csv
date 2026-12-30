@@ -1,0 +1,20 @@
+# run 20261230-150017-367_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=2500, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,0,0.000000,0,0.008339,0.012801,249,83,3.000000,0,0,0,,16,15,15,0,0.000000,0.012801,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4, 4]]",p30,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,0,0.000000,0,0.008339,0.012801,249,83,3.000000,0,0,0,,16,15,15,0,0.000000,0.012801,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,3,0.200000,0,0.071266,0.072329,2128,1064,2.000000,0,0,0,,16,15,12,3,0.200000,0.072329,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[1, 1]]",p70,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,3,0.200000,0,0.071266,0.072329,2128,1064,2.000000,0,0,0,,16,15,12,3,0.200000,0.072329,15,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,sbsh-r1-deleting,"SBSH-R1 deleting, repeated",,0.000000,3,0.214286,0,0.087542,0.101852,2614,1321,1.978804,0,0,0,,16,14,11,3,0.214286,0.101852,14,
+datasets/dna_mt745584.txt,"N=498,len=29860","[0,1]",2500,"[[4, 4]]",p90,sbsh-rmax-deleting,"SBSH-RMAX deleting, repeated",,0.000000,3,0.214286,0,0.087542,0.101852,2614,1321,1.978804,0,0,0,,16,14,11,3,0.214286,0.101852,14,

@@ -1,0 +1,24 @@
+# run 20261230-180204-882_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/sepsis.txt, format=SPMF, sigma=300, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 5, repeated-item pool 25 candidates, 5 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 5 -> 1, p30: 5 -> 1, p50: 5 -> 1, p70: 5 -> 1, p90: 5 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/sepsis.txt,"[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,sbsh-r1-deleting,114,0.000000,0,0.000000,0,0,95,90,90,0.017727,0.013219,
+datasets/sepsis.txt,"[0,1]",300,"[[2, 9, 9, 9], [1, 2, 2], [9, 9, 9, 2], [2, 2, 9, 9], [1, 9, 2, 9]]",p10,sbsh-rmax-deleting,114,0.000000,0,0.000000,0,0,95,90,90,0.017727,0.013219,
+datasets/sepsis.txt,"[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,sbsh-r1-deleting,276,0.000000,7,0.000000,5,2,95,87,90,0.055269,0.045005,
+datasets/sepsis.txt,"[0,1]",300,"[[1, 2, 9, 2], [2, 2, 2], [9, 9, 2, 2], [2, 2, 9, 2], [2, 9, 2, 2]]",p30,sbsh-rmax-deleting,276,0.000000,7,0.000000,5,2,95,87,90,0.055269,0.045005,
+datasets/sepsis.txt,"[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,sbsh-r1-deleting,692,0.000000,11,0.000000,10,0,95,78,88,0.114676,0.091709,
+datasets/sepsis.txt,"[0,1]",300,"[[9, 2, 9, 9], [9, 9, 2, 9], [9, 9, 9], [9, 2, 2, 9], [2, 9, 9, 2]]",p50,sbsh-rmax-deleting,691,0.000000,10,0.000000,9,0,95,79,88,0.114606,0.092040,
+datasets/sepsis.txt,"[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,sbsh-r1-deleting,952,0.000000,16,0.000000,15,2,95,69,82,0.150752,0.127232,
+datasets/sepsis.txt,"[0,1]",300,"[[2, 9, 2, 9], [2, 2, 9], [9, 2, 9, 2], [9, 2, 2], [2, 9, 9]]",p70,sbsh-rmax-deleting,952,0.000000,16,0.000000,15,2,95,69,82,0.150752,0.127232,
+datasets/sepsis.txt,"[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,sbsh-r1-deleting,2339,0.000000,18,0.000000,15,4,95,59,70,0.194536,0.166853,
+datasets/sepsis.txt,"[0,1]",300,"[[9, 9, 2], [2, 2], [2, 9, 2], [9, 2, 9], [9, 9]]",p90,sbsh-rmax-deleting,2339,0.000000,18,0.000000,15,4,95,59,70,0.194536,0.166853,

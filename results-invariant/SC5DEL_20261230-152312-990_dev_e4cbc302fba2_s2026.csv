@@ -1,0 +1,54 @@
+# run 20261230-152312-990_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/protein_sdb4.txt, format=SPMF, sigma=900, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=distinct, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, pool 38 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 7 -> 4, p30: 8 -> 4, p50: 7 -> 4, p70: 8 -> 4, p90: 8 -> 4
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 15]]",p10,sbsh-r1-deleting,22,0.000000,0,0.000000,0,0,63,62,62,0.000262,0.000211,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 15]]",p10,sbsh-rmax-deleting,22,0.000000,0,0.000000,0,0,63,62,62,0.000262,0.000211,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[3, 0]]",p10,sbsh-r1-deleting,54,0.000000,0,0.000000,0,0,63,62,62,0.000748,0.000613,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[3, 0]]",p10,sbsh-rmax-deleting,54,0.000000,0,0.000000,0,0,63,62,62,0.000748,0.000613,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 7]]",p10,sbsh-r1-deleting,23,0.000000,0,0.000000,0,0,63,62,62,0.000287,0.000256,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 7]]",p10,sbsh-rmax-deleting,23,0.000000,0,0.000000,0,0,63,62,62,0.000287,0.000256,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 5]]",p10,sbsh-r1-deleting,9,0.000000,0,0.000000,0,0,63,62,62,0.000083,0.000070,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 5]]",p10,sbsh-rmax-deleting,9,0.000000,0,0.000000,0,0,63,62,62,0.000083,0.000070,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 8]]",p30,sbsh-r1-deleting,93,0.000000,0,0.000000,0,0,63,62,62,0.001176,0.000971,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 8]]",p30,sbsh-rmax-deleting,93,0.000000,0,0.000000,0,0,63,62,62,0.001176,0.000971,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[15, 9]]",p30,sbsh-r1-deleting,140,0.000000,0,0.000000,0,0,63,62,62,0.001528,0.001125,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[15, 9]]",p30,sbsh-rmax-deleting,140,0.000000,0,0.000000,0,0,63,62,62,0.001528,0.001125,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 8]]",p30,sbsh-r1-deleting,82,0.000000,0,0.000000,0,0,63,62,62,0.001003,0.000799,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 8]]",p30,sbsh-rmax-deleting,82,0.000000,0,0.000000,0,0,63,62,62,0.001003,0.000799,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[15, 0]]",p30,sbsh-r1-deleting,81,0.000000,0,0.000000,0,0,63,62,62,0.000978,0.000792,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[15, 0]]",p30,sbsh-rmax-deleting,81,0.000000,0,0.000000,0,0,63,62,62,0.000978,0.000792,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 5]]",p50,sbsh-r1-deleting,217,0.000000,1,0.000000,1,0,63,61,62,0.003306,0.002807,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 5]]",p50,sbsh-rmax-deleting,217,0.000000,1,0.000000,1,0,63,61,62,0.003306,0.002807,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 17]]",p50,sbsh-r1-deleting,141,0.000000,0,0.000000,0,0,63,62,62,0.001720,0.001336,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[2, 17]]",p50,sbsh-rmax-deleting,141,0.000000,0,0.000000,0,0,63,62,62,0.001720,0.001336,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 3]]",p50,sbsh-r1-deleting,160,0.000000,0,0.000000,0,0,63,62,62,0.001950,0.001483,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 3]]",p50,sbsh-rmax-deleting,160,0.000000,0,0.000000,0,0,63,62,62,0.001950,0.001483,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 17]]",p50,sbsh-r1-deleting,151,0.000000,0,0.000000,0,0,63,62,62,0.001988,0.001547,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 17]]",p50,sbsh-rmax-deleting,151,0.000000,0,0.000000,0,0,63,62,62,0.001988,0.001547,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 0]]",p70,sbsh-r1-deleting,303,0.000000,1,0.000000,1,0,63,61,62,0.004498,0.003353,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[5, 0]]",p70,sbsh-rmax-deleting,303,0.000000,1,0.000000,1,0,63,61,62,0.004498,0.003353,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 2]]",p70,sbsh-r1-deleting,281,0.000000,0,0.000000,0,0,63,62,62,0.004273,0.003391,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 2]]",p70,sbsh-rmax-deleting,281,0.000000,0,0.000000,0,0,63,62,62,0.004273,0.003391,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 8]]",p70,sbsh-r1-deleting,270,0.000000,1,0.000000,0,0,63,62,62,0.003250,0.002361,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 8]]",p70,sbsh-rmax-deleting,270,0.000000,1,0.000000,0,0,63,62,62,0.003250,0.002361,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 15]]",p70,sbsh-r1-deleting,292,0.000000,0,0.000000,0,0,63,62,62,0.003327,0.002444,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 15]]",p70,sbsh-rmax-deleting,292,0.000000,0,0.000000,0,0,63,62,62,0.003327,0.002444,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 9]]",p90,sbsh-r1-deleting,593,0.000000,2,0.000000,0,0,63,62,62,0.009780,0.007562,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[0, 9]]",p90,sbsh-rmax-deleting,593,0.000000,2,0.000000,0,0,63,62,62,0.009780,0.007562,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 0]]",p90,sbsh-r1-deleting,317,0.000000,1,0.000000,0,0,63,62,62,0.004466,0.003276,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[17, 0]]",p90,sbsh-rmax-deleting,317,0.000000,1,0.000000,0,0,63,62,62,0.004466,0.003276,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 0]]",p90,sbsh-r1-deleting,630,0.000000,3,0.000000,1,1,63,62,62,0.010538,0.008179,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[9, 0]]",p90,sbsh-rmax-deleting,630,0.000000,3,0.000000,1,1,63,62,62,0.010538,0.008179,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[3, 9]]",p90,sbsh-r1-deleting,415,0.000000,0,0.000000,0,1,63,63,62,0.005384,0.004366,
+datasets/protein_sdb4.txt,"[0,1]",900,"[[3, 9]]",p90,sbsh-rmax-deleting,415,0.000000,0,0.000000,0,1,63,63,62,0.005384,0.004366,

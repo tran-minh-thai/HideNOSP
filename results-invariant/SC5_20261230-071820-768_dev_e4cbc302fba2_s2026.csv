@@ -1,0 +1,30 @@
+# run 20261230-071820-768_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/bible.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 31, 10]]",p30,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.000005,0.000022,4,4,1.000000,4,4,0,,78,77,77,0,0.000000,0.000022,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 31, 10]]",p30,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.000005,0.000022,4,4,1.000000,4,4,0,,78,77,77,0,0.000000,0.000022,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 31, 10]]",p30,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.000010,0.000036,8,4,2.000000,0,0,0,,78,77,77,0,0.000000,0.000036,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 31, 10]]",p30,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.000010,0.000045,8,4,2.000000,0,0,0,,78,77,77,0,0.000000,0.000045,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[356, 356]]",p50,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.001072,0.001781,844,844,1.000000,844,844,0,,78,77,77,0,0.000000,0.001781,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[356, 356]]",p50,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.001072,0.001781,844,844,1.000000,844,844,0,,78,77,77,0,0.000000,0.001781,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[356, 356]]",p50,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.001072,0.001584,844,844,1.000000,0,0,0,,78,77,77,0,0.000000,0.001584,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[356, 356]]",p50,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.001072,0.001584,844,844,1.000000,0,0,0,,78,77,77,0,0.000000,0.001584,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[46, 10, 46]]",p70,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.001225,0.005800,964,964,1.000000,855,855,0,,78,77,77,0,0.000000,0.005800,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[46, 10, 46]]",p70,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.001225,0.005800,964,964,1.000000,855,855,0,,78,77,77,0,0.000000,0.005800,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[46, 10, 46]]",p70,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.001695,0.007846,1334,964,1.383817,0,0,0,,78,77,77,0,0.000000,0.007846,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[46, 10, 46]]",p70,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.001667,0.008370,1312,964,1.360996,0,0,0,,78,77,77,0,0.000000,0.008370,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 46, 10]]",p90,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,1,0.012987,0,0.006855,0.028451,5395,5395,1.000000,4505,4505,0,,78,77,76,1,0.012987,0.028451,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 46, 10]]",p90,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,2,0.025974,0,0.006855,0.029347,5395,5395,1.000000,4465,4465,0,,78,77,75,2,0.025974,0.029347,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 46, 10]]",p90,hha-deleting,"HHA deleting, repeated",,0.000000,4,0.051948,0,0.007301,0.032420,5746,5395,1.065060,0,0,0,,78,77,73,4,0.051948,0.032420,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 46, 10]]",p90,dbsh-deleting,"DBSH deleting, repeated",,0.000000,2,0.025974,0,0.007591,0.037636,5975,5395,1.107507,0,0,0,,78,77,75,2,0.025974,0.037636,77,

@@ -1,0 +1,30 @@
+# run 20261230-072835-896_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/protein_sdb1.txt, format=SPMF, sigma=800, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/protein_sdb1.txt,"[0,1]",800,"[[17, 17]]",p30,cut-hide-deleting,84,0.000000,1,0.000000,0,0,55,54,54,0.000881,0.000659,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[17, 17]]",p30,cut-hide-uniform-deleting,84,0.000000,1,0.000000,0,0,55,54,54,0.001056,0.000715,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[17, 17]]",p30,hha-deleting,117,0.000000,1,0.000000,1,0,55,53,54,0.001382,0.001032,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[17, 17]]",p30,dbsh-deleting,117,0.000000,0,0.000000,0,0,55,54,54,0.001453,0.001040,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[5, 5]]",p50,cut-hide-deleting,214,0.000000,0,0.000000,0,0,55,54,54,0.002409,0.001773,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[5, 5]]",p50,cut-hide-uniform-deleting,214,0.000000,1,0.000000,0,0,55,54,54,0.003005,0.002099,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[5, 5]]",p50,hha-deleting,245,0.000000,1,0.000000,0,0,55,54,54,0.003490,0.002711,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[5, 5]]",p50,dbsh-deleting,248,0.000000,1,0.000000,1,0,55,53,54,0.003872,0.003053,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[9, 9]]",p70,cut-hide-deleting,331,0.000000,1,0.000000,0,0,55,54,54,0.004091,0.002865,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[9, 9]]",p70,cut-hide-uniform-deleting,331,0.000000,1,0.000000,1,1,55,54,54,0.005492,0.003661,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[9, 9]]",p70,hha-deleting,387,0.000000,1,0.000000,1,0,55,53,54,0.006431,0.004561,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[9, 9]]",p70,dbsh-deleting,400,0.000000,1,0.000000,1,0,55,53,54,0.006710,0.004911,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[0, 0]]",p90,cut-hide-deleting,780,0.000000,0,0.000000,0,0,55,54,54,0.008989,0.006480,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[0, 0]]",p90,cut-hide-uniform-deleting,780,0.000000,1,0.000000,0,0,55,54,54,0.010699,0.007383,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[0, 0]]",p90,hha-deleting,831,0.000000,1,0.000000,1,0,55,53,54,0.011721,0.008174,
+datasets/protein_sdb1.txt,"[0,1]",800,"[[0, 0]]",p90,dbsh-deleting,885,0.000000,1,0.000000,1,0,55,53,54,0.012840,0.009005,

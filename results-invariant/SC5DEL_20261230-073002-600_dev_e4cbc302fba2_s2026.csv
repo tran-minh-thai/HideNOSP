@@ -1,0 +1,38 @@
+# run 20261230-073002-600_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=4000, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 6 candidates, 6 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 1 -> 1, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 2 -> 2
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 1]]",p10,cut-hide-deleting,8,0.000000,0,0.000000,0,0,14,13,13,0.000625,0.000521,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 1]]",p10,cut-hide-uniform-deleting,8,0.000000,0,0.000000,0,0,14,13,13,0.000808,0.000703,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 1]]",p10,hha-deleting,17,0.000000,0,0.000000,0,0,14,13,13,0.001055,0.001003,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 1]]",p10,dbsh-deleting,21,0.000000,0,0.000000,0,0,14,13,13,0.000925,0.000795,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4, 4]]",p30,cut-hide-deleting,66,0.000000,0,0.000000,0,0,14,13,13,0.006534,0.005554,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4, 4]]",p30,cut-hide-uniform-deleting,66,0.000000,1,0.000000,1,0,14,12,13,0.007697,0.006573,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4, 4]]",p30,hha-deleting,205,0.000000,3,0.000000,3,0,14,10,13,0.015865,0.013826,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4, 4]]",p30,dbsh-deleting,267,0.000000,3,0.000000,3,0,14,10,13,0.018283,0.016518,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1, 1]]",p50,cut-hide-deleting,252,0.000000,1,0.000000,1,0,14,12,13,0.013732,0.011312,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1, 1]]",p50,cut-hide-uniform-deleting,252,0.000000,1,0.000000,1,0,14,12,13,0.014916,0.011943,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1, 1]]",p50,hha-deleting,606,0.000000,1,0.000000,1,0,14,12,13,0.030199,0.020137,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1, 1]]",p50,dbsh-deleting,760,0.000000,1,0.000000,1,0,14,12,13,0.036473,0.025451,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4]]",p70,cut-hide-deleting,612,0.000000,3,0.000000,3,0,14,9,12,0.045402,0.035391,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4]]",p70,cut-hide-uniform-deleting,612,0.000000,3,0.000000,3,0,14,9,12,0.049872,0.039522,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4]]",p70,hha-deleting,1242,0.000000,3,0.000000,3,0,14,9,12,0.077508,0.065071,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4, 4]]",p70,dbsh-deleting,1611,0.000000,3,0.000000,3,0,14,9,12,0.096218,0.084924,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1]]",p90,cut-hide-deleting,1585,0.000000,1,0.000000,1,0,14,11,12,0.049247,0.027781,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1]]",p90,cut-hide-uniform-deleting,1585,0.000000,1,0.000000,1,0,14,11,12,0.050757,0.028616,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1]]",p90,hha-deleting,2198,0.000000,2,0.000000,1,0,14,11,12,0.081632,0.048945,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[1, 1]]",p90,dbsh-deleting,2531,0.000000,3,0.000000,3,0,14,9,12,0.095746,0.059980,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4]]",p90,cut-hide-deleting,2212,0.000000,2,0.000000,2,0,14,8,10,0.089448,0.061558,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4]]",p90,cut-hide-uniform-deleting,2212,0.000000,2,0.000000,2,0,14,8,10,0.093495,0.065839,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4]]",p90,hha-deleting,2886,0.000000,4,0.000000,4,1,14,7,10,0.131628,0.104712,
+datasets/dna_mt745584.txt,"[0,3]",4000,"[[4, 4]]",p90,dbsh-deleting,3358,0.000000,4,0.000000,4,1,14,7,10,0.159519,0.133224,

@@ -1,0 +1,26 @@
+# run 20261230-071813-954_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5
+# options {machine=dev, dataset=datasets/fifa.txt, format=SPMF, sigma=3000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002268,0.014157,1681,630,2.668254,71,71,0,,54,53,53,0,0.000000,0.014157,53,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17, 17]]",p30,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002268,0.014157,1681,630,2.668254,71,71,0,,54,53,53,0,0.000000,0.014157,53,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17, 17]]",p30,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.002268,0.014016,1681,630,2.668254,0,0,0,,54,53,53,0,0.000000,0.014016,53,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17, 17]]",p30,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.002283,0.014054,1692,630,2.685714,0,0,0,,54,53,53,0,0.000000,0.014054,53,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002566,0.010811,1902,917,2.074155,93,93,0,,54,52,52,0,0.000000,0.010811,52,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17]]",p70,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.002566,0.010811,1902,917,2.074155,93,93,0,,54,52,52,0,0.000000,0.010811,52,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17]]",p70,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.002569,0.010786,1904,917,2.076336,0,0,0,,54,52,52,0,0.000000,0.010786,52,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17, 17]]",p70,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.002630,0.010943,1949,917,2.125409,0,0,0,,54,52,52,0,0.000000,0.010943,52,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17]]",p90,cut-hide-deleting,"CUT-HIDE CutHide[VITAL_NODE, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.003113,0.006574,2307,1512,1.525794,191,191,0,,54,51,51,0,0.000000,0.006574,51,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17]]",p90,cut-hide-uniform-deleting,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence] deleting",,0.000000,0,0.000000,0,0.003113,0.006603,2307,1512,1.525794,192,192,0,,54,51,51,0,0.000000,0.006603,51,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17]]",p90,hha-deleting,"HHA deleting, repeated",,0.000000,0,0.000000,0,0.003114,0.006603,2308,1512,1.526455,0,0,0,,54,51,51,0,0.000000,0.006603,51,
+datasets/fifa.txt,"N=20450,len=741092","[0,1]",3000,"[[17, 17]]",p90,dbsh-deleting,"DBSH deleting, repeated",,0.000000,0,0.000000,0,0.003170,0.006719,2349,1512,1.553571,0,0,0,,54,51,51,0,0.000000,0.006719,51,

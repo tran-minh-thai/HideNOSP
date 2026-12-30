@@ -1,0 +1,18 @@
+# run 20261230-150015-832_dev_e4cbc302fba2_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC5DEL
+# options {machine=dev, dataset=datasets/dna_mt745584.txt, format=SPMF, sigma=4000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, pareto=false, timeLimit=1800, methods=sbsh-r1-deleting,sbsh-rmax-deleting, epsilon=0.5, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 2 candidates, 2 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 0 -> 0, p50: 1 -> 1, p70: 0 -> 0, p90: 1 -> 1
+# closure necessary
+dataset,gap,sigma,sensitive_set,stratum,method_key,mask_count,hf_masked,lost_masked,hf_deleted,lost_deleted,ghost_deleted,frequent_before,frequent_after_deleted,nonsensitive_before,sup_dist_masked,sup_dist_deleted,status
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,sbsh-r1-deleting,628,0.000000,0,0.000000,0,0,6,5,5,0.017957,0.015955,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[1, 1]]",p50,sbsh-rmax-deleting,628,0.000000,0,0.000000,0,0,6,5,5,0.017957,0.015955,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,sbsh-r1-deleting,1114,0.000000,0,0.000000,0,0,6,5,5,0.032302,0.029112,
+datasets/dna_mt745584.txt,"[0,1]",4000,"[[4, 4]]",p90,sbsh-rmax-deleting,1114,0.000000,0,0.000000,0,0,6,5,5,0.032302,0.029112,

@@ -1,0 +1,39 @@
+# cell SC6STEPS road_fines [0,1] sigma=100 distinct S=5 r=1 seq-minimum closure=necessary weights=holders
+# machine ADMIN-PC
+# exit 0 after 74 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = f36cc4fcfe5b
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6STEPS running time per step of each method and its peak heap, one set per stratum
+# run 20261230-032226-665_ADMIN-PC_f36cc4fcfe5b_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 5, pool 245 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 49 -> 4, p30: 49 -> 4, p50: 49 -> 4, p70: 49 -> 4, p90: 49 -> 4
+mining F_sigma(D): 276 patterns, 6870.0 ms
+p10 cut-hide                           73.4 ms  peak heap 30.9 MB (sampled) 35.0 MB (pools)  steps [multi-pattern-greedy, index, band-index, weights, per-sequence-minimum, verify]
+p10 cut-hide-seq-greedy                45.5 ms  peak heap 47.6 MB (sampled) 51.6 MB (pools)  steps [multi-pattern-greedy, index, band-index, verify]
+p10 fph                               158.8 ms  peak heap 169.3 MB (sampled) 169.3 MB (pools)  steps []
+p10 dbph                               45.0 ms  peak heap 68.9 MB (sampled) 76.9 MB (pools)  steps []
+p30 cut-hide                           50.6 ms  peak heap 55.7 MB (sampled) 55.7 MB (pools)  steps [multi-pattern-greedy, index, band-index, weights, per-sequence-minimum, verify]
+p30 cut-hide-seq-greedy                41.3 ms  peak heap 57.0 MB (sampled) 57.0 MB (pools)  steps [multi-pattern-greedy, index, band-index, verify]
+p30 fph                               144.2 ms  peak heap 98.6 MB (sampled) 102.7 MB (pools)  steps []
+p30 dbph                               46.9 ms  peak heap 76.9 MB (sampled) 90.4 MB (pools)  steps []
+p50 cut-hide                           47.5 ms  peak heap 65.0 MB (sampled) 65.0 MB (pools)  steps [multi-pattern-greedy, index, band-index, weights, per-sequence-minimum, verify]
+p50 cut-hide-seq-greedy                45.5 ms  peak heap 65.7 MB (sampled) 65.7 MB (pools)  steps [multi-pattern-greedy, index, band-index, verify]
+p50 fph                               142.9 ms  peak heap 107.5 MB (sampled) 119.5 MB (pools)  steps []
+p50 dbph                               43.8 ms  peak heap 85.6 MB (sampled) 107.3 MB (pools)  steps []
+p70 cut-hide                           70.6 ms  peak heap 94.5 MB (sampled) 99.0 MB (pools)  steps [multi-pattern-greedy, index, band-index, weights, per-sequence-minimum, verify]
+p70 cut-hide-seq-greedy                67.3 ms  peak heap 145.4 MB (sampled) 145.4 MB (pools)  steps [multi-pattern-greedy, index, band-index, verify]
+p70 fph                               155.0 ms  peak heap 241.3 MB (sampled) 251.5 MB (pools)  steps []
+p70 dbph                               49.3 ms  peak heap 157.3 MB (sampled) 161.3 MB (pools)  steps []
+p90 cut-hide                          923.8 ms  peak heap 804.3 MB (sampled) 817.5 MB (pools)  steps [multi-pattern-greedy, index, band-index, weights, per-sequence-minimum, verify]
+p90 cut-hide-seq-greedy               688.1 ms  peak heap 2670.1 MB (sampled) 2670.1 MB (pools)  steps [multi-pattern-greedy, index, band-index, verify]
+p90 fph                               172.8 ms  peak heap 1405.1 MB (sampled) 1409.1 MB (pools)  steps []
+p90 dbph                              104.5 ms  peak heap 1367.7 MB (sampled) 1375.7 MB (pools)  steps []
+done in 71.2 s

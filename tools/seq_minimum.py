@@ -24,11 +24,11 @@ check  compares, instance by instance, the new files with the official files of 
            every other method with a row for the instance.
        It prints one line per cell and the totals, every count with its denominator, and exits with 1 when a cell or an
        instance is missing or a comparison fails.
-timed  compares the timed files of the same cells (SC6STEPS with r = 1, the batches g13-steps-seq5 and
-       g13-steps-seq5-ssph of tools/campaign.py, preregistration section 36) with the count files: each timed sensitive
+timed  compares the timed files of the same cells (SC6STEPS with r = 1, the batch g13-steps-seq5 of
+       tools/campaign.py, preregistration sections 36 and 37) with the count files: each timed sensitive
        set is the first set its stratum has in the count file, the repetitions of a method agree, and its number of
-       masks and Lost equal those of its count row (cut-hide and cut-hide-seq-greedy in the files of --counts; FPH,
-       DBPH and SSPH in the official files). This shows that the code that was timed gives the output that was counted.
+       masks and Lost equal those of its count row (cut-hide and cut-hide-seq-greedy in the files of --counts; FPH
+       and DBPH in the official files). This shows that the code that was timed gives the output that was counted.
        A method stopped at its limit on either side is counted and left out. It exits with 1 when a comparison fails,
        when nothing was compared, or when a cell has no timed file (unless --partial, while the batches still run).
 limits the sensitivity to the node limit of the search (preregistration section 35): every cell in which fewer than
@@ -57,7 +57,8 @@ NEW_KEY = "cut-hide"
 EARLIER_KEY = "cut-hide-seq-greedy"
 MARK = "minimumPerSequence"
 SOURCE_BATCHES = ("g9-seq1-s5", "g9-seq1-new")
-TIMED_BATCHES = ("g13-steps-seq5", "g13-steps-seq5-ssph")
+# The lot g13-steps-seq5-ssph was dropped before any of its cells ran (preregistration section 37).
+TIMED_BATCHES = ("g13-steps-seq5",)
 LIMIT_KEYS = ("cut-hide-seq-n20k", "cut-hide-seq-n2m")     # 20,000 and 2,000,000 nodes; cut-hide has 200,000
 LIMIT_METHODS = ",".join(LIMIT_KEYS)
 PROVEN_SHARE = 0.999

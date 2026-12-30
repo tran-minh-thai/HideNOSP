@@ -141,8 +141,8 @@ masks of least size there (preregistration section 35), and no timed row existed
 
     g13-steps-seq5              SC6STEPS with r = 1 on the five-pattern cells of g9-seq1-s5 and g9-seq1-new: cut-hide,
                                 cut-hide-seq-greedy (the earlier rule), fph and dbph
-    g13-steps-seq5-ssph         the same cells with ssph alone: by far the slowest method, in a lot of its own so that
-                                the lot above ends first
+    g13-steps-seq5-ssph         the same cells with ssph alone; DROPPED before any of its cells ran (preregistration section 37),
+                                kept here as the record of what was planned
 
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and

@@ -2176,3 +2176,30 @@ seconds named above, and one trial cell under a scratch machine label, whose tim
 cells on the measuring machine exists.
 
 **Unchanged:** all of sections 1–35.
+
+## 37. Addendum of 2026-12-30 — the timed lot of SSPH is dropped (decision of the author, before any of its rows exists)
+
+`g13-steps-seq5-ssph` of section 36 is not run. The first lot, `g13-steps-seq5`, is unchanged and runs to its end.
+
+**Why.** The lot was planned wider than the paper needs. No statement of the paper rests on the running time of SSPH
+with five sensitive patterns:
+- its masks and Lost on these cells are counted (877 of the 910 sets, those on which it ends);
+- its running time is measured with one sensitive pattern under the same limit r = 1, on the same machine (54 cells,
+  257 sets), and is reported from there in the two readings of section 36. Time of the method alone: CUT-HIDE is
+  faster on 173 of the 257 sets. With the median mining time of the cell added to CUT-HIDE: on 85 of the 257;
+- with five patterns the first lot times FPH and DBPH, the two fast methods, which is the comparison unfavourable to
+  CUT-HIDE.
+The lot would take about 21 hours of the measuring machine.
+
+**What follows.**
+- H36.2 is not tested. The paper makes no claim about the running time of SSPH with five patterns, in either
+  direction, and says that SSPH is timed with one pattern only.
+- The two readings of section 36 with five patterns are given against FPH and DBPH.
+- If the lot starts before it is stopped by hand, the cells it completes are kept as files, named as rows of a dropped
+  lot, and used for no statement. (Added after the stop, the same day: it was stopped in its first cell; no cell
+  completed.)
+
+**What was seen before this section.** The timed rows of the first 26 cells of the first lot (none of SSPH), the count
+rows of section 35, and the one-pattern times named above. No timed row of SSPH with five patterns exists.
+
+**Unchanged:** all of sections 1–36 except what is named here.

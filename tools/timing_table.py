@@ -55,6 +55,10 @@ METHODS = (OURS, "cut-hide-rw", "cut-hide", UNMINED, "cut-hide-seq-greedy", "hha
 CAPS = (("cut-hide-rw", 0), (OURS + "@passes5", 5), (OURS + "@passes10", 10), (OURS + "@passes25", 25), (OURS, 50))
 MINING = "mine-frequent"
 BLOCKS = ("main", "new", "seq1", "seq5", "unmined")
+# block unmined: how many times as long the first method runs as the second on a set, preregistration section 40
+PAIRS = ((UNMINED, OURS), (UNMINED, "cut-hide"), ("cut-hide-uniform-deleting", UNMINED),
+         ("cut-hide-uniform-deleting", "hha-deleting"), ("cut-hide-uniform-deleting", "dbsh-deleting"),
+         ("hha-deleting", "hha"), ("dbsh-deleting", "dbsh"))
 OURS_IN = {"seq5": "cut-hide", "unmined": UNMINED}      # the key of CUT-HIDE in a block; OURS elsewhere
 
 
@@ -194,6 +198,20 @@ def join(root, records, info):
     return compared
 
 
+def paired(by):
+    """{(a, b): sets, the median over the sets of time of a over time of b, sets on which a takes longer} for PAIRS."""
+    out = {}
+    for a, b in PAIRS:
+        if a not in by or b not in by:
+            continue
+        other = {(r["cell"], r["set"]): r["ms"] for r in by[b]}
+        values = [r["ms"] / other[r["cell"], r["set"]] for r in by[a] if (r["cell"], r["set"]) in other]
+        if not values:
+            raise Broken("%s and %s have no set in common" % (a, b))
+        out[a, b] = {"n": len(values), "ratio": statistics.median(values), "longer": sum(v > 1 for v in values)}
+    return out
+
+
 def compute(root=REPO, machine="", want="necessary"):
     """Every number of the report as plain data; raises Broken when a check fails."""
     records, mining, statuses, info = load(root, machine, want)
@@ -241,6 +259,8 @@ def compute(root=REPO, machine="", want="necessary"):
                                      # paired by set: how many times as long CUT-HIDE runs as the method
                                      "ratio": {m: ratio(m, v, False) for m, v in by.items() if m != key},
                                      "ratio_mined": {m: ratio(m, v, True) for m, v in by.items() if m != key}}
+            if block == "unmined":
+                groups[(scope, size)]["paired"] = paired(by)
         out["blocks"][block] = {"cells": len(mined), "timed": len(here), "groups": groups,
                                 "cv_median": statistics.median(r["cv"] for r in here)}
     return out
@@ -269,6 +289,8 @@ def report(data):
             lines.append("   %-26s %5d %12.3f   (cells, not sets)" % ("mine F_sigma", g["cells"], g["mine_ms"]))
             ours = g["methods"][OURS_IN.get(block, OURS)]
             lines.append("   %-26s %5d %12.3f" % ("CUT-HIDE and its mining", ours["n"], ours["ms_mined"]))
+            for (a, b), v in g.get("paired", {}).items():
+                lines.append("   %s / %s: median %.2f; longer on %d of %d sets" % (a, b, v["ratio"], v["longer"], v["n"]))
             lines.append("   steps of CUT-HIDE, share of the summed time (median ms): " + "; ".join(
                 "%s %.1f%% (%.1f)" % (s, 100 * v["share"], v["ms"])
                 for s, v in sorted(g["steps"].items(), key=lambda e: -e[1]["share"])))

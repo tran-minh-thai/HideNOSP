@@ -1238,6 +1238,109 @@ def put_no_mining(nums, totals, src):
     nums.put("nomine.extra_masks.max", max(extra), src)
 
 
+def deletion_numbers(nums):
+    """The release without mask symbols (tools/deletion_release.py, whose checks stop on a missing or unhidden set)."""
+    import deletion_release
+    try:
+        groups = deletion_release.collect(ROOT, "dev", tuple(deletion_release.LOTS))
+    except deletion_release.Broken as e:
+        raise Missing("deletion: %s" % e)
+    put_deletion(nums, groups, "deletion_release.py report --machine=dev --lot=main,sbsh")
+
+
+def put_deletion(nums, groups, src):
+    """Totals per number of patterns and scope of CUT-HIDE (with and without F_sigma(D)) against the masks it needs when
+    the symbols stay and against each repeated baseline, and the relations the text states: with one pattern never more
+    deletions than a baseline; in every group fewer deletions in total than each."""
+    import deletion_release as dr
+    baselines = [k for lot in dr.LOTS.values() for k in lot if k not in (dr.OURS, dr.UNIFORM)]
+    if set(groups) != {(b, k) for b in dr.BLOCKS for k in ("distinct", "repeated")}:
+        raise Missing("deletion: groups %s" % sorted(groups))
+    surplus, ratios = {}, {}
+    for (block, kind), records in groups.items():
+        name = "delete.%s.%s" % (kind, "s1" if block == "one" else "s5")
+        t = dr.tally(records, dr.OURS, "masks")
+        if t["n"] != len(records):
+            raise Missing("deletion, %s: a set without its masks" % name)
+        nums.put(name + ".sets", len(records), src)
+        nums.put(name + ".deleted", t["deleted", "here"], src)
+        nums.put(name + ".masks", t["deleted", "there"], src)
+        nums.put(name + ".as_masks", t["deleted", "equal"], src)
+        if (block, kind) == ("one", "distinct") and t["deleted", "equal"] != len(records):
+            raise Missing("deletion: with one distinct-item pattern the deletions differ from the masks on some set; the text says never")
+        surplus[block, kind] = t["deleted", "here"] / t["deleted", "there"] - 1
+        nums.put(name + ".surplus", surplus[block, kind], src)
+        plain = dr.tally(records, dr.UNIFORM, dr.OURS)
+        for what in ("deleted", "lost", "ghost"):
+            nums.put("%s.unweighted.%s" % (name, what), plain[what, "here"], src)
+            nums.put("%s.%s" % (name, "ours." + what), plain[what, "there"], src)
+        for k in baselines:
+            t = dr.tally(records, dr.OURS, k)
+            label = "%s.%s" % (name, k.replace("-deleting", ""))
+            nums.put(label + ".n", t["n"], src)
+            for what in ("deleted", "lost", "ghost"):
+                nums.put("%s.%s.ours" % (label, what), t[what, "here"], src)
+                nums.put("%s.%s.other" % (label, what), t[what, "there"], src)
+                nums.put("%s.%s.ours_more" % (label, what), t[what, "more"], src)
+                nums.put("%s.%s.ours_fewer" % (label, what), t[what, "fewer"], src)
+            if not t["n"] or not t["deleted", "here"] < t["deleted", "there"]:
+                raise Missing("deletion, %s: CUT-HIDE does not delete fewer events in total" % label)
+            if block == "one" and t["deleted", "more"]:
+                raise Missing("deletion, %s: more deletions than a baseline on %d sets" % (label, t["deleted", "more"]))
+            ratios[block, kind, k] = t["deleted", "there"] / t["deleted", "here"]
+            nums.put(label + ".ratio", ratios[block, kind, k], src)
+    for block, size in (("one", "s1"), ("five", "s5")):
+        for kind in ("distinct", "repeated"):
+            values = [ratios[block, kind, k] for k in baselines]
+            nums.put("delete.%s.%s.ratio.min" % (kind, size), min(values), src)
+            nums.put("delete.%s.%s.ratio.max" % (kind, size), max(values), src)
+    # The two kinds of patterns together, and per dataset the least saving, for the sentences of the text.
+    for block, size in (("one", "s1"), ("five", "s5")):
+        records = [r for (b, _), rows in sorted(groups.items()) for r in rows if b == block]
+        name = "delete.both.%s" % size
+        t = dr.tally(records, dr.OURS, "masks")
+        nums.put(name + ".sets", len(records), src)
+        nums.put(name + ".surplus", t["deleted", "here"] / t["deleted", "there"] - 1, src)
+        plain = dr.tally(records, dr.UNIFORM, dr.OURS)
+        nums.put(name + ".unweighted.surplus", plain["deleted", "here"] / plain["deleted", "there"] - 1, src)
+        nums.put(name + ".unweighted.lost_ratio", plain["lost", "here"] / plain["lost", "there"], src)
+        savings = {}
+        for k in baselines:
+            t = dr.tally(records, dr.OURS, k)
+            label = "%s.%s" % (name, k.replace("-deleting", ""))
+            if t["n"] != len(records):
+                raise Missing("deletion, %s: %d of %d sets finished" % (label, t["n"], len(records)))
+            if t["deleted", "more"]:
+                raise Missing("deletion, %s: more deletions on %d sets; the text says never" % (label, t["deleted", "more"]))
+            for what in ("deleted", "lost", "ghost"):
+                if t[what, "here"] >= t[what, "there"]:
+                    raise Missing("deletion, %s: CUT-HIDE does not have the smaller total of %s" % (label, what))
+                savings[what, k] = 1 - t[what, "here"] / t[what, "there"]
+                nums.put("%s.%s.saving" % (label, what), savings[what, k], src)
+                nums.put("%s.%s.fewer_share" % (label, what), t[what, "fewer"] / t["n"], src)
+                nums.put("%s.%s.more_share" % (label, what), t[what, "more"] / t["n"], src)
+        for what in ("deleted", "lost", "ghost"):
+            values = [savings[what, k] for k in baselines]
+            nums.put("%s.%s.saving.min" % (name, what), min(values), src)
+            nums.put("%s.%s.saving.max" % (name, what), max(values), src)
+            more = [dr.tally(records, dr.OURS, k)[what, "more"] / len(records) for k in baselines]
+            nums.put("%s.%s.more_share.max" % (name, what), max(more), src)
+        rows = [{"size": size, "method": k.replace("-deleting", ""),
+                 "deleted": sum(r[k][0] for r in records), "lost": sum(r[k][1] for r in records),
+                 "ghost": sum(r[k][2] for r in records), "n": len(records)}
+                for k in [dr.OURS, dr.UNIFORM] + baselines]
+        nums.table("deletion_%s" % size, ["method"], rows, src)
+    # Where the least number of deletions saves little: one pattern, per dataset and baseline.
+    weakest = {}
+    for name in sorted({r["dataset"] for (b, _), rows in groups.items() if b == "one" for r in rows}):
+        records = [r for (b, _), rows in groups.items() if b == "one" for r in rows if r["dataset"] == name]
+        weakest[name] = max(1 - sum(r[dr.OURS][0] for r in records) / sum(r[k][0] for r in records) for k in baselines)
+    small = sorted(d for d, v in weakest.items() if v < 0.05)
+    if small != ["bpi2012", "fifa"]:
+        raise Missing("deletion: the datasets with a saving below 5 %% are %s; the text names bpi2012 and fifa" % small)
+    nums.put("delete.both.s1.small_saving.max", max(weakest[d] for d in small), src)
+
+
 def seq_one_numbers(nums, machine):
     """HIDE-SEQ with r = 1: CUT-HIDE against the methods of Zhao et al. (tools/zhao_comparison.py) and the share of the
     sequences whose number of masks is proven least (tools/seq_minimum.py check)."""
@@ -1607,6 +1710,38 @@ def datasets_table(nums):
 
 # ---------------------------------------------------------------- timing and platform
 
+def put_unmined(nums, block, src):
+    """Generation 14: CUT-HIDE without F_sigma(D) against HHA and DBSH, which read the same input, with the symbols kept
+    and with the events deleted. The relations the text states: slower than both in every group when the symbols stay."""
+    import timing_table as tt
+    if block is None or sorted(block["groups"]) != [(s, z) for s in ("distinct", "repeated") for z in (1, 5, 10)]:
+        raise Missing("timing without F_sigma(D): groups %s" % (sorted(block["groups"]) if block else None))
+    nums.put("time.unmined.n_cells", block["cells"], src)
+    groups, gone = block["groups"], "cut-hide-uniform-deleting"
+    for label, sizes in (("s1", (1,)), ("several", (5, 10))):
+        here = [groups[s, z] for s in ("distinct", "repeated") for z in sizes]
+        for m in ("hha", "dbsh"):
+            values = [g["ratio"][m] for g in here]
+            if min(values) <= 1:
+                raise Missing("timing without F_sigma(D): not slower than %s in some group: %s" % (m, values))
+            nums.put("time.unmined.%s.%s.min" % (label, m), min(values), src)
+            nums.put("time.unmined.%s.%s.max" % (label, m), max(values), src)
+    for label, size in (("s1", 1), ("s5", 5)):
+        here = [groups[s, size]["paired"] for s in ("distinct", "repeated")]
+        for m in ("hha", "dbsh"):
+            values = [g[gone, m + "-deleting"]["ratio"] for g in here]
+            nums.put("time.deleting.%s.%s.min" % (label, m), min(values), src)
+            nums.put("time.deleting.%s.%s.max" % (label, m), max(values), src)
+        values = [g[gone, tt.UNMINED]["ratio"] for g in here]
+        nums.put("time.deleting.%s.keeping.min" % label, min(values), src)
+        nums.put("time.deleting.%s.keeping.max" % label, max(values), src)
+    nums.put("time.unmined.longest_ms", max(g["methods"][m]["ms_max"] for g in groups.values() for m in (tt.UNMINED, gone)
+                                            if m in g["methods"]), src)
+    nums.table("timing_unmined", ["scope", "size", "method"],
+               [{"scope": s, "size": z, "method": m, "n": g["methods"][m]["n"], "median_ms": g["methods"][m]["ms"]}
+                for (s, z), g in sorted(groups.items()) for m in tt.METHODS if m in g["methods"]], src)
+
+
 def timing(nums, machine):
     """The running times of batch g10-steps. Block main gives the timing table; the steps are those of CUT-HIDE."""
     import timing_table as tt
@@ -1666,6 +1801,7 @@ def timing(nums, machine):
                               % (reading, m, values))
             nums.put("time.%s.seqone_%s.min" % (reading, m), min(values), src)
             nums.put("time.%s.seqone_%s.max" % (reading, m), max(values), src)
+    put_unmined(nums, data["blocks"].get("unmined"), src)
     margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
     if margin <= 1:
         raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")
@@ -1753,7 +1889,7 @@ def platform(nums, machine):
 # ---------------------------------------------------------------- main
 
 TIMING_PREFIXES = ("time.", "platform.")
-TIMING_TABLES = ("timing", "timing_steps")
+TIMING_TABLES = ("timing", "timing_steps", "timing_unmined")
 
 
 def build(machine, small_machine):
@@ -1782,7 +1918,7 @@ def build(machine, small_machine):
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
                     [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
                      lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
-                     lambda: seq_one_numbers(nums, machine)] if RULE[0] == "necessary" else []):
+                     lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
     for scope, key in (("distinct", "h2.n"), ("repeated", "h2r.n")):
@@ -2525,6 +2661,45 @@ def self_test():
         data = copy.deepcopy(real_nm)
         data[block][key] = value
         expect_stop("no mining: " + name, lambda: put_no_mining(Numbers(), data, "t"))
+    # The release without mask symbols: the same.
+    import deletion_release as dr
+    real_del = dr.collect(ROOT, "dev", tuple(dr.LOTS))
+    put_deletion(Numbers(), real_del, "t")
+
+    def changed(edit):
+        copy = {g: [dict(r) for r in rows] for g, rows in real_del.items()}
+        edit(copy)
+        return copy
+
+    for name, edit in (
+            ("a group is missing", lambda d: d.pop(("five", "distinct"))),
+            ("a baseline deletes fewer on one set with one pattern",
+             lambda d: d["one", "repeated"][0].update({"hha-deleting": (0, 0, 0)})),
+            ("a baseline deletes fewer in total with five",
+             lambda d: [r.update({"dbsh-deleting": (0, 0, 0)}) for r in d["five", "distinct"]]),
+            ("one distinct-item pattern with one mask less", lambda d: d["one", "distinct"][0].update(masks=d["one", "distinct"][0]["masks"] - 1)),
+            ("one set with five patterns where a baseline deletes fewer",
+             lambda d: d["five", "repeated"][0].update({"hha-deleting": (0, 0, 0)})),
+            ("a baseline loses fewer in total",
+             lambda d: [r.update({"hha-deleting": (r["hha-deleting"][0], 0, 9)}) for k in ("distinct", "repeated") for r in d["one", k]]),
+            ("another dataset where little is saved",
+             lambda d: [r.update({k: (r["cut-hide-deleting"][0], 99, 99) for k in ("hha-deleting", "dbsh-deleting", "sbsh-r1-deleting", "sbsh-rmax-deleting")})
+                        for k in ("distinct", "repeated") for r in d["one", k] if r["dataset"] == "bible"]),
+            ("a baseline never finishes", lambda d: [r.update({"sbsh-r1-deleting": None}) for r in d["five", "repeated"]])):
+        data = changed(edit)
+        expect_stop("deletion: " + name, lambda: put_deletion(Numbers(), data, "t"))
+    # The times without F_sigma(D): the same.
+    import timing_table as tt
+    unmined = tt.compute(ROOT, "ADMIN-PC", "necessary")["blocks"]["unmined"]
+    put_unmined(Numbers(), unmined, "t")
+    for name, change in (
+            ("a group is missing", lambda b: b["groups"].pop(("distinct", 5))),
+            ("as fast as HHA with one pattern", lambda b: b["groups"]["distinct", 1]["ratio"].update(hha=1.0)),
+            ("faster than DBSH with ten", lambda b: b["groups"]["repeated", 10]["ratio"].update(dbsh=0.9))):
+        block = copy.deepcopy(unmined)
+        change(block)
+        expect_stop("timing without F_sigma(D): " + name, lambda: put_unmined(Numbers(), block, "t"))
+    expect_stop("timing without F_sigma(D): no block", lambda: put_unmined(Numbers(), None, "t"))
     # HIDE-SEQ with r = 1 against the methods of Zhao et al.: the same.
     import seq_minimum
     import zhao_comparison

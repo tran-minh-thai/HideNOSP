@@ -2203,3 +2203,50 @@ The lot would take about 21 hours of the measuring machine.
 rows of section 35, and the one-pattern times named above. No timed row of SSPH with five patterns exists.
 
 **Unchanged:** all of sections 1–36 except what is named here.
+
+## 38. Addendum of 2026-12-30 — CUT-HIDE without the frequent patterns (decision of the author, before any official row of the new cells)
+
+**Why.** CUT-HIDE is the one compared method that takes F_sigma(D) as input besides the two rivals built on it, and
+mining it takes longer than hiding. Hiding does not need it: whether a pattern is hidden depends on the sensitive
+patterns, the threshold and the gap constraint. F_sigma(D) enters only the position weights, which choose among
+solutions by the non-sensitive patterns they lose. The paper is to say what the mining step buys, and to give a mode
+without it for a data holder whose sensitive patterns are fixed by a policy and who has not mined the data.
+
+**The method.** The existing key `cut-hide-uniform` (`CutHideConfig.uniformWeights()`): the same index over the
+sensitive patterns, the same exact curves, allocation, greedy rule and per-sequence minimum, every weight zero, no
+later stage. No Java file changes.
+
+**Runs** (`tools/no_mining.py`, counts, development machine, one row per sensitive set, the sets of the official
+comparison):
+- HIDE-DB with 5, 10 and 20 patterns: the 34, 27 and 21 cells of `g3-sc3-s5`, `-s10`, `-s20`;
+- HIDE-SEQ with r = 1: the 70 one-pattern and 48 five-pattern cells of `g9-seq1-s1`, `-s5` and `-new`;
+- HIDE-DB with one pattern is not run again: its rows are those of `g7-sens-uniform`.
+Reference rows: CUT-HIDE (`cut-hide-rw-ls`) and the baselines from generation 8 where it ran the cell again, else from
+generation 3; under HIDE-SEQ, FPH, DBPH and SSPH from generations 9 and 11, and with five patterns `cut-hide` from the
+count files of section 35.
+
+**Analysis.** `tools/no_mining.py report`: per block, against CUT-HIDE with F_sigma(D) and against each other method,
+the totals of masks and of Lost on the sets both finish, and the numbers of sets with fewer, as many and more. No test
+is added. Checks that stop it: other sensitive sets, another number of frequent patterns, a set that is not hidden, a
+row that used weights, and two numbers of masks that are both proven least and differ.
+
+**Expected, written before the runs.**
+- H38.1: under HIDE-SEQ with r = 1 the number of masks equals that of CUT-HIDE with F_sigma(D) on every set on which
+  every sequence is proven in both runs (it must, the weights only break ties; a difference is a defect).
+- H38.2: in every block the total of Lost is higher without F_sigma(D), and more sets lose more than lose fewer.
+- H38.3: under HIDE-DB with several patterns the total of masks is not higher without F_sigma(D): the greedy score
+  then has nothing to trade masks for.
+- H38.4: under HIDE-DB with several patterns it uses fewer masks than HHA and than DBSH on at least 90 % of the sets.
+- Against the Lost of FPH and DBPH under HIDE-SEQ no direction is expected.
+Each is reported with its counts whichever way it turns out.
+
+**Time.** The running time of this mode is to be measured on the measuring machine in the next timed batch. Until then
+the paper gives no number for it. Subtracting steps of a timed run of CUT-HIDE is not a measurement of this mode.
+
+**What was seen before this section.** The one-pattern rows of `g7-sens-uniform` (853 sets: masks equal on 853, Lost
+9,343 against 4,299), and a probe of 13 cells with five patterns in a scratch clone, whose files are not kept:
+HIDE-SEQ, 128 sets, masks 537,653 in both runs, Lost 7,611 against 5,920 (DBPH 7,697, FPH 6,820); HIDE-DB, 85 sets,
+masks 108,604 against 110,094, Lost 1,447 against 789, fewer masks than HHA and DBSH on 85 of 85. The expectations
+above were written after it.
+
+**Unchanged:** all of sections 1–37.

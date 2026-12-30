@@ -4,6 +4,7 @@ package hidenosp.exp;
 import hidenosp.baseline.Dbsh;
 import hidenosp.baseline.GaHybrid;
 import hidenosp.baseline.Hha;
+import hidenosp.baseline.HideDeleteRepeat;
 import hidenosp.baseline.HidingMethod;
 import hidenosp.baseline.IlpExact;
 import hidenosp.baseline.OccurrenceCountHeuristic;
@@ -731,6 +732,25 @@ public final class Sc3MainComparison implements Scenario {
             }
             case "cut-hide-uniform":
                 return new CutHide(CutHideConfig.uniformWeights());
+            // The release without mask symbols (preregistration section 39): the positions of the sanitization are the
+            // events to delete, and the row to read is that of the deleted database (SC5DEL). CUT-HIDE solves the
+            // deletion problem itself; the baselines are run again on what the deletion left until nothing is at sigma.
+            case "cut-hide-deleting":
+                return ((CutHide) create("cut-hide", problem, frequent, sigma, epsilon, seed, context)).deleting();
+            case "cut-hide-uniform-deleting":
+                return new CutHide(CutHideConfig.uniformWeights()).deleting();
+            case "hha-deleting":
+            case "dbsh-deleting":
+                return new HideDeleteRepeat(name.substring(0, name.indexOf('-')).toUpperCase(Locale.ROOT), (round, k) ->
+                        create(name.substring(0, name.indexOf('-')), round, Map.of(), sigma, epsilon, seed, context));
+            case "sbsh-r1-deleting":
+            case "sbsh-rmax-deleting": {
+                // SBSH reads the supports of the frequent patterns, so F_sigma is mined again before every later round.
+                String masking = name.toLowerCase(Locale.ROOT).replace("-deleting", "");
+                return new HideDeleteRepeat(masking.toUpperCase(Locale.ROOT), (round, k) -> create(masking, round,
+                        k == 0 ? frequent : FrequentPatterns.mine(round.database(), round.gap(),
+                                round.maxPatternLength(), sigma), sigma, epsilon, seed, context));
+            }
             case "occurrence":
                 return new OccurrenceCountHeuristic();
             case "hh":

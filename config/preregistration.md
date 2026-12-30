@@ -2250,3 +2250,57 @@ masks 108,604 against 110,094, Lost 1,447 against 789, fewer masks than HHA and 
 above were written after it.
 
 **Unchanged:** all of sections 1–37.
+
+## 39. Addendum of 2026-12-30 — the release without mask symbols (decision of the author, before any official row)
+
+**Why.** Every result so far keeps the mask symbol in the released sequence. A data holder may not want to publish it,
+since it shows where something was removed. Deleting the masked events afterwards does not work: the sequences close up,
+events come nearer to one another, and the rows of SC5 (batch `g10-del`) show that most patterns hidden by
+masks is frequent again. The paper is to give CUT-HIDE a mode that hides when the events are deleted.
+
+**The problem.** Find the least set R of events such that every sensitive pattern has sup_NO below sigma in the
+sequences without R, the gaps being counted over the events that stay. Here g- = 0.
+
+**The method** (`cut-hide-deleting`; `cut-hide-uniform-deleting` without F_sigma(D)).
+- One pattern, any number of repeated items: the dynamic program of CUT-HIDE with one transition changed. A masked event
+  still counts in the distance back to the latest reachable node of a level, a deleted one does not. The state space and
+  the allocation across sequences are unchanged. The number of deleted events is the least possible.
+- Several patterns: the greedy of CUT-HIDE with the gain of an event measured on the sequence with the event gone
+  (`DeletionGreedy`); a heuristic, as the greedy for masks is.
+- With g- = 0 an occurrence that survives masking R survives deleting R, so a set that hides when deleted hides when
+  masked, and the least number of deletions is at least the least number of masks. It can be more: a, b under [0,0] in
+  a, a, b, b needs one mask and two deletions.
+
+**The baselines** (`hha-deleting`, `dbsh-deleting`, `sbsh-r1-deleting`, `sbsh-rmax-deleting`). None of the papers defines
+a release without symbols. Each method is run unchanged, its masked events are deleted, and it is run again on the
+shortened sequences until no sensitive pattern is at sigma (`HideDeleteRepeat`). The names say what is run; they are not
+methods of those papers.
+
+**Runs** (`tools/deletion_release.py`, counts, development machine, four sets per stratum): the 54 one-pattern cells of
+`g10-del` and the 34 five-pattern cells of `g3-sc3-s5`, scenario SC5. Lot `main` first, lot `sbsh` after it, because
+SBSH needs F_sigma mined again before every round. Reference for the symbols kept: the official rows of CUT-HIDE.
+
+**Analysis.** `report`: per number of patterns and kind of pattern, totals of deleted events, of Lost and of Ghost on the
+sets both sides finish, and the sets with fewer, as many and more. Lost and Ghost are counted on F_sigma mined on the
+released database. No test is added. The checks that stop it are listed in the tool.
+
+**Expected, written before the runs.**
+- H39.1: no released database of any arm holds a sensitive pattern at or above sigma (by construction).
+- H39.2: with one pattern CUT-HIDE deletes no more events than any baseline on every set (it must; a set where it does is
+  a defect) and fewer than HHA and than DBSH on at least 90 % of the sets.
+- H39.3: with one pattern of distinct items the least number of deletions equals the least number of masks on at least
+  95 % of the sets; with repeated items the total is between 5 % and 25 % higher.
+- H39.4: with five patterns CUT-HIDE deletes fewer events than HHA and than DBSH on at least 95 % of the sets.
+- H39.5: in total CUT-HIDE has fewer Lost and fewer Ghost than HHA and than DBSH, with one and with five patterns.
+- H39.6: with five patterns the variant without F_sigma(D) deletes no more events in total and has more Lost.
+Each is reported with its counts whichever way it turns out.
+
+**What was seen before this section.** A probe in a scratch clone (75 cells, one set per stratum, 361 sets; its files
+are not in this repository) with two heuristics in place of the exact program: totals of deleted events with one
+repeated-item pattern 269,246 against 332,719 (DBSH) and 309,411 (HHA), 222,309 masks; with five repeated-item patterns
+720,598 against 966,965 and 1,155,131. The exact program was compared with every subset on 194,365 small instances
+(417,825 targets, no difference) and run on five cells, one set per stratum, next to the baselines.
+
+**Time.** To be measured on the measuring machine in the next timed batch; until then the paper gives none.
+
+**Unchanged:** all of sections 1-38.

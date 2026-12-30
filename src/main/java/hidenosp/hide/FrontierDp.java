@@ -145,6 +145,29 @@ public final class FrontierDp {
      */
     public static Curve solve(Pattern pattern, EventSequence sequence, GapConstraint gap,
                               long[] positionWeight, Order objective) {
+        return solve(pattern, sequence, gap, positionWeight, objective, false);
+    }
+
+    /**
+     * The same curve for a release in which the chosen events are deleted, so that the sequence closes up:
+     * {@code masks[t]} is the least number of deleted events that bring sup_NO of the shortened sequence down to at
+     * most t. The gaps are then counted over the events that stay, so a deleted event does not add to the distance
+     * back to the latest reachable node of any level, while a masked one does; nothing else changes, and the state
+     * space is the same. An event whose item is not in the pattern is never deleted: its removal only shortens gaps,
+     * which with g- = 0 removes no occurrence.
+     */
+    public static Curve solveDeleting(Pattern pattern, EventSequence sequence, GapConstraint gap,
+                                      long[] positionWeight, Order objective) {
+        for (int e : sequence.events()) {
+            if (e == EventSequence.MASK) {
+                throw new IllegalArgumentException("a sequence released without mask symbols holds none");
+            }
+        }
+        return solve(pattern, sequence, gap, positionWeight, objective, true);
+    }
+
+    private static Curve solve(Pattern pattern, EventSequence sequence, GapConstraint gap,
+                               long[] positionWeight, Order objective, boolean deleting) {
         if (!applies(gap)) {
             throw new IllegalArgumentException("FrontierDp needs g- = 0, got " + gap
                     + "; with g- > 0 the latest reachable node no longer dominates");
@@ -213,8 +236,15 @@ public final class FrontierDp {
                     if (e == null) {
                         continue;
                     }
-                    // Mask position i: none of its nodes is reachable.
-                    carry(d, next, m, g, none, -1, 0, capableLevel);
+                    // Mask position i: none of its nodes is reachable. Delete it: the same, and position i does
+                    // not count in the distance of a later position either.
+                    if (deleting) {
+                        for (int j = 0; j < m - 1; j++) {
+                            next[j] = d[j] == FAR || d[j] > g + 1 ? none : unbounded ? 0 : d[j] - 1;
+                        }
+                    } else {
+                        carry(d, next, m, g, none, -1, 0, capableLevel);
+                    }
                     relax(after, encode(next, base), budgets, c,
                             new Entry(e.masks() + 1, e.weight() + w, new Chain(i, e.chain())),
                             objective);

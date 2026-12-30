@@ -47,6 +47,9 @@ import java.util.TreeSet;
  * for distinct items only (P1, P2, P6(b)), the lambda sweep brackets the weight, and a
  * repeated-item pattern gets the cut of P3. With several patterns the problem is
  * NP-hard (L4a) and this class runs the greedy of step 7.
+ *
+ * <p>{@link #deleting} selects the release without mask symbols: the events of R are deleted, the sequences
+ * close up, and every sensitive pattern is below the threshold in the shortened sequences.
  */
 public final class CutHide implements HidingMethod {
 
@@ -56,6 +59,7 @@ public final class CutHide implements HidingMethod {
     private double[][] explicitWeights;
     private boolean weightsInEverySequence;
     private boolean fullBand;
+    private boolean deleting;
     /** The band filter of the last problem; one immutable value, so an instance shared by threads stays safe. */
     private volatile BandFilter bandFilter;
 
@@ -83,7 +87,21 @@ public final class CutHide implements HidingMethod {
     public String name() {
         return "CUT-HIDE " + config + (perSequenceNodes == OccurrenceHittingSet.NODE_LIMIT
                 && perSequenceOccurrences == OccurrenceHittingSet.OCCURRENCE_LIMIT ? ""
-                : " per-sequence limits " + perSequenceNodes + " nodes, " + perSequenceOccurrences + " occurrences");
+                : " per-sequence limits " + perSequenceNodes + " nodes, " + perSequenceOccurrences + " occurrences")
+                + (deleting ? " deleting" : "");
+    }
+
+    /**
+     * The release without mask symbols. The positions of the returned sanitization are the events to delete
+     * ({@link SequenceDatabase#delete}): no sensitive pattern reaches the threshold in the shortened sequences, where
+     * the gaps are counted over the events that stay. With g- = 0 an occurrence that survives the masking of a set
+     * survives its deletion, so the same set also hides when it is masked, and the least number of deletions is at
+     * least the least number of masks. One sensitive pattern is exact ({@link FrontierDp#solveDeleting} in every
+     * sequence, then the allocation); several use {@link DeletionGreedy}. Defined for g- = 0.
+     */
+    public CutHide deleting() {
+        this.deleting = true;
+        return this;
     }
 
     /**
@@ -216,16 +234,30 @@ public final class CutHide implements HidingMethod {
     @Override
     public Sanitization run(HideProblem problem) {
         requireNonEmptyBand(problem);
-        Sanitization result = new Sanitization(problem.database()).method("CUT-HIDE " + config);
+        if (deleting && (problem.gap().gmin() != 0 || config.curves() == CutHideConfig.Curves.LAMBDA_SWEEP)) {
+            throw new IllegalArgumentException("the release without mask symbols needs g- = 0 and the exact curves, got "
+                    + problem.gap() + " and " + config.curves());
+        }
+        Sanitization result = new Sanitization(problem.database()).method("CUT-HIDE " + config
+                + (deleting ? " deleting" : ""));
         if (problem.sensitive().size() == 1) {
             runSinglePattern(problem, problem.sensitive().get(0), result);
+        } else if (deleting) {
+            PhaseClock.enter("multi-pattern-greedy");
+            try {
+                new DeletionGreedy(problem, s -> positionWeights(problem, problem.database().get(s), s)).run(result);
+            } finally {
+                PhaseClock.exit();
+            }
         } else {
             runMultiPattern(problem, result);
         }
         if (config.verifyPostcondition()) {
             PhaseClock.enter("verify");
             try {
-                if (problem.sensitive().size() > 1 && !problem.isDatabaseMode()) {
+                if (deleting) {
+                    verifyReleased(problem, problem.database().delete(result.masked()));
+                } else if (problem.sensitive().size() > 1 && !problem.isDatabaseMode()) {
                     verifySequences(problem, result);
                 } else {
                     verify(problem, result);
@@ -459,7 +491,8 @@ public final class CutHide implements HidingMethod {
         try {
             for (int s = 0; s < n; s++) {
                 curves[s] = fixed != null && fixed[s] != null ? fixed[s]
-                        : ExactCurve.solve(pattern, problem.database().get(s), problem.gap(),
+                        : deleting ? FrontierDp.solveDeleting(pattern, problem.database().get(s), problem.gap(),
+                        scaled[s], order) : ExactCurve.solve(pattern, problem.database().get(s), problem.gap(),
                         scaled[s], order);
             }
         } finally {
@@ -1170,8 +1203,10 @@ public final class CutHide implements HidingMethod {
      * failure here is a bug, not a result; the scenarios report it as such.
      */
     private void verify(HideProblem problem, Sanitization result) {
-        Map<Integer, java.util.Set<Integer>> masked = result.masked();
-        var sanitized = problem.database().mask(masked);
+        verifyReleased(problem, problem.database().mask(result.masked()));
+    }
+
+    private static void verifyReleased(HideProblem problem, SequenceDatabase sanitized) {
         for (Pattern p : problem.sensitive()) {
             if (problem.isDatabaseMode()) {
                 long support = SupportNO.of(p, sanitized, problem.gap());

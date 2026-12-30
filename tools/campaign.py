@@ -144,6 +144,15 @@ masks of least size there (preregistration section 35), and no timed row existed
     g13-steps-seq5-ssph         the same cells with ssph alone; DROPPED before any of its cells ran (preregistration section 37),
                                 kept here as the record of what was planned
 
+Generation 14 (preregistration section 40), run with --generation=14: the running time of CUT-HIDE without F_sigma(D)
+and of the release without mask symbols, each in one session with the methods that read no F_sigma(D) either.
+
+    g14-steps-s1                SC6STEPS on the cells of g10-del (HIDE-DB, one pattern): CUT-HIDE with and without
+                                F_sigma(D), hha and dbsh, each keeping the symbols and each deleting the events
+    g14-steps-s5                the same methods on the cells of g3-sc3-s5 (five patterns)
+    g14-steps-s10               the cells of g3-sc3-s10 (ten patterns, the second size of the timing table): the four
+                                methods that keep the symbols
+
 A cell is done when results-invariant/ holds a complete file of its scenario whose run stamp names
 THIS machine and whose options line names the cell (SC1 writes no options line: scenario, machine and
 seed). Files of other machines never count, so a new machine reruns everything. A cell whose run
@@ -344,6 +353,16 @@ SEQ5_SSPH = "ssph"
 G13_BATCHES = ("g13-steps-seq5", "g13-steps-seq5-ssph")
 BATCHES = BATCHES + G13_BATCHES
 GENERATION.update({b: "13" for b in G13_BATCHES})
+# Generation 14 (preregistration section 40): the timed lots of CUT-HIDE without F_sigma(D) and of the release without
+# mask symbols. SBSH in the repeated form is not timed: it mines F_sigma(D) again before every later round.
+KEEPING_S1 = "cut-hide-rw-ls,cut-hide-uniform,hha,dbsh"
+KEEPING = "cut-hide,cut-hide-uniform,hha,dbsh"
+DELETING = "cut-hide-deleting,cut-hide-uniform-deleting,hha-deleting,dbsh-deleting"
+G14_LOTS = {"g14-steps-s1": (1, KEEPING_S1 + "," + DELETING), "g14-steps-s5": (5, KEEPING + "," + DELETING),
+            "g14-steps-s10": (10, KEEPING)}
+G14_BATCHES = tuple(G14_LOTS)
+BATCHES = BATCHES + G14_BATCHES
+GENERATION.update({b: "14" for b in G14_BATCHES})
 # What a later generation must share with the one before: only the measured code may differ.
 CARRIED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor")
 LOCKED_KEYS = ("machine", "hostname", "java_runtime_version", "java_vendor", "source_tree", "pom")
@@ -641,6 +660,9 @@ def batch_cells(root, batch):
     if batch in G13_BATCHES:
         methods = SEQ5_SSPH if batch.endswith("-ssph") else SEQ5_METHODS
         return [steps_cell(c, methods, extra=[("r", "1"), WEIGHT_OPTION]) for c in seq5_cells(root)]
+    if batch in G14_LOTS:
+        size, methods = G14_LOTS[batch]
+        return [steps_cell(c, methods, extra=[WEIGHT_OPTION]) for c in sc3.planned(root, size)]
     if batch == "g12-ilpinst":
         return [cell("ILPINST", ilp_options(c), extra=list(ILP_SHAPES) + [CLOSURE_OPTION, EXACT_LIMIT])
                 for c in sc3.planned(root, 1)]
@@ -741,6 +763,8 @@ def label(c):
                          TAU_GRID: "tau-grid", STEP_METHODS: "steps", STEP_METHODS_S1: "steps-passes",
                          ZHAO_METHODS: "zhao", ZHAO_METHODS_NO_WATCHED: "zhao-no-watched", EXPOSE_METHODS: "original",
                          SEQ5_METHODS: "seq-minimum", SEQ5_SSPH: "ssph",
+                         KEEPING: "keeping", KEEPING_S1 + "," + DELETING: "keeping+deleting",
+                         KEEPING + "," + DELETING: "keeping+deleting",
                          EXPOSE_METHODS + ",cut-hide-rw-ls": "original+cut-hide", GAPS_METHODS: "gaps"}.get(value, "methods")
             parts.append(name + value)
     return " ".join(parts)
@@ -1316,7 +1340,8 @@ def self_test():
                      "g9-gaps-g": 54, "g9-gaps-2x": 54, "g9-gaps-4x": 54, "g9-gaps-inf": 54, "g9-seq1-s1": 54,
                      "g9-seq1-s5": 34, "g9-ilpinst": 54, "g9-ilpgap": 54, "g10-del": 54, "g10-rep": 20,
                      "g10-steps": 180, "g10-sc6": 81, "g12-ilpinst": 54, "g12-ilpgap": 54,
-                     "g13-steps-seq5": 48, "g13-steps-seq5-ssph": 48})
+                     "g13-steps-seq5": 48, "g13-steps-seq5-ssph": 48, "g14-steps-s1": 54, "g14-steps-s5": 34,
+                     "g14-steps-s10": 27})
     gap_batches = [b for b in G4_BATCHES if b.startswith("g4-gap-")]
     tables_present = all((REPO / name).is_file() for name, _ in sc3.GAP_TABLES)
     rep_batches = [b for b in G7_BATCHES if b.startswith("g7-rep-")] + ["g8-rep-s5", "g8-rep-s10"]
@@ -1523,6 +1548,26 @@ def self_test():
     check("the labels of the two lots of generation 13 differ",
           label(seq5[0]) != label(seq5_ssph[0]) and "seq-minimum" in label(seq5[0]) and " ssph " in label(seq5_ssph[0]) + " ",
           label(seq5[0]) + " | " + label(seq5_ssph[0]))
+    check("the three lots of generation 14 alone belong to it",
+          {b for b in BATCHES if GENERATION[b] == "14"} == set(G14_BATCHES))
+    for b, source in (("g14-steps-s1", "g10-del"), ("g14-steps-s5", "g3-sc3-s5"), ("g14-steps-s10", "g3-sc3-s10")):
+        lot, base = batch_cells(REPO, b), batch_cells(REPO, source)
+        shared = [k for k in CELL_KEYS if k in dict(base[0]["options"])]
+        size, methods = G14_LOTS[b]
+        check("%s times the cells of %s, cell for cell, under HIDE-DB, three timed runs" % (b, source),
+              len(lot) == len(base) and len(shared) >= 9 and all(
+                  c["scenario"] == "SC6STEPS" and "r" not in dict(c["options"]) and c["heap"] == HEAP
+                  and dict(c["options"])["methods"] == methods and dict(c["options"])["repeats"] == "3"
+                  and dict(c["options"])["timeLimit"] == "1800" and dict(c["options"])["weights"] == "holders"
+                  and dict(c["options"])["closure"] == "necessary" and dict(c["options"])["sensitiveSize"] == str(size)
+                  and all(dict(c["options"])[k] == dict(z["options"])[k] for k in shared)
+                  for c, z in zip(lot, base)), "%d cells, %d shared keys" % (len(lot), len(shared)))
+    check("no timed file of generations 10 and 13 makes a cell of generation 14 done, and the other way round",
+          not any(is_done(a, [(Path("results/SC6STEPS_x.csv"), "SC6STEPS",
+                               dict(dict(z["options"]), machine="XPS", **{HEADER_RULE: "necessary"}), "2026")]) is not None
+                  for new in G14_BATCHES for old in ("g10-steps", "g13-steps-seq5")
+                  for c in batch_cells(REPO, new) for z in batch_cells(REPO, old) if z["scenario"] == "SC6STEPS"
+                  for a, z in ((c, z), (z, c))))
     for later, earlier in (("g12-ilpinst", "g9-ilpinst"), ("g12-ilpgap", "g9-ilpgap")):
         new, old = batch_cells(REPO, later), batch_cells(REPO, earlier)
         check("%s is %s cell for cell plus exactTimeLimit=600, and a file of %s does not make its cell done"

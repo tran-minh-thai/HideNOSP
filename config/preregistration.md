@@ -2304,3 +2304,58 @@ repeated-item pattern 269,246 against 332,719 (DBSH) and 309,411 (HHA), 222,309 
 **Time.** To be measured on the measuring machine in the next timed batch; until then the paper gives none.
 
 **Unchanged:** all of sections 1-38.
+
+## 40. Addendum of 2026-12-30 — the running time without the frequent patterns and without mask symbols (generation 14; decision of the author, before any timed row of these methods)
+
+**Why.** The timing table compares CUT-HIDE, which reads F_sigma(D), with HHA and DBSH, which do not, and leaves the
+mining outside the clock. That is favourable to CUT-HIDE. Two things follow.
+- Every comparison of running times is given in two readings, the one with the mining time first: the median over the
+  sets of the ratio taken on one set, with the median mining time of the cell added to each side that reads F_sigma(D),
+  and the same ratio of the methods alone. Both come from the files of `g10-steps`. The ratio stated before, of the two
+  medians of the table, is replaced by the second. No measurement is repeated for this.
+- CUT-HIDE without F_sigma(D) (section 38) reads what HHA and DBSH read, so its time is compared with theirs directly.
+  It has never been timed, nor has the release without mask symbols (section 39).
+
+**The lots (generation 14 of `tools/campaign.py`, SC6STEPS, HIDE-DB, the options of the earlier timed cells: one
+warm-up run, three timed runs, `timeLimit=1800`, `weights=holders`, `closure=necessary`, heap `-Xmx8g`, the first set of
+each stratum).**
+- `g14-steps-s1`: the 54 one-pattern cells of `g10-del`, with `cut-hide-rw-ls`, `cut-hide-uniform`, `hha`, `dbsh`,
+  `cut-hide-deleting`, `cut-hide-uniform-deleting`, `hha-deleting`, `dbsh-deleting`.
+- `g14-steps-s5`: the 34 five-pattern cells of `g3-sc3-s5`, the same with `cut-hide` for `cut-hide-rw-ls` (one method
+  there).
+- `g14-steps-s10`: the 27 ten-pattern cells of `g3-sc3-s10`, the four methods that keep the symbols. The deletion mode has
+  no counts with ten patterns, so it is not timed there.
+CUT-HIDE with F_sigma(D), HHA and DBSH run again so that every comparison is made inside one session.
+
+**What is inside the clock.** As in section 36: reading the data, drawing the sets and mining F_sigma(D) are outside for
+every method; building the method, the run and, for CUT-HIDE alone, the check of its output are inside. In the repeated
+baselines every round is inside: the masking, the deletion and the count that decides whether another round is needed.
+The measures of the output are outside for every method.
+
+**What is not timed.** SBSH in the repeated form needs F_sigma mined again before every later round. Mining is by far
+the longest step, so its time would be that of the miner of this repository, times the number of rounds, and the two
+variants would add eight minings to every set for each later round (one warm-up and three timed runs each). The paper therefore states no running time of SBSH for a release
+without symbols. HIDE-SEQ is not timed without F_sigma(D); there the reading with the mining time added is given.
+
+**Checks before a time is read.** `python tools/timed_counts.py`: masks or deleted events, and Lost with the symbols
+kept, of every timed method and set equal its count row. `python tools/timing_table.py` keeps these files in a block of
+their own (`unmined`). The mining time of each cell is compared with that of the same cell in `g10-steps`; it measures
+the drift between the two sessions, and a cell whose drift exceeds 10 % is named.
+
+**Expected, written before the runs.**
+- H40.1: with one pattern CUT-HIDE without F_sigma(D) takes less time than with it on at least 95 % of the sets.
+- H40.2: it is still slower than HHA and than DBSH in the median of every group, one, five and ten patterns; with one
+  pattern the median ratio to HHA is below 10.
+- H40.3: with one pattern the release without symbols takes CUT-HIDE at most twice the time of the release with them,
+  both without F_sigma(D), in the median.
+- H40.4: `hha-deleting` and `dbsh-deleting` take longer than `hha` and `dbsh` on at least 95 % of the sets, and stay
+  faster than `cut-hide-uniform-deleting` in the median of every group.
+Each is reported with its counts whichever way it turns out.
+
+**What was seen before this section.** All of `g10-steps`, where CUT-HIDE with the first stage alone, which still reads
+F_sigma(D), has a median of 133 ms with one distinct-item pattern against 16.2 ms of HHA; and console seconds, to one
+decimal, of the deletion methods in the count runs of section 39 (below 0.5 s for CUT-HIDE with one pattern in the five
+cells looked at, up to 1.9 s with five). Two trial cells of dna_mt745584 (one and five patterns) under a scratch machine label, run after
+the expectations were written to check that the lots run; their times are not used.
+
+**Unchanged:** all of sections 1-39.

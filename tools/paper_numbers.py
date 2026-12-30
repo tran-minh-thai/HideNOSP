@@ -1582,6 +1582,9 @@ def timing(nums, machine):
                 v = g["methods"][m]
                 rows.append({"scope": scope, "size": size, "method": m, "reads_frequent": m in tt.READS, "n": v["n"],
                              "median_ms": v["ms"], "max_ms": v["ms_max"], "heap_sampled_mb": v["heap_low"]})
+        # The time of CUT-HIDE on a set plus the median mining time of its cell, then the median over the sets.
+        rows.append({"scope": scope, "size": size, "method": "ours with mining", "reads_frequent": True,
+                     "n": g["methods"][OURS]["n"], "median_ms": g["methods"][OURS]["ms_mined"]})
         rows.append({"scope": scope, "size": size, "method": "mine F_sigma", "reads_frequent": False, "n": g["cells"],
                      "median_ms": g["mine_ms"]})
         for step, v in sorted(g["steps"].items(), key=lambda e: -e[1]["share"]):
@@ -1590,15 +1593,18 @@ def timing(nums, machine):
     nums.table("timing_steps", ["scope", "size", "step"], step_rows, src)
     at = {(r["scope"], r["size"], r["method"]): r for r in rows}
     blocks = sorted(main["groups"])
-    # CUT-HIDE over each method that does not read F_sigma(D): the ratio of the two medians of the table, per size.
-    for size in (1, 10):
-        fast = [at[(s, z, OURS)]["median_ms"] / at[(s, z, m)]["median_ms"] for (s, z) in blocks if z == size
-                for m in ("hha", "dbsh")]
-        nums.put("time.ratio.fast.s%d.min" % size, min(fast), src)
-        nums.put("time.ratio.fast.s%d.max" % size, max(fast), src)
-    hha = [at[(s, z, OURS)]["median_ms"] / at[(s, z, "hha")]["median_ms"] for (s, z) in blocks]
-    nums.put("time.ratio.ours_hha.min", min(hha), src)
-    nums.put("time.ratio.ours_hha.max", max(hha), src)
+    # CUT-HIDE over each other method, in two readings: the methods alone, and with the mining time of the cell added to
+    # each side that reads F_sigma(D). Both are the median over the sets of the ratio on one set (timing_table).
+    for reading, field in (("ratio", "ratio"), ("mined", "ratio_mined")):
+        for label, methods in (("hha", ("hha",)), ("dbsh", ("dbsh",)), ("sbsh", ("sbsh-r1", "sbsh-rmax"))):
+            values = [main["groups"][b][field][m] for b in blocks for m in methods]
+            nums.put("time.%s.ours_%s.min" % (reading, label), min(values), src)
+            nums.put("time.%s.ours_%s.max" % (reading, label), max(values), src)
+        for m in ("hha", "dbsh"):
+            if min(main["groups"][b][field][m] for b in blocks) <= 1:
+                raise Missing("timing: CUT-HIDE is not slower than %s in some block; the text says it is" % m)
+    if any(main["groups"][b]["ratio_mined"][m] <= main["groups"][b]["ratio"][m] for b in blocks for m in ("hha", "dbsh")):
+        raise Missing("timing: adding the mining time does not raise a ratio against HHA or DBSH")
     margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
     if margin <= 1:
         raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")

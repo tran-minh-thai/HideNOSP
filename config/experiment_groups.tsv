@@ -25,6 +25,9 @@ value	sc3\.(ghost|status|n_excluded)(\..*)?	correctness	Ghost at zero when the m
 value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.excluded	correctness	excluded instances of a family	SC3, SC4
 value	excluded\..*	correctness	excluded instances of the Lost tests	analysis report
 value	lota\.(distinct|repeated)\.excluded	correctness	excluded instances of the stage comparison	SC3
+value	expose\.checks\..*	correctness	comparisons of the exposure checks	EXPOSEX, SC3GAPSX
+value	expose\.(?!checks).*	exposure	sensitive patterns frequent again: published methods, deleted masks, check-ins	EXPOSE, SC3GAPSX
+value	nomine\..*	masks	masks and Lost of CUT-HIDE without the frequent patterns against every other method	SC3SENS, SC4Z
 value	lotf\..*	exposure	share of sensitive patterns frequent again under a wider recipient gap	SC3 lot F
 value	h3\..*	masks	extra masks of sequence-support methods, |R|/|R|*	SC3
 value	h3r\..*	masks	the same, repeated-item scope	SC3
@@ -60,6 +63,7 @@ value	several\..*	lost	the three stage keys give the same solution with several 
 value	sc4\.several\..*	lost	the same under HIDE-SEQ	SC4
 value	time\..*	cost	running time, share of each step, ratio to the baselines, timed runs	SC6STEPS
 table	datasets	setup	datasets and their configurations	provenance, SC2
+table	exposure(_amplification|_deletion|_items)?	exposure	published methods, amplification, deleted masks, check-ins	EXPOSE, SC3GAPSX
 table	lotf	exposure	share frequent again under a wider recipient gap	SC3 lot F
 table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum)	masks	mask ratios and the exact optimum	SC3, SC4
 table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|rb_raw|sensitivity|seqlost)	lost	Lost comparisons, tests and robustness	SC3, SC4

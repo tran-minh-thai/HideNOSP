@@ -1200,6 +1200,137 @@ def reopened(nums, machine):
     pairs_split(nums, data, src)
 
 
+def no_mining_numbers(nums):
+    """CUT-HIDE without F_sigma(D) (tools/no_mining.py report, whose checks stop on a missing or unhidden set)."""
+    import no_mining
+    try:
+        totals = no_mining.report(ROOT, "dev", write=lambda line: None)
+    except no_mining.Broken as e:
+        raise Missing("no mining: %s" % e)
+    put_no_mining(nums, totals, "no_mining.py report --machine=dev")
+
+
+def put_no_mining(nums, totals, src):
+    """Totals of masks and Lost of the run without F_sigma(D) against every other method, on the sets both finish, and
+    the relations the text states: with one pattern the masks are those of CUT-HIDE; with several, fewer masks and
+    fewer lost patterns in total than each baseline; more lost patterns than with F_sigma(D) in every block."""
+    extra = []
+    for block, t in totals.items():
+        several = block in ("db-5", "db-10", "db-20")
+        nums.put("nomine.%s.sets" % block, t["sets"], src)
+        for tag in sorted({k[0] for k in t if isinstance(k, tuple) and k[1] == "n"}):
+            for what in ("masks", "lost"):
+                here, there = t[tag, what, "here"], t[tag, what, "there"]
+                for name, value in (("ours", here), ("other", there), ("fewer", t[tag, what, "fewer"]),
+                                    ("more", t[tag, what, "more"])):
+                    nums.put("nomine.%s.%s.%s.%s" % (block, tag, what, name), value, src)
+                if several and tag != "with" and not here < there:
+                    raise Missing("no mining, %s: %s of %s not above those of CUT-HIDE without mining" % (block, what, tag))
+        if not t["with", "lost", "here"] > t["with", "lost", "there"]:
+            raise Missing("no mining, %s: Lost is not higher without the frequent patterns" % block)
+        if block in ("db-1", "seq-1") and t["with", "masks", "equal"] != t["sets"]:
+            raise Missing("no mining, %s: the masks differ with one pattern" % block)
+        if several:
+            extra.append(t["with", "masks", "here"] / t["with", "masks", "there"] - 1)
+    if len(extra) != 3:
+        raise Missing("no mining: %d blocks with several patterns" % len(extra))
+    nums.put("nomine.extra_masks.min", min(extra), src)
+    nums.put("nomine.extra_masks.max", max(extra), src)
+
+
+def exposure_numbers(nums, machine):
+    """Group 1 (preregistration sections 24.1, 24.2 and 29) from tools/exposure.py."""
+    sys.path.insert(0, str(TOOLS))
+    import exposure
+    try:
+        data = exposure.run(ROOT, machine)
+    except exposure.Broken as e:
+        raise Missing("exposure: %s" % e)
+    put_exposure(nums, data, "exposure.py --machine=%s" % machine)
+    # The number of users of the check-ins, one sequence each, as the timed runs on the same file print it.
+    shapes = {r["shape"] for p in files(TIMED, "SC6STEPS", machine) if dataset_name(options_of(p)["dataset"]) == "foursquare_nyc"
+              for r in rows_of(p)}
+    nums.put("expose.items.sequences", int(one(r"^(\d+) sequences, \d+ events$", one_value(shapes), "shape of the check-ins")),
+             "shape in the SC6STEPS files of foursquare_nyc")
+
+
+def put_exposure(nums, data, src):
+    """Tables, keys and the relations the text states: with one pattern the published methods leave the same patterns
+    exposed; with several, HHA leaves the fewest; the exposed supports are mostly below 2 sigma; CUT-HIDE leaves the
+    patterns of the check-in scenario hidden."""
+    for name in ("compared", "own count"):
+        nums.put("expose.checks.%s" % name.replace(" ", "_"), data["checks"][name], src)
+    main = {(r["scope"], r["size"], r["method"]): r for r in data["published"] if r["part"] == "main"}
+    methods = sorted({m for _, _, m in main})
+    others = [m for m in methods if m != "hha-original"]
+    if len(methods) != 4 or len(others) != 3:
+        raise Missing("exposure: published methods %s" % methods)
+    if any(r["excluded"] for r in data["published"]):
+        raise Missing("exposure: excluded rows; the text states none")
+    for scope in ("distinct", "repeated"):
+        one_set = [main[scope, "1", m] for m in methods]
+        for field in ("patterns", "exposed", "reached", "reached_exposed"):
+            if len({r[field] for r in one_set}) != 1:
+                raise Missing("exposure, one pattern, %s: the methods differ in %s; the text gives one number" % (scope, field))
+            nums.put("expose.%s.s1.%s" % (scope, field), one_set[0][field], src)
+        for size in ("5", "10", "20"):
+            if min(methods, key=lambda m: main[scope, size, m]["exposed"]) != "hha-original":
+                raise Missing("exposure, %s, |S| = %s: HHA does not leave the fewest patterns exposed" % (scope, size))
+    for who, keys in (("hha", ["hha-original"]), ("rest", others)):
+        rows = [main[s, z, m] for s in ("distinct", "repeated") for z in ("5", "10", "20") for m in keys]
+        for field in ("share", "reached_share"):
+            nums.put("expose.several.%s.%s.min" % (who, field), min(r[field] for r in rows), src)
+            nums.put("expose.several.%s.%s.max" % (who, field), max(r[field] for r in rows), src)
+    above2 = [r["curve"]["2"] / r["share"] for r in main.values() if r["size"] != "all"]
+    if max(above2) >= 0.5:
+        raise Missing("exposure: at least half of the exposed patterns reach 2 sigma in some group (%.2f); the text says "
+                      "most stay below" % max(above2))
+    amp = [r for r in data["amplification"] if r["part"] == "main"]
+    nums.put("expose.amplify.min", min(r["median"] for r in amp), src)
+    nums.put("expose.amplify.max", max(r["median"] for r in amp), src)
+    deleted = {(r["hide"], r["scope"], r["method"]): r for r in data["deletion"]}
+    for (hide, scope, m), r in deleted.items():
+        if m == "cut-hide" and r["back"] != deleted[hide, scope, OURS]["back"]:
+            raise Missing("exposure after deletion: the two forms of CUT-HIDE differ (%s, %s)" % (hide, scope))
+        nums.put("expose.deleted.%s.%s.%s" % (hide, scope, m), r["share"], src)
+    for hide in ("declared", "2x", "4x"):
+        rows = [r["share"] for (h, _, m), r in deleted.items() if h == hide and m in BASELINES]
+        ours = [deleted[hide, s, OURS]["share"] for s in ("distinct", "repeated")]
+        for who, v in (("ours", ours), ("base", rows)):
+            nums.put("expose.deleted.%s.%s.min" % (hide, who), min(v), src)
+            nums.put("expose.deleted.%s.%s.max" % (hide, who), max(v), src)
+    # The check-ins: the patterns with a pharmacy or a medical center, at the smaller gap.
+    items = [r for r in data["items"] if r["gap"] == "[0,1]"]
+    left = Counter(r["method"] for r in items if r["after"] >= r["sigma"])
+    count = Counter(r["method"] for r in items)
+    if len(set(count.values())) != 1 or left[OURS] or any(r["after"] >= r["sigma"] for r in data["items"] if r["method"] == OURS):
+        raise Missing("exposure, check-ins: patterns per method %s, left frequent %s" % (dict(count), dict(left)))
+    nums.put("expose.items.patterns", count[OURS], src)
+    nums.put("expose.items.sigma", one_value(r["sigma"] for r in items), src)
+    for m in ("hha-original", OURS):
+        name = "hha" if m == "hha-original" else "ours"
+        mine = [r for r in items if r["method"] == m]
+        nums.put("expose.items.%s.left" % name, left[m], src)
+        nums.put("expose.items.%s.masks" % name, one_value(r["masks"] for r in mine), src)
+        twice = [r for r in mine if r["pattern"] == "[141, 141]"]
+        if len(twice) != 1 or twice[0]["seqs"] >= twice[0]["sigma"]:
+            raise Missing("exposure, check-ins: two visits to a medical center: %s" % twice)
+        nums.put("expose.items.twice.%s.after" % name, twice[0]["after"], src)
+        nums.put("expose.items.twice.before", twice[0]["before"], src)
+        nums.put("expose.items.twice.users", twice[0]["seqs"], src)
+    nums.table("exposure", ["part", "scope", "size", "method"], data["published"], src)
+    nums.table("exposure_amplification", ["part", "scope", "dataset"], data["amplification"], src)
+    nums.table("exposure_deletion", ["hide", "scope", "method"], data["deletion"], src)
+    nums.table("exposure_items", ["gap", "method", "pattern"], data["items"], src)
+
+
+def one_value(values):
+    found = set(values)
+    if len(found) != 1:
+        raise Missing("one value expected, found %s" % sorted(found))
+    return found.pop()
+
+
 LOT_A_PAIRS = {"cut-hide-uniform - cut-hide": "uniform_fw", "cut-hide - cut-hide-rw": "fw_aw",
                "cut-hide-rw - cut-hide-rw-ls": "aw_ls"}
 TAU_LABELS = {OURS + "@tau2": "d2", OURS: "d4", OURS + "@tau8": "d8", OURS + "@tau16": "d16", OURS + "@tau64": "d64",
@@ -1582,7 +1713,8 @@ def build(machine, small_machine):
                        lambda: hha_diagnostic(nums),
                        lambda: sc4_rows(nums, machine)] + [
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
-                    [lambda: reopened(nums, machine), lambda: lot_c(nums, machine)] if RULE[0] == "necessary" else []):
+                    [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
+                     lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
     for scope, key in (("distinct", "h2.n"), ("repeated", "h2r.n")):
@@ -2284,6 +2416,47 @@ def self_test():
                 failures.append("sentence fault %r could not be injected: %s" % (name, e))
                 continue
             expect_stop("sentence check: " + name, lambda: sentence_checks(n2))
+    # Exposure: the relations the text states, each broken once on the real rows.
+    sys.path.insert(0, str(TOOLS))
+    import copy
+    import exposure
+    real = exposure.run(ROOT, "ADMIN-PC")
+    put_exposure(Numbers(), real, "t")
+
+    def exposed(table, field, value, **where):
+        data = copy.deepcopy(real)
+        hit = [r for r in data[table] if all(r[k] == v for k, v in where.items())]
+        if len(hit) != 1 or hit[0][field] == value:
+            failures.append("exposure fault on %s: %d rows, or nothing changed" % (where, len(hit)))
+        for r in hit:
+            r[field] = value
+        return lambda: put_exposure(Numbers(), data, "t")
+
+    group = dict(part="main", scope="repeated", method="dbsh-original")
+    exposure_faults = [
+        ("one pattern: a method differs", exposed("published", "exposed", 1, size="1", **group)),
+        ("several: DBSH below HHA", exposed("published", "exposed", 1, size="10", **group)),
+        ("most reach 2 sigma", exposed("published", "curve", {"2": 0.9}, size="5", **group)),
+        ("an excluded row", exposed("published", "excluded", 1, size="5", **group)),
+        ("deletion: the two forms of CUT-HIDE differ", exposed("deletion", "back", 1, hide="2x", scope="distinct", method="cut-hide")),
+        ("check-ins: CUT-HIDE leaves a pattern frequent",
+         exposed("items", "after", 400, gap="[0,3]", method=OURS, pattern="[75]")),
+        ("check-ins: the pair reaches sigma users", exposed("items", "seqs", 400, gap="[0,1]", method="hha-original", pattern="[141, 141]")),
+    ]
+    for name, fn in exposure_faults:
+        expect_stop("exposure: " + name, fn)
+    # CUT-HIDE without the frequent patterns: each relation broken once on the real totals.
+    import no_mining
+    real_nm = no_mining.report(ROOT, "dev", write=lambda line: None)
+    put_no_mining(Numbers(), real_nm, "t")
+    for name, block, key, value in (
+            ("one pattern: other masks", "db-1", ("with", "masks", "equal"), 0),
+            ("several: more masks than DBSH", "db-5", ("dbsh", "masks", "here"), 10 ** 9),
+            ("several: more Lost than SBSH", "db-20", ("sbsh-r1", "lost", "here"), 10 ** 9),
+            ("Lost not higher than with F_sigma(D)", "seq-5", ("with", "lost", "here"), 0)):
+        data = copy.deepcopy(real_nm)
+        data[block][key] = value
+        expect_stop("no mining: " + name, lambda: put_no_mining(Numbers(), data, "t"))
     print("self-test: %d failures%s" % (len(failures), (": " + "; ".join(failures)) if failures else ""))
     print("checks: same key twice, absent pattern, repeated pattern, a good block, pairs/test mismatch, "
           "missing Holm line, missing equivalence line, levels text, levels method missing, levels count, no lock named as "

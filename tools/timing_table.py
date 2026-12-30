@@ -1,15 +1,18 @@
 # SPDX-License-Identifier: MIT
-"""Summarise the running times of batch g10-steps (SC6STEPS; preregistration sections 24.5, 28 and 34).
+"""Summarise the running times of batches g10-steps and g13-steps-seq5 (SC6STEPS; preregistration sections 24.5, 28, 34
+and 36).
 
     python tools/timing_table.py [--machine=NAME] [--dir=DIR] [--out FILE] [--closure=RULE]
     python tools/timing_table.py --self-test
 
 Reads the SC6STEPS_*.csv files of one machine at the top level of DIR/results (default: the repository). The files of
-three problems are never pooled; each is a block of its own:
+four problems are never pooled; each is a block of its own:
 
     main     HIDE-DB on the configurations of the main comparison: the timing table of the paper
     new      HIDE-DB on the event logs added in the revision (config/configuration_groups_new*.tsv)
-    seq1     HIDE-SEQ with r = 1, with the methods of Zhao et al.
+    seq1     HIDE-SEQ with r = 1 and one sensitive pattern, with the methods of Zhao et al.
+    seq5     HIDE-SEQ with r = 1 and five sensitive patterns; CUT-HIDE runs under the key cut-hide there, with the
+             minimum of each sequence, next to its earlier rule cut-hide-seq-greedy
 
 One warm-up run is followed by three timed runs. The time of a method on a sensitive set is the median of its timed runs;
 a line of the table is the median of these times over the sets of a pattern kind and set size. The mining of
@@ -40,12 +43,13 @@ from lower_bound_table import machine_of, one_machine
 
 REPO = Path(__file__).resolve().parent.parent
 OURS = "cut-hide-rw-ls"
-READS = (OURS, "cut-hide-rw", "cut-hide", "sbsh-r1", "sbsh-rmax")
-METHODS = (OURS, "cut-hide-rw", "cut-hide", "hha", "dbsh", "sbsh-r1", "sbsh-rmax", "fph", "dbph", "ssph",
+READS = (OURS, "cut-hide-rw", "cut-hide", "cut-hide-seq-greedy", "sbsh-r1", "sbsh-rmax")
+METHODS = (OURS, "cut-hide-rw", "cut-hide", "cut-hide-seq-greedy", "hha", "dbsh", "sbsh-r1", "sbsh-rmax", "fph", "dbph", "ssph",
            "ssph-watched")
 CAPS = (("cut-hide-rw", 0), (OURS + "@passes5", 5), (OURS + "@passes10", 10), (OURS + "@passes25", 25), (OURS, 50))
 MINING = "mine-frequent"
-BLOCKS = ("main", "new", "seq1")
+BLOCKS = ("main", "new", "seq1", "seq5")
+OURS_IN = {"seq5": "cut-hide"}      # the key of CUT-HIDE in a block; OURS elsewhere
 
 
 class Broken(Exception):
@@ -80,11 +84,11 @@ def new_datasets(root):
     return names
 
 
-def block_of(head, dataset, new):
+def block_of(head, dataset, new, size):
     if head["mode"] == "HIDE_DB":
         return "new" if dataset in new else "main"
     if head["mode"] == "HIDE_SEQ, r = 1":
-        return "seq1"
+        return "seq1" if size == 1 else "seq5"
     raise Broken("unknown mode %r" % head["mode"])
 
 
@@ -107,7 +111,7 @@ def load(root, machine="", want="necessary"):
         heaps[int(head["heap_max_bytes"])] += 1
         first = rows[0]
         dataset = dataset_name(first["dataset"])
-        cell = (block_of(head, dataset, new), dataset, first["gap"], first["sigma"], first["pattern_kind"],
+        cell = (block_of(head, dataset, new, int(first["sensitive_size"])), dataset, first["gap"], first["sigma"], first["pattern_kind"],
                 int(first["sensitive_size"]))
         if cell in seen:
             raise Broken("%s and %s hold the same cell %s" % (seen[cell], name, cell))
@@ -195,7 +199,7 @@ def compute(root=REPO, machine="", want="necessary"):
         mined = [m for m in mining if m[0][0] == block]
         if not mined:
             continue
-        groups = {}
+        key, groups = OURS_IN.get(block, OURS), {}
         for scope, size in sorted({c[4:6] for c, _ in mined}):
             part = [r for r in here if r["cell"][4:6] == (scope, size)]
             by = defaultdict(list)
@@ -207,18 +211,20 @@ def compute(root=REPO, machine="", want="necessary"):
                            "heap_high": statistics.median(r["heap_high"] for r in v),
                            "heap_high_max": max(r["heap_high"] for r in v),
                            "lost": sum(int(r["lost"]) for r in v)} for m, v in by.items()}
-            steps, whole = {}, sum(sum(r["steps"].values()) for r in by[OURS])
-            for s in sorted({s for r in by[OURS] for s in r["steps"]}):
-                values = [r["steps"].get(s, 0.0) for r in by[OURS]]
+            if key not in by:
+                raise Broken("block %s, %s, %d patterns: no row of %s" % (block, scope, size, key))
+            steps, whole = {}, sum(sum(r["steps"].values()) for r in by[key])
+            for s in sorted({s for r in by[key] for s in r["steps"]}):
+                values = [r["steps"].get(s, 0.0) for r in by[key]]
                 steps[s] = {"share": sum(values) / whole, "ms": statistics.median(values)}
             mine = [ms for c, ms in mined if c[4:6] == (scope, size)]
-            ours = {(r["cell"], r["set"]): r["ms"] for r in by[OURS]}
+            ours = {(r["cell"], r["set"]): r["ms"] for r in by[key]}
             groups[(scope, size)] = {"cells": len(mine), "mine_ms": statistics.median(mine), "methods": methods,
                                      "steps": steps,
                                      # paired by set: how many times as long CUT-HIDE runs as the method
                                      "ratio": {m: statistics.median(ours[(r["cell"], r["set"])] / r["ms"] for r in v
                                                                     if (r["cell"], r["set"]) in ours)
-                                               for m, v in by.items() if m != OURS}}
+                                               for m, v in by.items() if m != key}}
         out["blocks"][block] = {"cells": len(mined), "timed": len(here), "groups": groups,
                                 "cv_median": statistics.median(r["cv"] for r in here)}
     return out
@@ -242,7 +248,7 @@ def report(data):
                 if v:
                     lines.append("   %-14s %5d %12.3f %12.1f %10s %12.1f %14.1f" % (
                         m + ("*" if m in READS else ""), v["n"], v["ms"], v["ms_max"],
-                        "%.2f" % g["ratio"][m] if m != OURS else "", v["heap_high"], v["heap_high_max"]))
+                        "%.2f" % g["ratio"][m] if m in g["ratio"] else "", v["heap_high"], v["heap_high_max"]))
             lines.append("   %-14s %5d %12.3f   (cells, not sets)" % ("mine F_sigma", g["cells"], g["mine_ms"]))
             lines.append("   steps of CUT-HIDE, share of the summed time (median ms): " + "; ".join(
                 "%s %.1f%% (%.1f)" % (s, 100 * v["share"], v["ms"])
@@ -263,6 +269,8 @@ def self_test():
         head, rows = read(path)
         if head["mode"] == "HIDE_DB" and dataset_name(rows[0]["dataset"]) == "protein_sdb4" and len(pick) < 2:
             pick.append(path)
+    pick.append(next(p for p in sorted(glob.glob(str(REPO / "results" / "SC6STEPS_*.csv")))
+                     if read(p)[0]["mode"] == "HIDE_SEQ, r = 1" and read(p)[1][0]["sensitive_size"] == "5"))
     machine = machine_of(pick[0])
 
     def edit(k, change):
@@ -310,6 +318,8 @@ def self_test():
         ("a mining run missing", edit(1, lambda l: cut(l, MINING)), "mining rows"),
         ("a method out of time", edit(1, lambda l: column(l, "status", lambda v: "OT", "sbsh-r1", False)), "did not finish"),
         ("the same cell twice", duplicate, "same cell"),
+        ("five patterns under r = 1 without CUT-HIDE",
+         edit(2, lambda l: [x for x in l if ",cut-hide," not in x]), "no row of cut-hide"),
         ("an unknown problem", edit(0, lambda l: [x.replace("# mode HIDE_DB", "# mode HIDE_SEQ, r = 2") for x in l]), "unknown mode"),
     ]
     failed = 0

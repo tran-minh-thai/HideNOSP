@@ -1238,6 +1238,56 @@ def put_no_mining(nums, totals, src):
     nums.put("nomine.extra_masks.max", max(extra), src)
 
 
+def seq_one_numbers(nums, machine):
+    """HIDE-SEQ with r = 1: CUT-HIDE against the methods of Zhao et al. (tools/zhao_comparison.py) and the share of the
+    sequences whose number of masks is proven least (tools/seq_minimum.py check)."""
+    import seq_minimum
+    import zhao_comparison
+    try:
+        data = zhao_comparison.report(ROOT, machine, "dev", write=lambda line: None)
+        minimum = seq_minimum.check(ROOT, "dev", machine, write=lambda line: None)
+    except seq_minimum.Broken as e:
+        raise Missing("HIDE-SEQ with r = 1: %s" % e)
+    put_seq_one(nums, data, minimum, "zhao_comparison.py report --machine=%s" % machine)
+
+
+def put_seq_one(nums, data, minimum, src):
+    """Counts with the scopes together, and the relations the text states: never more masks than FPH, DBPH or SSPH; fewer
+    lost patterns on most instances and in total; non-inferior in Lost in every family; never more masks than the greedy rule."""
+    methods = ("fph", "dbph", "ssph")
+    for size in (1, 5):
+        cells = {m: data["table"][size, "both", m] for m in methods}
+        if len({t["instances"] for t in cells.values()}) != 1:
+            raise Missing("HIDE-SEQ with r = 1: the methods have different instances with |S| = %d" % size)
+        for what in ("masks", "lost"):      # one key per evaluation group, for the sentences of both
+            nums.put("seqone.%s.s%d.instances" % (what, size), cells["fph"]["instances"], src)
+        for m, t in cells.items():
+            if t["masks", "more"]:
+                raise Missing("HIDE-SEQ with r = 1: CUT-HIDE uses more masks than %s on %d instances; the text says never"
+                              % (m, t["masks", "more"]))
+            if not (2 * t["lost", "fewer"] > t["n"] and t["lost", "ours"] < t["lost", "other"]):
+                raise Missing("HIDE-SEQ with r = 1: CUT-HIDE does not lose fewer patterns than %s on most instances and in total" % m)
+            for what in ("masks", "lost"):
+                base = "seqone.%s.s%d.%s" % (what, size, m)
+                nums.put(base + ".fewer", t[what, "fewer"], src)
+                nums.put(base + ".more", t[what, "more"], src)
+                nums.put(base + ".saving", 1 - t[what, "ours"] / t[what, "other"], src)
+            nums.put("seqone.masks.s%d.%s.n" % (size, m), t["n"], src)
+    rows = [dict(v, group=g, scope=s, method=m) for (g, s), family in sorted(data["tests"].items()) for m, v in family.items()]
+    bad = [(r["group"], r["scope"], r["method"], r["verdict"]) for r in rows if r["verdict"] != "non-inferior"]
+    if bad or len(data["tests"]) != 4:
+        raise Missing("HIDE-SEQ with r = 1: non-inferior in every family, says the text; %d families, not so: %s" % (len(data["tests"]), bad))
+    nums.put("seqone.lost.p_holm.max", max(r["p_holm"] for r in rows), src)
+    nums.table("seqone_test", ["group", "scope", "method"], rows, src)
+    check = "seq_minimum.py check --machine=dev"
+    if minimum["masks"] >= minimum["masks earlier"]:
+        raise Missing("HIDE-SEQ with r = 1: the search per sequence does not lower the masks of the greedy rule")
+    nums.put("seqone.masks.proven.share", minimum["sequences proven"] / minimum["sequences"], check)
+    nums.put("seqone.masks.proven.sets", minimum["all proven"], check)
+    nums.put("seqone.masks.greedy.fewer", minimum["fewer than earlier"], check)
+    nums.put("seqone.masks.greedy.saving", 1 - minimum["masks"] / minimum["masks earlier"], check)
+
+
 def exposure_numbers(nums, machine):
     """Group 1 (preregistration sections 24.1, 24.2 and 29) from tools/exposure.py."""
     sys.path.insert(0, str(TOOLS))
@@ -1605,6 +1655,17 @@ def timing(nums, machine):
                 raise Missing("timing: CUT-HIDE is not slower than %s in some block; the text says it is" % m)
     if any(main["groups"][b]["ratio_mined"][m] <= main["groups"][b]["ratio"][m] for b in blocks for m in ("hha", "dbsh")):
         raise Missing("timing: adding the mining time does not raise a ratio against HHA or DBSH")
+    # HIDE-SEQ with r = 1: the same two readings against the methods of Zhao et al., SSPH with one pattern only.
+    one_seq = [(data["blocks"][b]["groups"][s, z], key) for b, z, key in (("seq1", 1, OURS), ("seq5", 5, "cut-hide"))
+               for s in ("distinct", "repeated")]
+    for reading, field in (("ratio", "ratio"), ("mined", "ratio_mined")):
+        for m in ("fph", "dbph", "ssph"):
+            values = [g[field][m] for g, _ in one_seq if m in g["methods"]]
+            if len(values) != (2 if m == "ssph" else 4) or min(values) <= 1:
+                raise Missing("timing, HIDE-SEQ with r = 1: %s of CUT-HIDE to %s is %s; the text says longer in each group"
+                              % (reading, m, values))
+            nums.put("time.%s.seqone_%s.min" % (reading, m), min(values), src)
+            nums.put("time.%s.seqone_%s.max" % (reading, m), max(values), src)
     margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
     if margin <= 1:
         raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")
@@ -1720,7 +1781,8 @@ def build(machine, small_machine):
                        lambda: sc4_rows(nums, machine)] + [
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
                     [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
-                     lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums)] if RULE[0] == "necessary" else []):
+                     lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
+                     lambda: seq_one_numbers(nums, machine)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
     for scope, key in (("distinct", "h2.n"), ("repeated", "h2r.n")):
@@ -2463,6 +2525,26 @@ def self_test():
         data = copy.deepcopy(real_nm)
         data[block][key] = value
         expect_stop("no mining: " + name, lambda: put_no_mining(Numbers(), data, "t"))
+    # HIDE-SEQ with r = 1 against the methods of Zhao et al.: the same.
+    import seq_minimum
+    import zhao_comparison
+    quiet = lambda line: None  # noqa: E731
+    real_one = zhao_comparison.report(ROOT, "ADMIN-PC", "dev", write=quiet)
+    real_min = seq_minimum.check(ROOT, "dev", "ADMIN-PC", write=quiet)
+    put_seq_one(Numbers(), real_one, real_min, "t")
+    for name, change in (
+            ("more masks than DBPH once", lambda d, m: dict.update(d["table"][5, "both", "dbph"], {("masks", "more"): 1})),
+            ("fewer lost patterns on half of the instances", lambda d, m: dict.update(d["table"][1, "both", "fph"], {("lost", "fewer"): 578})),
+            ("more Lost than SSPH in total", lambda d, m: dict.update(d["table"][5, "both", "ssph"], {("lost", "ours"): 10 ** 9})),
+            ("a method with other instances", lambda d, m: dict.update(d["table"][1, "both", "ssph"], instances=1)),
+            ("one family without the verdict", lambda d, m: dict.update(d["tests"]["new", "distinct"]["ssph"], verdict="not shown")),
+            ("a family missing", lambda d, m: d["tests"].pop(("new", "repeated"))),
+            ("no mask saved against the greedy rule", lambda d, m: dict.update(m, {"masks earlier": m["masks"]}))):
+        data, minimum = copy.deepcopy(real_one), copy.deepcopy(real_min)
+        change(data, minimum)
+        if (data, minimum) == (real_one, real_min):
+            failures.append("seqone fault changed nothing: " + name)
+        expect_stop("HIDE-SEQ with r = 1: " + name, lambda: put_seq_one(Numbers(), data, minimum, "t"))
     print("self-test: %d failures%s" % (len(failures), (": " + "; ".join(failures)) if failures else ""))
     print("checks: same key twice, absent pattern, repeated pattern, a good block, pairs/test mismatch, "
           "missing Holm line, missing equivalence line, levels text, levels method missing, levels count, no lock named as "

@@ -1,0 +1,29 @@
+# run 20261230-041224-815_dev_eade524fbb32_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=dev, dataset=datasets/bpi2012.txt, format=SPMF, sigma=4000, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, methods=cut-hide-uniform, r=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 14 candidates, 14 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 3 -> 3, p50: 3 -> 3, p70: 3 -> 3, p90: 3 -> 3
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[12, 15, 21, 21]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,52,0.379562,0,0.029038,0.159327,4777,4777,1.000000,4272,4272,0,,138,137,85,52,0.379562,0.159327,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[12, 21, 21]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,48,0.350365,0,0.029038,0.160499,4777,4777,1.000000,4272,4272,0,,138,137,89,46,0.340741,0.150408,135,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[14, 12, 21, 21]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,48,0.350365,0,0.029038,0.155043,4777,4777,1.000000,4272,4272,0,,138,137,89,48,0.350365,0.155043,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[14, 15, 21, 21]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,52,0.379562,0,0.029038,0.159494,4777,4777,1.000000,4272,4272,0,,138,137,85,52,0.379562,0.159494,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[15, 21, 21]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,52,0.379562,0,0.029038,0.159348,4777,4777,1.000000,4272,4272,0,,138,137,85,50,0.370370,0.149243,135,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[20, 20, 20, 20]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.007299,0,0.026510,0.019242,4361,4361,1.000000,1029,1029,0,,138,137,136,1,0.007299,0.019242,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[20, 20, 20]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.014599,0,0.035683,0.023994,5870,5870,1.000000,1261,1261,0,,138,137,135,1,0.007353,0.016135,136,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[19, 19, 19, 19]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.014599,0,0.037366,0.029925,6147,6147,1.000000,1653,1653,0,,138,137,135,2,0.014599,0.029925,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[21, 21, 21, 21]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,8,0.058394,0,0.041427,0.042019,6815,6815,1.000000,2324,2324,0,,138,137,129,8,0.058394,0.042019,137,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[20, 20]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,3,0.021898,0,0.048582,0.027742,7992,7992,1.000000,1463,1463,0,,138,137,134,1,0.007407,0.010174,135,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[19, 19, 19]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.014599,0,0.050959,0.037926,8383,8383,1.000000,2221,2221,0,,138,137,135,1,0.007353,0.027656,136,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[21, 21, 21]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,13,0.094891,0,0.061426,0.058923,10105,10105,1.000000,3268,3268,0,,138,137,124,12,0.088235,0.048475,136,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[19, 19]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,5,0.036496,0,0.073930,0.049542,12162,12162,1.000000,3236,3236,0,,138,137,132,3,0.022222,0.026164,135,
+datasets/bpi2012.txt,"N=13087,len=164506","[0,3]",4000,"[[21, 21]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,33,0.240876,0,0.090896,0.128246,14953,14953,1.000000,4273,4273,0,,138,137,104,26,0.200000,0.075792,130,

@@ -1,0 +1,19 @@
+# run 20261230-041131-245_dev_eade524fbb32_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=dev, dataset=datasets/bible.txt, format=SPMF, sigma=2000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, methods=cut-hide-uniform, r=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 4 candidates, 4 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 1 -> 1, p70: 1 -> 1, p90: 1 -> 1
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 31, 10]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.012987,0,0.002249,0.009716,1770,1770,1.000000,1530,1530,0,,78,77,76,1,0.012987,0.009716,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[356, 356]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,0,0.000000,0,0.003612,0.005337,2843,2843,1.000000,2841,2841,0,,78,77,77,0,0.000000,0.005337,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[46, 10, 46]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.012987,0,0.003765,0.021625,2963,2963,1.000000,2540,2540,0,,78,77,76,1,0.012987,0.021625,77,
+datasets/bible.txt,"N=36369,len=787066","[0,1]",2000,"[[10, 46, 10]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.025974,0,0.009394,0.040231,7394,7394,1.000000,6109,6109,0,,78,77,75,2,0.025974,0.040231,77,

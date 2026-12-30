@@ -1,0 +1,26 @@
+# run 20261230-041208-172_dev_eade524fbb32_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=dev, dataset=datasets/protein_sdb1.txt, format=SPMF, sigma=400, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, methods=cut-hide-uniform, r=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 11 candidates, 11 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 2 -> 2, p50: 2 -> 2, p70: 2 -> 2, p90: 3 -> 3
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[4, 4]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.009479,0,0.004865,0.004905,447,447,1.000000,231,231,0,,212,211,209,2,0.009479,0.004905,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[7, 7]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.005290,0.005241,486,486,1.000000,250,250,0,,212,211,210,1,0.004739,0.005241,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[16, 16]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.005399,0.005725,496,496,1.000000,288,288,0,,212,211,210,1,0.004739,0.005725,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[15, 15]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,3,0.014218,0,0.005856,0.006187,538,538,1.000000,266,266,0,,212,211,208,3,0.014218,0.006187,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[8, 8]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,0,0.000000,0,0.006204,0.006485,570,570,1.000000,313,313,0,,212,211,211,0,0.000000,0.006485,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[3, 3]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.009479,0,0.006356,0.006146,584,584,1.000000,274,274,0,,212,211,209,2,0.009479,0.006146,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[2, 2]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.007010,0.008354,644,644,1.000000,319,319,0,,212,211,210,1,0.004739,0.008354,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[17, 17]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.008969,0.009420,824,824,1.000000,349,349,0,,212,211,210,1,0.004739,0.009420,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[5, 5]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.010155,0.011178,933,933,1.000000,356,356,0,,212,211,210,1,0.004739,0.011178,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[9, 9]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.004739,0,0.011494,0.012408,1056,1056,1.000000,380,380,0,,212,211,210,1,0.004739,0.012408,211,
+datasets/protein_sdb1.txt,"N=507,len=91875","[0,1]",400,"[[0, 0]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,0,0.000000,0,0.015641,0.016116,1437,1437,1.000000,417,417,0,,212,211,211,0,0.000000,0.016116,211,

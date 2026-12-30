@@ -1,0 +1,29 @@
+# run 20261230-035815-474_dev_eade524fbb32_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=dev, dataset=datasets/msnbc.txt, format=SPMF, sigma=5000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=distinct, timeLimit=1800, methods=cut-hide-uniform, r=1, closure=necessary}
+# sensitive sets: size 5, pool 28 candidates, 14 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 5 -> 1, p30: 6 -> 4, p50: 5 -> 1, p70: 6 -> 4, p90: 6 -> 4
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 7], [2, 12], [2, 6], [6, 2], [10, 1]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,6,0.058824,0,0.057091,0.063672,24194,0,,14995,14995,0,,107,102,96,6,0.058824,0.063672,102,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [11, 1]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,8,0.078431,0,0.074096,0.099781,31400,0,,17661,17661,0,,107,102,94,6,0.060000,0.091400,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [7, 6]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,13,0.127451,0,0.075960,0.112435,32190,0,,17780,17780,0,,107,102,89,11,0.110000,0.104623,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,17,0.166667,0,0.085371,0.121156,36178,0,,19567,19567,0,,107,102,85,14,0.141414,0.108954,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 4], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,15,0.147059,0,0.085550,0.121952,36254,0,,19585,19585,0,,107,102,87,12,0.121212,0.109760,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 3], [1, 11], [6, 7], [6, 1], [1, 6]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,16,0.156863,0,0.085798,0.149344,36359,0,,18434,18434,0,,107,102,86,11,0.113402,0.129617,97,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [4, 7], [12, 1], [7, 1]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,43,0.421569,0,0.131723,0.279716,55821,0,,21129,21129,0,,107,102,59,19,0.243590,0.173747,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [12, 1], [7, 1]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,27,0.264706,0,0.108699,0.207631,46064,0,,18581,18581,0,,107,102,75,10,0.117647,0.127488,85,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [1, 14], [4, 7], [12, 1], [7, 1]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,41,0.401961,0,0.130283,0.308812,55211,0,,21172,21172,0,,107,102,61,17,0.217949,0.206755,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [4, 7], [7, 1]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,33,0.323529,0,0.109124,0.230235,46244,0,,18739,18739,0,,107,102,69,12,0.148148,0.135198,81,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [1, 7], [2, 1], [1, 2]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,46,0.450980,0,0.153263,0.379376,64949,0,,22674,22674,0,,107,102,56,18,0.243243,0.229346,74,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,49,0.480392,0,0.162664,0.399688,68933,0,,23690,23690,0,,107,102,53,18,0.253521,0.238083,71,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [7, 4], [2, 1], [1, 2]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,53,0.519608,0,0.164559,0.411823,69736,0,,23867,23867,0,,107,102,49,23,0.319444,0.253816,72,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 12], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,54,0.529412,0,0.164986,0.421020,69917,0,,24316,24316,0,,107,102,48,21,0.304348,0.252231,69,

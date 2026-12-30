@@ -1,0 +1,28 @@
+# run 20261230-041218-469_dev_eade524fbb32_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC4Z
+# options {machine=dev, dataset=datasets/leviathan.txt, format=SPMF, sigma=500, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=repeated, timeLimit=1800, methods=cut-hide-uniform, r=1, closure=necessary}
+# sensitive sets: size 1, repeated-item pool 13 candidates, 13 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 2 -> 2, p30: 3 -> 3, p50: 2 -> 2, p70: 3 -> 3, p90: 3 -> 3
+# closure necessary
+# mode HIDE_SEQ r=1
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 14, 8]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.009346,0,0.002433,0.013610,480,480,1.000000,438,438,0,,108,107,106,1,0.009346,0.013610,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 18, 8, 18]]",p10,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.018692,0,0.002368,0.020291,467,467,1.000000,421,421,0,,108,107,105,2,0.018692,0.020291,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 8, 8]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,3,0.028037,0,0.002246,0.015196,443,443,1.000000,408,408,0,,108,107,104,3,0.028037,0.015196,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[18, 8, 8]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,3,0.028037,0,0.002849,0.021055,562,562,1.000000,499,499,0,,108,107,104,3,0.028037,0.021055,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[71, 71]]",p30,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,0,0.000000,0,0.002788,0.005834,550,550,1.000000,496,496,0,,108,107,107,0,0.000000,0.005834,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 8, 18]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,4,0.037383,0,0.003493,0.023384,689,689,1.000000,615,615,0,,108,107,103,3,0.028302,0.021831,106,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[18, 18]]",p50,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,5,0.046729,0,0.004411,0.022293,870,870,1.000000,747,747,0,,108,107,102,3,0.028571,0.017605,105,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[18, 8, 18]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,5,0.046729,0,0.004588,0.036354,905,905,1.000000,773,773,0,,108,107,102,4,0.037736,0.033191,106,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[1, 1, 1, 1]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,0,0.000000,0,0.004000,0.018391,789,789,1.000000,49,49,0,,108,107,107,0,0.000000,0.018391,107,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 18, 8]]",p70,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,11,0.102804,0,0.008730,0.060676,1722,1722,1.000000,1356,1356,0,,108,107,96,10,0.094340,0.057576,106,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[8, 8]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,8,0.074766,0,0.010677,0.059369,2106,2106,1.000000,1592,1592,0,,108,107,99,3,0.029703,0.037557,101,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[1, 1, 1]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,1,0.009346,0,0.010874,0.036787,2145,2145,1.000000,1209,1209,0,,108,107,106,0,0.000000,0.028558,106,
+datasets/leviathan.txt,"N=5834,len=197251","[0,3]",500,"[[1, 1]]",p90,cut-hide-uniform,"CUT-HIDE CutHide[UNIFORM, refineLambda=true, DYNAMIC_PROGRAM, FRONTIER_DP, exactDropDatabase, minimumPerSequence]",,0.000000,2,0.018692,0,0.018043,0.047409,3559,3559,1.000000,1214,1214,0,,108,107,105,0,0.000000,0.023066,105,

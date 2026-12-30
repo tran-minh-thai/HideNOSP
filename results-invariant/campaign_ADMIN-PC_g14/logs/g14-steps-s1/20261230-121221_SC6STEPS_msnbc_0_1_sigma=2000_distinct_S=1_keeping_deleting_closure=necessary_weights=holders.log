@@ -1,0 +1,59 @@
+# cell SC6STEPS msnbc [0,1] sigma=2000 distinct S=1 keeping+deleting closure=necessary weights=holders
+# machine ADMIN-PC
+# exit 0 after 175 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 799b06b6eb14
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6STEPS running time per step of each method and its peak heap, one set per stratum
+# run 20261230-121223-472_ADMIN-PC_799b06b6eb14_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, pool 98 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 19 -> 4, p30: 20 -> 4, p50: 19 -> 4, p70: 20 -> 4, p90: 20 -> 4
+mining F_sigma(D): 309 patterns, 10654.7 ms
+p10 cut-hide-rw-ls                    404.9 ms  peak heap 313.0 MB (sampled) 327.3 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p10 cut-hide-uniform                   52.4 ms  peak heap 48.0 MB (sampled) 49.8 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p10 hha                                21.1 ms  peak heap 17.2 MB (sampled) 21.7 MB (pools)  steps []
+p10 dbsh                               32.9 ms  peak heap 17.9 MB (sampled) 21.9 MB (pools)  steps []
+p10 cut-hide-deleting                  80.1 ms  peak heap 66.4 MB (sampled) 70.5 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p10 cut-hide-uniform-deleting          60.5 ms  peak heap 21.2 MB (sampled) 34.6 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p10 hha-deleting                       67.5 ms  peak heap 28.6 MB (sampled) 38.4 MB (pools)  steps []
+p10 dbsh-deleting                      37.1 ms  peak heap 17.4 MB (sampled) 26.4 MB (pools)  steps []
+p30 cut-hide-rw-ls                   1443.7 ms  peak heap 530.5 MB (sampled) 557.4 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p30 cut-hide-uniform                  130.4 ms  peak heap 71.4 MB (sampled) 77.9 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 hha                                45.7 ms  peak heap 56.4 MB (sampled) 72.4 MB (pools)  steps []
+p30 dbsh                               34.4 ms  peak heap 66.7 MB (sampled) 78.9 MB (pools)  steps []
+p30 cut-hide-deleting                 249.9 ms  peak heap 197.4 MB (sampled) 201.4 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 cut-hide-uniform-deleting         154.6 ms  peak heap 213.7 MB (sampled) 217.7 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 hha-deleting                      200.8 ms  peak heap 159.5 MB (sampled) 164.2 MB (pools)  steps []
+p30 dbsh-deleting                      76.0 ms  peak heap 84.0 MB (sampled) 92.0 MB (pools)  steps []
+p50 cut-hide-rw-ls                   2074.9 ms  peak heap 667.6 MB (sampled) 680.4 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p50 cut-hide-uniform                  192.3 ms  peak heap 262.0 MB (sampled) 270.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p50 hha                                45.6 ms  peak heap 153.0 MB (sampled) 165.0 MB (pools)  steps []
+p50 dbsh                               40.0 ms  peak heap 149.6 MB (sampled) 157.6 MB (pools)  steps []
+p50 cut-hide-deleting                 356.1 ms  peak heap 434.5 MB (sampled) 444.3 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p50 cut-hide-uniform-deleting         203.7 ms  peak heap 212.6 MB (sampled) 225.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p50 hha-deleting                      211.4 ms  peak heap 220.7 MB (sampled) 227.7 MB (pools)  steps []
+p50 dbsh-deleting                      74.3 ms  peak heap 232.9 MB (sampled) 235.7 MB (pools)  steps []
+p70 cut-hide-rw-ls                   2475.0 ms  peak heap 805.2 MB (sampled) 827.1 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p70 cut-hide-uniform                  169.1 ms  peak heap 290.9 MB (sampled) 309.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 hha                                37.0 ms  peak heap 188.7 MB (sampled) 188.7 MB (pools)  steps []
+p70 dbsh                               35.9 ms  peak heap 189.7 MB (sampled) 193.7 MB (pools)  steps []
+p70 cut-hide-deleting                 284.0 ms  peak heap 374.1 MB (sampled) 388.9 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 cut-hide-uniform-deleting         179.8 ms  peak heap 386.1 MB (sampled) 396.1 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 hha-deleting                       98.6 ms  peak heap 342.1 MB (sampled) 354.1 MB (pools)  steps []
+p70 dbsh-deleting                      89.0 ms  peak heap 310.1 MB (sampled) 326.1 MB (pools)  steps []
+p90 cut-hide-rw-ls                  11875.1 ms  peak heap 1667.9 MB (sampled) 1777.4 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 cut-hide-uniform                 1139.3 ms  peak heap 626.9 MB (sampled) 730.9 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 hha                                84.2 ms  peak heap 395.6 MB (sampled) 415.6 MB (pools)  steps []
+p90 dbsh                               74.0 ms  peak heap 372.2 MB (sampled) 372.2 MB (pools)  steps []
+p90 cut-hide-deleting                1422.9 ms  peak heap 706.8 MB (sampled) 830.1 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 cut-hide-uniform-deleting        1181.2 ms  peak heap 711.1 MB (sampled) 838.4 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 hha-deleting                      189.5 ms  peak heap 656.2 MB (sampled) 664.2 MB (pools)  steps []
+p90 dbsh-deleting                     138.4 ms  peak heap 508.0 MB (sampled) 512.0 MB (pools)  steps []
+done in 172.2 s

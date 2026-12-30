@@ -1,0 +1,43 @@
+# cell SC6STEPS fifa [0,1] sigma=3000 repeated S=1 keeping+deleting closure=necessary weights=holders
+# machine ADMIN-PC
+# exit 0 after 363 s; outcome done; removed .partial: 0
+java: openjdk version "25.0.4.1" 2026-08-18 LTS  [C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.exe]
+keep-awake: on until this run ends
+HIDENOSP_REVISION = 447cc11f2b1a
+HIDENOSP_CPU = Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+SC6STEPS running time per step of each method and its peak heap, one set per stratum
+# run 20261230-095835-544_ADMIN-PC_447cc11f2b1a_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+sensitive sets: size 1, repeated-item pool 3 candidates, 3 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 0 -> 0, p30: 1 -> 1, p50: 0 -> 0, p70: 1 -> 1, p90: 1 -> 1
+mining F_sigma(D): 54 patterns, 81114.1 ms
+p30 cut-hide-rw-ls                   2239.1 ms  peak heap 325.1 MB (sampled) 341.1 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p30 cut-hide-uniform                  364.9 ms  peak heap 318.9 MB (sampled) 327.9 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 hha                                44.5 ms  peak heap 26.2 MB (sampled) 38.3 MB (pools)  steps []
+p30 dbsh                               39.4 ms  peak heap 26.3 MB (sampled) 30.5 MB (pools)  steps []
+p30 cut-hide-deleting                 608.7 ms  peak heap 316.4 MB (sampled) 326.6 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 cut-hide-uniform-deleting         597.2 ms  peak heap 316.5 MB (sampled) 326.5 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p30 hha-deleting                      345.6 ms  peak heap 298.7 MB (sampled) 314.7 MB (pools)  steps []
+p30 dbsh-deleting                      68.2 ms  peak heap 157.7 MB (sampled) 165.1 MB (pools)  steps []
+p70 cut-hide-rw-ls                   1096.9 ms  peak heap 347.3 MB (sampled) 356.8 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p70 cut-hide-uniform                  167.7 ms  peak heap 181.0 MB (sampled) 194.7 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 hha                                38.3 ms  peak heap 50.6 MB (sampled) 50.6 MB (pools)  steps []
+p70 dbsh                               32.0 ms  peak heap 42.6 MB (sampled) 46.6 MB (pools)  steps []
+p70 cut-hide-deleting                 210.9 ms  peak heap 236.8 MB (sampled) 248.9 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 cut-hide-uniform-deleting         212.4 ms  peak heap 229.0 MB (sampled) 249.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p70 hha-deleting                      253.0 ms  peak heap 310.4 MB (sampled) 325.3 MB (pools)  steps []
+p70 dbsh-deleting                      58.6 ms  peak heap 129.9 MB (sampled) 137.1 MB (pools)  steps []
+p90 cut-hide-rw-ls                    793.8 ms  peak heap 318.0 MB (sampled) 333.9 MB (pools)  steps [index, weights, exact-curve, allocate, verify, lost-evaluation, adaptive-weights, local-search]
+p90 cut-hide-uniform                  151.4 ms  peak heap 148.8 MB (sampled) 152.8 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 hha                                30.9 ms  peak heap 14.8 MB (sampled) 34.8 MB (pools)  steps []
+p90 dbsh                               29.0 ms  peak heap 27.2 MB (sampled) 31.2 MB (pools)  steps []
+p90 cut-hide-deleting                 160.8 ms  peak heap 157.0 MB (sampled) 165.0 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 cut-hide-uniform-deleting         149.5 ms  peak heap 65.9 MB (sampled) 74.3 MB (pools)  steps [weights, exact-curve, allocate, verify]
+p90 hha-deleting                      237.4 ms  peak heap 46.5 MB (sampled) 54.2 MB (pools)  steps []
+p90 dbsh-deleting                      56.0 ms  peak heap 102.7 MB (sampled) 110.0 MB (pools)  steps []
+done in 360.1 s

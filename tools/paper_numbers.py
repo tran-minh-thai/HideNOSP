@@ -1475,6 +1475,98 @@ def put_ilp_lost(nums, groups, src):
     nums.table("ilplost", ["scope", "size", "method"], rows, src)
 
 
+SEPSIS_PATH = ("ER Registration", "ER Sepsis Triage", "LacticAcid", "IV Antibiotics")
+
+
+def sepsis_case(machine):
+    """part -> {"rows": method -> (masks, lost, non-sensitive patterns), "lost": method -> lost patterns, "items"} of the first
+    sensitive set of five patterns drawn on the sepsis log at sigma 300. The counts come from the SC3 files of the machine;
+    the lost patterns, which SC3 does not write, from the case files, whose set and counts must be the same."""
+    out, folder = {}, INV / "sepsis-case-20261231"
+    with open(ROOT / "datasets" / "sepsis.txt", encoding="utf-8") as f:
+        items = {int(l.split("=")[1]): l.rstrip("\n").split("=", 2)[2] for l in f if l.startswith("@ITEM=")}
+    for part, gmax in (("narrow", "1"), ("wide", "3")):
+        rows = [r for p in files(INV, "SC3", machine) for o in [options_of(p)]
+                if dataset_name(o["dataset"]) == "sepsis" and (o["sigma"], o["gmin"], o["gmax"], o["sensitiveSize"], o["patternKind"])
+                == ("300", "0", gmax, "5", "repeated") for r in rows_of(p)]
+        case = [l.rstrip("\n").split("\t") for l in open(folder / ("sepsis_0_%s_sigma300.tsv" % gmax), encoding="utf-8")]
+        chosen = one_value({f[1] for f in case if f[0] == "SENS"})
+        first = next((r["sensitive_set"] for r in rows if r["stratum"] == "p10"), None)
+        if chosen != first:
+            raise Missing("sepsis case: the set of the case file is not the first set drawn at [0,%s]" % gmax)
+        counts = {}
+        for r in rows:
+            if r["sensitive_set"] == chosen:
+                if r["status"] or r["method_key"] in counts:
+                    raise Missing("sepsis case: %s twice, or with a status" % r["method_key"])
+                counts[r["method_key"]] = (int(r["mask_count"]), int(r["lost"]), int(r["nonsensitive_before"]))
+        lost = {f[1]: set() for f in case if f[0] == "M"}
+        for f in case:
+            if f[0] == "L":
+                lost[f[1]].add(f[2])
+        for f in case:
+            if f[0] == "M" and (counts.get(f[1]) != tuple(int(x) for x in f[2:5]) or len(lost[f[1]]) != int(f[3])):
+                raise Missing("sepsis case: %s, [0,%s]: the case file and the machine differ" % (f[1], gmax))
+        out[part] = {"rows": counts, "lost": lost, "items": items}
+    return out
+
+
+def put_sepsis(nums, case, src):
+    """The relations the text states: under [0,3] CUT-HIDE masks and loses less than every baseline, keeps the named path and
+    HHA loses it; under [0,1] CUT-HIDE and both SBSH lose nothing, and the two SBSH use the same number of masks."""
+    wide, narrow = case["wide"]["rows"], case["narrow"]["rows"]
+    if not {OURS, *BASELINES} <= set(wide) & set(narrow):
+        raise Missing("sepsis case: methods %s, %s" % (sorted(wide), sorted(narrow)))
+    if any(wide[m][0] <= wide[OURS][0] or wide[m][1] <= wide[OURS][1] for m in BASELINES):
+        raise Missing("sepsis case: a baseline masks or loses no more than CUT-HIDE under [0,3]")
+    code = {v: k for k, v in case["wide"]["items"].items()}
+    path = str([code.get(x) for x in SEPSIS_PATH])
+    if path in case["wide"]["lost"][OURS] or path not in case["wide"]["lost"]["hha"]:
+        raise Missing("sepsis case: the path %s is not kept by CUT-HIDE and lost by HHA" % path)
+    if any(narrow[m][1] for m in (OURS, "sbsh-r1", "sbsh-rmax")) or narrow["sbsh-r1"] != narrow["sbsh-rmax"]:
+        raise Missing("sepsis case: CUT-HIDE or SBSH loses a pattern under [0,1], or the two SBSH differ")
+    if not all(narrow[m][1] for m in ("hha", "dbsh")):
+        raise Missing("sepsis case: HHA or DBSH also loses nothing under [0,1]")
+    nums.put("sepsis.wide.n", one_value({v[2] for v in wide.values()}), src)
+    for i, what in enumerate(("masks", "lost")):
+        nums.put("sepsis.wide.ours.%s" % what, wide[OURS][i], src)
+        nums.put("sepsis.wide.base.%s.min" % what, min(wide[m][i] for m in BASELINES), src)
+        nums.put("sepsis.wide.base.%s.max" % what, max(wide[m][i] for m in BASELINES), src)
+    nums.put("sepsis.narrow.ours.masks", narrow[OURS][0], src)
+    nums.put("sepsis.narrow.sbsh.masks", narrow["sbsh-r1"][0], src)
+
+
+def alone(machine):
+    """dataset -> method -> rows of the runs with one method per process (results/alone), kept apart from the timed batches."""
+    out = {}
+    for p in files(TIMED / "alone", "SC6STEPS", machine):
+        options = options_of(p)
+        cell = out.setdefault(dataset_name(options["dataset"]), {})
+        if options["methods"] in cell:
+            raise Missing("results/alone: two files of %s on %s" % (options["methods"], options["dataset"]))
+        cell[options["methods"]] = [r for r in rows_of(p) if r["method_key"] != "mine-frequent"]
+    return out
+
+
+def put_alone(nums, runs, src):
+    """Memory on the road traffic fines log, one method per process: CUT-HIDE runs out of memory on exactly one set, and
+    every baseline finishes on every set."""
+    cell = runs.get("road_fines", {})
+    if set(cell) != {OURS} | set(BASELINES):
+        raise Missing("results/alone, road_fines: methods %s" % sorted(cell))
+    if any({r["method_key"] for r in rows} != {m} for m, rows in cell.items()):
+        raise Missing("results/alone, road_fines: a file holds another method than its options name")
+    failed = {r["sensitive_set"] for r in cell[OURS] if r["status"]}
+    if len(failed) != 1 or {r["status"] for r in cell[OURS] if r["status"]} != {"OOM"}:
+        raise Missing("road_fines: CUT-HIDE alone fails on %d sets; the text says it runs out of memory on one" % len(failed))
+    sets = {r["sensitive_set"] for r in cell[OURS]}
+    for m in BASELINES:
+        if any(r["status"] for r in cell[m]) or {r["sensitive_set"] for r in cell[m]} != sets:
+            raise Missing("road_fines: %s alone does not finish on every set" % m)
+        nums.put("oom.road_fines.%s.peak" % m, max(float(r["peak_heap_pools_mb"]) for r in cell[m] if r["sensitive_set"] in failed), src)
+    nums.put("oom.road_fines.sets", len(sets), src)
+
+
 def put_planted(nums, planted, src):
     """The sweep of the number of copies: CUT-HIDE at the minimum everywhere, the largest excess of any baseline, and the
     published methods, which leave no planted pattern frequent at one copy and every one from two copies on."""
@@ -2048,7 +2140,7 @@ def platform(nums, machine):
 
 # ---------------------------------------------------------------- main
 
-TIMING_PREFIXES = ("time.", "platform.")
+TIMING_PREFIXES = ("time.", "platform.", "oom.")
 TIMING_TABLES = ("timing", "timing_steps", "timing_unmined")
 
 
@@ -2080,7 +2172,9 @@ def build(machine, small_machine):
                      lambda: leave_one_out(nums, machine),
                      lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
                      lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums),
-                     lambda: revision_numbers(nums, machine)] if RULE[0] == "necessary" else []):
+                     lambda: revision_numbers(nums, machine),
+                     lambda: put_sepsis(nums, sepsis_case(machine), "SC3 files of %s, results-invariant/sepsis-case-20261231" % machine),
+                     lambda: put_alone(nums, alone(machine), "results/alone, SC6STEPS files of %s" % machine)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
     for scope, key in (("distinct", "h2.n"), ("repeated", "h2r.n")):
@@ -2915,6 +3009,32 @@ def self_test():
         if data == real:
             failures.append("revision fault changed nothing: " + name)
         expect_stop("revision summary: " + name, lambda: put(Numbers(), data, "t"))
+    real_case = sepsis_case("ADMIN-PC")
+    put_sepsis(Numbers(), real_case, "t")
+    for name, change in (
+            ("HHA keeps the path", lambda d: d["wide"]["lost"]["hha"].discard("[3, 4, 8, 6]")),
+            ("CUT-HIDE loses the path", lambda d: d["wide"]["lost"][OURS].add("[3, 4, 8, 6]")),
+            ("the path has no item of that label", lambda d: d["wide"]["items"].update({6: "IV Liquid"})),
+            ("a baseline with fewer masks", lambda d: d["wide"]["rows"].update({"sbsh-r1": (30, 17, 450)})),
+            ("SBSH loses a pattern under the narrow gap", lambda d: d["narrow"]["rows"].update({"sbsh-r1": (90, 1, 90)}))):
+        data = copy.deepcopy(real_case)
+        change(data)
+        if data == real_case:
+            failures.append("sepsis fault changed nothing: " + name)
+        expect_stop("sepsis case: " + name, lambda: put_sepsis(Numbers(), data, "t"))
+    real_alone = alone("ADMIN-PC")
+    put_alone(Numbers(), real_alone, "t")
+    for name, change in (
+            ("CUT-HIDE finishes everywhere", lambda d: [r.update(status="") for r in d[OURS]]),
+            ("CUT-HIDE fails on two sets", lambda d: next(r for r in d[OURS] if not r["status"]).update(status="OOM")),
+            ("CUT-HIDE stopped by the time limit", lambda d: [r.update(status="OT") for r in d[OURS] if r["status"]]),
+            ("a baseline runs out of memory", lambda d: d["hha"][0].update(status="OOM")),
+            ("a baseline without its run", lambda d: d.pop("dbsh"))):
+        data = copy.deepcopy(real_alone)
+        change(data["road_fines"])
+        if data == real_alone:
+            failures.append("alone fault changed nothing: " + name)
+        expect_stop("results/alone: " + name, lambda: put_alone(Numbers(), data, "t"))
     # The sweep of the number of copies and the tests with one dataset left out: the real data pass, each planted fault stops.
     import lost_robustness as lr
     real_planted = rs.planted_of("ADMIN-PC", quiet)

@@ -51,6 +51,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import campaign  # noqa: E402
+import report_only  # noqa: E402
 
 METHODS = "cut-hide,cut-hide-seq-greedy"
 NEW_KEY = "cut-hide"
@@ -178,7 +179,7 @@ def compare_cell(name, new_rows, official_rows):
 
 
 def check(root, machine, official_machine, write=print):
-    cells = official_cells(root)
+    cells = report_only.cells(official_cells(root))
     new_files = campaign.result_files(root, machine)
     official_files = campaign.result_files(root, official_machine)
     total, missing, no_official = Counter(), [], []

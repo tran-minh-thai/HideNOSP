@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import campaign  # noqa: E402
 import no_mining  # noqa: E402
+import report_only  # noqa: E402
 import seq_minimum as seq  # noqa: E402
 from seq_minimum import Broken  # noqa: E402
 
@@ -112,7 +113,7 @@ def collect(root, machine, lots=("main",), counts_missing=None):
     keys = [k for lot in lots for k in LOTS[lot]]
     out, missing = {}, []
     for block in BLOCKS:
-        for c in source_cells(root, block):
+        for c in report_only.cells(source_cells(root, block)):
             paths = [campaign.is_done(own_cell(c, lot), own_files) for lot in lots]
             if None in paths:
                 missing.append("%s %s" % (block, seq.label(c)))

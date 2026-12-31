@@ -27,6 +27,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import closure_rule  # noqa: E402
+import report_only
 from lower_bound_table import one_machine
 
 REPO = Path(__file__).resolve().parent.parent
@@ -75,6 +76,7 @@ def main(argv):
     if refusal:
         print(refusal, file=sys.stderr)
         return 1
+    files = report_only.files(files)       # protein_sdb1 is never pooled
     # A run that stopped early leaves its rows in a .partial file (CsvWriter); count it, never read it.
     problems = ["incomplete run: %s" % Path(p).name for p in partial]
     groups = defaultdict(list)

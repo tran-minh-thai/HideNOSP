@@ -28,6 +28,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import campaign  # noqa: E402
+import report_only  # noqa: E402
 import no_mining  # noqa: E402
 import preregistered_analysis as pa  # noqa: E402
 import seq_minimum as seq  # noqa: E402
@@ -117,7 +118,7 @@ def load(root, machine, counts):
     files, counted = campaign.result_files(root, machine), campaign.result_files(root, counts)
     logs, records, info = log_index(root, machine), [], Counter()
     for batch, group in GROUP.items():
-        for c in campaign.batch_cells(root, batch):
+        for c in report_only.cells(campaign.batch_cells(root, batch)):
             options = dict(c["options"])
             size, scope, name = int(options["sensitiveSize"]), options["patternKind"], batch + " " + seq.label(c)
             path = campaign.is_done(c, files)

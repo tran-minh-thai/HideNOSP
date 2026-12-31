@@ -2397,3 +2397,27 @@ split was decided, so it is listed among the analyses fixed after the results.
 **What was seen before this section.** Every result of sections 1 to 40, among them the rows of `occurrence`, `hha-stop`,
 `cut-hide` and `cut-hide-refine` on the cells of 41.2, and the check-in rows under HIDE-DB. No row of `EXPOSESEQ`,
 `occurrence-refine` or `hha-stop-refine` had been computed.
+
+---
+
+## 42. Addendum of 2026-12-31 — `protein_sdb1` leaves every comparison (decided after the results)
+
+**What changes.** `protein_sdb1` shares 64-75 % of its sequences with `protein_sdb4`. Section 11, point 5, keeps it out of the
+tests and reports it apart; section 19.2 repeats this for the small instances. Several descriptive counts added later still
+pooled it: the integer program on small instances (one and five patterns), the ratio to the lower bound, HIDE-SEQ with r = 1,
+the release without symbols, CUT-HIDE without F_sigma(D), REFINE and the two refined rivals, and the running times. It is now
+left out of all of them (`tools/report_only.py`, applied by each table tool). It stays in the checks of correctness, in the
+count of the rows that finished, and in the table of the datasets. No experiment is run again and no result file changes.
+
+**Status.** Decided after every result had been seen, on a reading of the manuscript. The rule itself is the one of section 11.
+
+**Direction, both ways.** Against CUT-HIDE: on small instances with five patterns its excess over the minimum rises from 10.6 %
+to 13.7 % (distinct items) and from 22.5 % to 23.1 % (repeated items); the release without symbols takes it longer against
+HHA and DBSH with one pattern. In favour of CUT-HIDE: the largest running-time ratios with mining fall (HHA from 323.3 to
+291.6, DBSH from 365.1 to 328.9, SSPH from 10.8 to 5.8), and without mining CUT-HIDE is no longer slower than SSPH in both
+scopes (medians 0.88 and 1.18 instead of 1.60 and 2.07). No order between methods that the paper states is reversed.
+
+**Check.** The numbers were computed twice: by the filter, and by the unchanged readers on a copy of the result tree without
+the files of `protein_sdb1`. The two agree on every value except the row counts and checks that keep the dataset.
+
+**Unchanged:** every test, margin and threshold, and all of sections 1-41.

@@ -30,6 +30,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import campaign  # noqa: E402
+import report_only  # noqa: E402
 import seq_minimum as seq  # noqa: E402
 from seq_minimum import Broken  # noqa: E402
 
@@ -149,7 +150,7 @@ def report(root, machine, write=print):
     for block in BLOCKS:
         total = Counter()
         others = DB_OTHERS if block in DB_BLOCKS else SEQ_OTHERS
-        for c in source_cells(root, block):
+        for c in report_only.cells(source_cells(root, block)):
             path = campaign.is_done(own_cell(block, c), official if block == "db-1" else own_files)
             if path is None:
                 missing.append("%s %s" % (block, seq.label(c)))

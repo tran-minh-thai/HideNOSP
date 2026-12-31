@@ -39,6 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import closure_rule  # noqa: E402
+import report_only
 import sc3_commands
 
 REPO = Path(__file__).resolve().parent.parent
@@ -150,6 +151,8 @@ def main(argv):
     if refusal:
         print(refusal, file=sys.stderr)
         return 1
+    # protein_sdb1 is reported apart and never pooled (tools/report_only.py).
+    bound_files, sc3_files = report_only.files(bound_files), report_only.files(sc3_files)
     # SC3LB reads no S-plus; the SC3 rows it is compared with do.
     sc3_files, found = closure_rule.keep(sc3_files, rule)
     if not sc3_files:

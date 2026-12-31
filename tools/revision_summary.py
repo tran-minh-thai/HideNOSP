@@ -18,6 +18,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import report_only
+
 ROOT = Path(__file__).resolve().parent.parent
 csv.field_size_limit(1 << 26)
 
@@ -331,10 +333,12 @@ def self_test():
 
 def gap_of(machine, out):
     """The block "gap" over the files of generation 12, whose exhaustive search has a limit of 600 s."""
+    pooled = lambda h: report_only.pooled(option(h, "dataset"))  # noqa: E731 -- protein_sdb1 is never pooled
     inst = {p.name.split("_", 1)[1]: rows for p, h, rows in files("results-invariant", "ILPINST", machine)
-            if option(h, "exactTimeLimit") == "600"}
-    meth = {p.name.split("_", 1)[1]: rows for p, _, rows in files("results-invariant", "ILPINSTM", machine)}
-    solved = [r for _, _, rows in files("results", "ILPGAP", machine) for r in rows]
+            if option(h, "exactTimeLimit") == "600" and pooled(h)}
+    meth = {p.name.split("_", 1)[1]: rows for p, h, rows in files("results-invariant", "ILPINSTM", machine)
+            if pooled(h)}
+    solved = [r for _, h, rows in files("results", "ILPGAP", machine) if pooled(h) for r in rows]
     out("files: %d of instances, %d solver rows" % (len(inst), len(solved)))
     return report_gap(gap_records(inst, meth, solved), out)
 

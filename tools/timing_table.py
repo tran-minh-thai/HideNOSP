@@ -43,6 +43,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import closure_rule  # noqa: E402
+import report_only
 from lower_bound_table import machine_of, one_machine
 
 REPO = Path(__file__).resolve().parent.parent
@@ -110,7 +111,7 @@ def load(root, machine="", want="necessary"):
                                           "--machine", "SC6STEPS")
     if refusal:
         raise Broken(refusal)
-    paths = closure_rule.keep(paths, want)[0]
+    paths = report_only.files(closure_rule.keep(paths, want)[0])       # protein_sdb1 is never pooled
     if not paths:
         raise Broken("no SC6STEPS file of %s under closure rule %s in %s" % (machine or "any machine", want,
                                                                            (root / "results").as_posix()))

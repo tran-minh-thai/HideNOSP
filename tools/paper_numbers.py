@@ -1409,6 +1409,62 @@ def put_seq_one(nums, data, minimum, src):
     nums.put("seqone.masks.greedy.saving", 1 - minimum["masks"] / minimum["masks earlier"], check)
 
 
+def revision_numbers(nums, machine):
+    """The distance to the least number of masks on small instances, and the running time on generated data."""
+    import revision_summary as rs
+    quiet = lambda line: None  # noqa: E731
+    try:
+        put_ilp(nums, rs.gap_of(machine, quiet), "revision_summary.py --machine=%s, gap" % machine)
+        put_scale(nums, rs.scale_of(machine, quiet), "revision_summary.py --machine=%s, scale" % machine)
+    except rs.Bad as e:
+        raise Missing("revision summary: %s" % e)
+
+
+def put_ilp(nums, gap, src):
+    """The relations the text states: the least number of masks on every instance with one pattern; with several, CUT-HIDE
+    reaches it more often and stays closer in total than every baseline, among which SBSH-min is the closest."""
+    ours, near, groups = "cut-hide", "sbsh-r1", gap["groups"]
+    if sorted(groups) != [(s, z) for s in ("distinct", "repeated") for z in (1, 5)]:
+        raise Missing("integer program: groups %s" % sorted(groups))
+    nums.put("ilp.compared", gap["compared"], src)
+    nums.put("ilp.unproven", sum(g[None]["all"] - g[None]["solved"] for g in groups.values()), src)
+    nums.put("ilp.s1.n", sum(groups[s, 1][ours]["n"] for s in ("distinct", "repeated")), src)
+    for (scope, size), g in sorted(groups.items()):
+        rivals = {m: v for m, v in g.items() if m and not m.startswith("cut-hide")}
+        if any(v["n"] != g[None]["solved"] for m, v in g.items() if m) or len(rivals) != 4:
+            raise Missing("integer program: %s, %d pattern(s): methods with other instances" % (scope, size))
+        if size == 1:
+            if g[ours]["optimal"] != g[ours]["n"]:
+                raise Missing("integer program: CUT-HIDE is above the minimum with one %s pattern" % scope)
+            continue
+        if max(v["optimal"] for v in rivals.values()) >= g[ours]["optimal"] or min(v["masks"] for v in rivals.values()) <= g[ours]["masks"]:
+            raise Missing("integer program: a baseline is as close to the minimum as CUT-HIDE, %s" % scope)
+        if (max(v["optimal"] for v in rivals.values()), min(v["masks"] for v in rivals.values())) != (g[near]["optimal"], g[near]["masks"]):
+            raise Missing("integer program: SBSH-min is not the closest baseline, %s" % scope)
+        nums.put("ilp.%s.n" % scope, g[ours]["n"], src)
+        for name, m in (("ours", ours), ("near", near)):
+            nums.put("ilp.%s.%s.optimal" % (scope, name), g[m]["optimal"], src)
+            nums.put("ilp.%s.%s.excess" % (scope, name), g[m]["masks"] / g[m]["least"] - 1, src)
+        nums.put("ilp.%s.ours.largest" % scope, g[ours]["largest"], src)
+
+
+def put_scale(nums, scale, src):
+    """The points the text names, for the full CUT-HIDE; it is slower than SBSH-max with 50 patterns and faster at the base."""
+    ours, rival, mine = "cut-hide-rw-ls", "sbsh-rmax", "mine-frequent"
+    if any(v is None for point in scale.values() for v in point.values()):
+        raise Missing("generated data: a method did not finish at some point; the text reports none")
+    try:
+        points = {("n_small", "ours"): scale["N", "1000"][ours], ("n_large", "ours"): scale["N", "100000"][ours],
+                  ("n_large", "mining"): scale["N", "100000"][mine], ("s_one", "ours"): scale["size", "1"][ours],
+                  ("s_most", "ours"): scale["size", "50"][ours], ("s_most", "sbsh"): scale["size", "50"][rival]}
+        if not (points["s_most", "ours"] > points["s_most", "sbsh"] and scale["N", "100000"][ours] < scale["N", "100000"][rival]):
+            raise Missing("generated data: CUT-HIDE against SBSH-max is not as the text says")
+    except KeyError as e:
+        raise Missing("generated data: no point %s" % e)
+    for (where, what), ms in points.items():
+        nums.put("time.scale.%s.%s_ms" % (where, what), ms, src)
+
+
 def exposure_numbers(nums, machine):
     """Group 1 (preregistration sections 24.1, 24.2 and 29) from tools/exposure.py."""
     sys.path.insert(0, str(TOOLS))
@@ -1936,7 +1992,8 @@ def build(machine, small_machine):
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
                     [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
                      lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
-                     lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums)] if RULE[0] == "necessary" else []):
+                     lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums),
+                     lambda: revision_numbers(nums, machine)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
     for scope, key in (("distinct", "h2.n"), ("repeated", "h2r.n")):
@@ -2743,6 +2800,27 @@ def self_test():
         if (data, minimum) == (real_one, real_min):
             failures.append("seqone fault changed nothing: " + name)
         expect_stop("HIDE-SEQ with r = 1: " + name, lambda: put_seq_one(Numbers(), data, minimum, "t"))
+    # The integer program and the generated data: the same.
+    import revision_summary as rs
+    real_gap, real_scale = rs.gap_of("ADMIN-PC", quiet), rs.scale_of("ADMIN-PC", quiet)
+    put_ilp(Numbers(), real_gap, "t")
+    put_scale(Numbers(), real_scale, "t")
+    five = ("repeated", 5)
+    for name, put, real, change in (
+            ("a mask too many with one pattern", put_ilp, real_gap, lambda d: d["groups"]["distinct", 1]["cut-hide"].update(optimal=1)),
+            ("a baseline as often at the minimum", put_ilp, real_gap, lambda d: d["groups"][five]["sbsh-r1"].update(optimal=d["groups"][five]["cut-hide"]["optimal"])),
+            ("a baseline with as few masks", put_ilp, real_gap, lambda d: d["groups"][five]["hha"].update(masks=d["groups"][five]["cut-hide"]["masks"])),
+            ("another closest baseline", put_ilp, real_gap, lambda d: d["groups"][five]["dbsh"].update(masks=d["groups"][five]["sbsh-r1"]["masks"] - 1)),
+            ("a method with fewer instances", put_ilp, real_gap, lambda d: d["groups"][five]["dbsh"].update(n=3)),
+            ("a group missing", put_ilp, real_gap, lambda d: d["groups"].pop(five)),
+            ("a run not finished", put_scale, real_scale, lambda d: d["L", "200"].update({"hha": None})),
+            ("a point missing", put_scale, real_scale, lambda d: d.pop(("size", "50"))),
+            ("faster than SBSH-max with 50 patterns", put_scale, real_scale, lambda d: d["size", "50"].update({"cut-hide-rw-ls": 1.0}))):
+        data = copy.deepcopy(real)
+        change(data)
+        if data == real:
+            failures.append("revision fault changed nothing: " + name)
+        expect_stop("revision summary: " + name, lambda: put(Numbers(), data, "t"))
     print("self-test: %d failures%s" % (len(failures), (": " + "; ".join(failures)) if failures else ""))
     print("checks: same key twice, absent pattern, repeated pattern, a good block, pairs/test mismatch, "
           "missing Holm line, missing equivalence line, levels text, levels method missing, levels count, no lock named as "

@@ -100,7 +100,8 @@ def gap_records(instances, methods, solved):
 
 
 def report_gap(records, out):
-    groups = defaultdict(list)
+    """Prints the block and returns {"compared", "groups": (kind, size) -> (method, or None for the instances) -> counts}."""
+    groups, result = defaultdict(list), {}
     for x in records:
         if "0" in x["ilp"]:
             groups[x["row"]["mode"], x["row"]["pattern_kind"], x["row"]["sensitive_size"]].append(x)
@@ -122,12 +123,15 @@ def report_gap(records, out):
         lost_known = [x for x in masks_known if x["ilp"]["0"]["lost_status"] == "OPTIMAL"]
         out("== %s, %s items, %s pattern(s): %d instances; least |R| proven on %d, least Lost at that |R| on %d"
             % (key[0], key[1], key[2], len(g), len(masks_known), len(lost_known)))
+        counts = result[key[1], int(key[2])] = {None: dict(all=len(g), solved=len(masks_known))}
         names = sorted({m for x in g for m in x["methods"]}, key=lambda m: (not m.startswith("cut"), m))
         for m in names:
             a = [(int(x["methods"][m]["mask_count"]), int(x["ilp"]["0"]["rmin"])) for x in masks_known
                  if m in x["methods"] and x["methods"][m]["status"] == ""]
             if any(have < least for have, least in a):
                 raise Bad("%s uses fewer masks than the proven minimum" % m)
+            counts[m] = dict(n=len(a), optimal=sum(h == l for h, l in a), masks=sum(h for h, _ in a),
+                             least=sum(l for _, l in a), largest=max((h / l for h, l in a), default=None))
             b = [(int(x["methods"][m]["lost"]), int(x["ilp"]["0"]["lost"])) for x in lost_known
                  if m in x["methods"] and x["methods"][m]["status"] == ""
                  and int(x["methods"][m]["mask_count"]) == int(x["ilp"]["0"]["rmin"])]
@@ -154,6 +158,7 @@ def report_gap(records, out):
         secs = [float(r["rmin_seconds"] or 0) + float(r["lost_seconds"] or 0) for r in rows]
         out("   length %d, %d windows: %d instances, median %.2f s, longest %.1f s, Lost not proven on %d"
             % (*s, len(rows), st.median(secs), max(secs), sum(r["lost_status"] != "OPTIMAL" for r in rows)))
+    return {"compared": checked, "groups": result}
 
 
 # ------------------------------------------------------------------------------------------------------------ planted
@@ -229,6 +234,8 @@ def point(row):
 
 
 def report_scale(runs, out):
+    """Prints the block and returns (parameter, value) -> method -> median milliseconds, None when a run did not finish."""
+    result = defaultdict(dict)
     cells = defaultdict(lambda: defaultdict(dict))
     points = {}
     for path, _, rows in runs:
@@ -255,11 +262,13 @@ def report_scale(runs, out):
                 for (_, s, _), r in spot.items():
                     if not r["status"]:
                         by_set[s].append(float(r["total_ms"]))
+                result[name, p[name]][m] = st.median(st.median(v) for v in by_set.values()) if by_set and not bad else None
                 heap = [float(r["peak_heap_pools_mb"]) for r in spot.values() if not r["status"] and r["peak_heap_pools_mb"]]
                 out("   %s = %-7s %-22s sets %d, median %s s, peak heap at most %s MB%s"
                     % (name, p[name], m, len(by_set),
                        "%.3f" % (st.median(st.median(v) for v in by_set.values()) / 1000) if by_set else "-",
                        "%.0f" % max(heap) if heap else "-", ", not finished: %s" % dict(bad) if bad else ""))
+    return dict(result)
 
 
 # ------------------------------------------------------------------------------------------------------------- states
@@ -314,28 +323,34 @@ def self_test():
     return 0 if all(ok for _, ok in cases) else 1
 
 
+def gap_of(machine, out):
+    """The block "gap" over the files of generation 12, whose exhaustive search has a limit of 600 s."""
+    inst = {p.name.split("_", 1)[1]: rows for p, h, rows in files("results-invariant", "ILPINST", machine)
+            if option(h, "exactTimeLimit") == "600"}
+    meth = {p.name.split("_", 1)[1]: rows for p, _, rows in files("results-invariant", "ILPINSTM", machine)}
+    solved = [r for _, _, rows in files("results", "ILPGAP", machine) for r in rows]
+    out("files: %d of instances, %d solver rows" % (len(inst), len(solved)))
+    return report_gap(gap_records(inst, meth, solved), out)
+
+
+def scale_of(machine, out):
+    return report_scale(files("results", "SC6SYN", machine), out)
+
+
 def main(argv):
     if "--self-test" in argv:
         return self_test()
     machine = next((a.split("=", 1)[1] for a in argv if a.startswith("--machine=")), "ADMIN-PC")
     print("machine %s" % machine)
-
-    def by_stamp(found):
-        """The files of generation 12, whose exhaustive search has a limit of 600 s."""
-        return {p.name.split("_", 1)[1]: rows for p, h, rows in found if option(h, "exactTimeLimit") == "600"}
     print("=== gap")
-    inst = by_stamp(files("results-invariant", "ILPINST", machine))
-    meth = {p.name.split("_", 1)[1]: rows for p, _, rows in files("results-invariant", "ILPINSTM", machine)}
-    solved = [r for _, _, rows in files("results", "ILPGAP", machine) for r in rows]
-    print("files: %d of instances, %d solver rows" % (len(inst), len(solved)))
-    report_gap(gap_records(inst, meth, solved), print)
+    gap_of(machine, print)
     print("=== planted")
     report_planted(files("results-invariant", "SC3", machine, "planted"),
                    files("results-invariant", "EXPOSE", machine, "planted"), print)
     print("=== ghost")
     report_ghost(files("results-invariant", "SC5DEL", machine), print)
     print("=== scale")
-    report_scale(files("results", "SC6SYN", machine), print)
+    scale_of(machine, print)
     print("=== states")
     report_states([r for _, _, rows in files("results-invariant", "DPSTATES", None) for r in rows], print)
     return 0

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 package hidenosp;
 
+import hidenosp.baseline.Hha;
+import hidenosp.baseline.HidingMethod;
+import hidenosp.baseline.OccurrenceCountHeuristic;
+import hidenosp.baseline.RefinedMethod;
 import hidenosp.core.EventSequence;
 import hidenosp.core.GapConstraint;
 import hidenosp.core.Pattern;
@@ -59,6 +63,7 @@ class RefineSeveralTest {
         int pruned = 0;
         int replaced = 0;
         int fewer = 0;
+        int rivalFewer = 0;
         int singletonInstances = 0;
         for (int trial = 0; trial < 4000 && instances < 400; trial++) {
             int alphabet = 3 + random.nextInt(3);
@@ -98,6 +103,27 @@ class RefineSeveralTest {
             Sanitization refined = new CutHide(CutHideConfig.uniformWeights().withRefineSeveral()).run(problem);
             instances++;
             String where = sensitive + " in " + list + " gap " + gap + " threshold " + threshold;
+            // The public entry on a stored solution, with the order that solution recorded, is the same procedure.
+            Sanitization again = new CutHide(CutHideConfig.uniformWeights()).run(problem);
+            new CutHide(CutHideConfig.uniformWeights()).refine(problem, again);
+            assertEquals(refined.masked(), again.masked(), "refine() on the greedy solution, " + where);
+            for (HidingMethod rival : List.of(new OccurrenceCountHeuristic(), Hha.stopAtThreshold())) {
+                Sanitization plain = rival.run(problem);
+                Sanitization shorter = new RefinedMethod(rival, new CutHide(CutHideConfig.uniformWeights())).run(problem);
+                assertTrue(hidesAll(db, sensitive, gap, threshold, shorter.masked()), rival.name() + " hidden, " + where);
+                assertTrue(shorter.maskCount() <= plain.maskCount(), rival.name() + " no more masks, " + where);
+                rivalFewer += shorter.maskCount() < plain.maskCount() ? 1 : 0;
+                for (Map.Entry<Integer, Set<Integer>> e : shorter.masked().entrySet()) {
+                    for (int position : e.getValue()) {
+                        Map<Integer, Set<Integer>> fewerMasks = new java.util.HashMap<>();
+                        for (Map.Entry<Integer, Set<Integer>> f : shorter.masked().entrySet()) {
+                            fewerMasks.put(f.getKey(), new TreeSet<>(f.getValue()));
+                        }
+                        fewerMasks.get(e.getKey()).remove(position);
+                        assertTrue(!hidesAll(db, sensitive, gap, threshold, fewerMasks), rival.name() + " minimal, " + where);
+                    }
+                }
+            }
             assertTrue(hidesAll(db, sensitive, gap, threshold, refined.masked()), "hidden, " + where);
             assertTrue(refined.maskCount() <= greedy.maskCount(), "no more masks than the greedy, " + where);
             // Minimal under inclusion: no single mask can go.
@@ -135,6 +161,8 @@ class RefineSeveralTest {
                 assertEquals(b.lowerBound(), refined.maskCount(), "one pattern per component is optimal, " + where);
             }
         }
+        assertTrue(rivalFewer > 0, "the refinement shortened no solution of the rivals");
+        System.out.println("Refinement of the rivals: fewer masks on " + rivalFewer + " of " + 2 * instances + " solutions");
         System.out.printf("Refinement: %d instances; reverse delete removed masks on %d, a component replaced on %d,"
                 + " fewer masks than the greedy on %d; %d with one pattern per component%n",
                 instances, pruned, replaced, fewer, singletonInstances);

@@ -98,6 +98,7 @@ public final class Runner {
                 new SigmaScan(),
                 new DpStateCensus(),
                 new Sc9Exposure(),
+                new Sc9PerUserLimit(),
                 new IlpInstances())) {
             map.put(scenario.id(), scenario);
         }

@@ -9,6 +9,7 @@ import hidenosp.baseline.HidingMethod;
 import hidenosp.baseline.IlpExact;
 import hidenosp.baseline.OccurrenceCountHeuristic;
 import hidenosp.baseline.RandomMasking;
+import hidenosp.baseline.RefinedMethod;
 import hidenosp.baseline.Sbsh;
 import hidenosp.baseline.Zhao2025;
 import hidenosp.baseline.SupportCount;
@@ -663,6 +664,14 @@ public final class Sc3MainComparison implements Scenario {
                 List<Pattern> band = FrequentPatterns.nearThreshold(frequent, sigma, epsilon, closure);
                 double[] factor = FrequentPatterns.weightFactors(band, frequent, sigma);
                 return CutHide.forBand(CutHideConfig.standard().withRefineSeveral(), band, factor);
+            }
+            case "occurrence-refine":
+            case "hha-stop-refine": {
+                // A probe of preregistration section 41, not in the H2 set: the two rivals that stop at the threshold,
+                // followed by the refinement of cut-hide-refine. One pattern is the rival unchanged.
+                String rival = name.toLowerCase(Locale.ROOT).replace("-refine", "");
+                return new RefinedMethod(create(rival, problem, frequent, sigma, epsilon, seed, context),
+                        (hidenosp.hide.CutHide) create("cut-hide", problem, frequent, sigma, epsilon, seed, context));
             }
             case "cut-hide-sweep": {
                 // CUT-HIDE without theorem P8: the lambda-sweep curves, and for a repeated-item

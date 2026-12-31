@@ -729,6 +729,18 @@ public final class CutHide implements HidingMethod {
     }
 
     /**
+     * The refinement on a feasible solution of another method: the same procedure as after the greedy of this class, with
+     * the masks visited in reverse of the order in which that method chose them.
+     */
+    public void refine(HideProblem problem, Sanitization solution) {
+        if (!problem.isDatabaseMode() || problem.sensitive().size() < 2) {
+            throw new IllegalArgumentException("the refinement is defined for HIDE-DB with several sensitive patterns");
+        }
+        refineSeveral(problem, solution, solution.order());
+        verify(problem, solution);
+    }
+
+    /**
      * The several-pattern refinement of proposition P15, on a solution that hides every pattern.
      *
      * <p>First, every component of the shared-item graph that holds a single pattern P: its masks

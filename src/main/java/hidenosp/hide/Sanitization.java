@@ -25,6 +25,7 @@ public final class Sanitization {
     private long certifiedLowerBound;
     private int replacedComponents;
     private int removedMasks;
+    private final java.util.List<int[]> order = new java.util.ArrayList<>();
 
     public Sanitization(SequenceDatabase original) {
         this.original = original;
@@ -41,7 +42,14 @@ public final class Sanitization {
 
     /** Records one masked position; repeated calls on the same position are idempotent. */
     public void mask(int sequenceIndex, int position) {
-        masked.computeIfAbsent(sequenceIndex, k -> new TreeSet<>()).add(position);
+        if (masked.computeIfAbsent(sequenceIndex, k -> new TreeSet<>()).add(position)) {
+            order.add(new int[] {sequenceIndex, position});
+        }
+    }
+
+    /** The masks as {sequence, position} in the order in which they were recorded, removed ones included. */
+    public java.util.List<int[]> order() {
+        return java.util.List.copyOf(order);
     }
 
     /** Removes one masked position; a sequence left with no mask is dropped from the map. */

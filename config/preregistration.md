@@ -2359,3 +2359,41 @@ cells looked at, up to 1.9 s with five). Two trial cells of dna_mt745584 (one an
 the expectations were written to check that the lots run; their times are not used.
 
 **Unchanged:** all of sections 1-39.
+
+---
+
+## 41. Addendum of 2026-12-31 — two counts asked for by a review of the manuscript, and the dominance by dataset (written before any row of the two counts exists)
+
+**Why.** Three readings of the manuscript raised two questions that the results do not answer. The motivation speaks of one
+person, while the check-in scenario of section 24.2 uses the threshold of the whole database only. And REFINE (section 17)
+takes any feasible solution, so a fast rule followed by REFINE is a cheap alternative to CUT-HIDE that has not been measured.
+
+**41.1. The check-ins with a limit per user.** Scenario `EXPOSESEQ`: the check-ins, `[0,1]`, sigma = 400, patterns of
+length at most 3, the sensitive patterns those of section 24.2 (every frequent pattern with item 75 or 141), hidden under
+HIDE-SEQ with r = 2. Methods: `cut-hide`; `hha` and `dbsh` alongside, for the record. Reported for CUT-HIDE: the number of
+masks, Lost, and the largest support of the pattern [141, 141] in one sequence before and after. After is below 2 by the
+definition of the problem; before and the number of masks are what the run finds.
+
+**41.2. The rivals that stop at the threshold, refined.** Keys `occurrence-refine` and `hha-stop-refine` of SC3: the
+solution of `occurrence` (OCC) or `hha-stop`, then the procedure of section 17 unchanged, the masks visited in reverse of
+the order in which the rival chose them. Cells: the 82 cells of `sc3-refine`, |S| = 5, 10, 20 of the high-repetition group in
+both scopes, same sets, 1,800 seconds, closure rule necessary. Compared on the same set with `cut-hide-refine` and with
+`cut-hide`. Reported: the median over the sets of the ratio of |R| to that of `cut-hide-refine`, over all sets and per scope
+and size; the sets on which the refined rival uses fewer and more masks; Lost_rel against that of `cut-hide-refine` and
+against that of the rival without REFINE. The counts do not depend on the machine, so they run on the development machine;
+no time is read from these runs.
+
+**Rule fixed now.** If the median ratio over all sets of one of the two is at most 1.05 and the median of the paired
+difference of Lost_rel to `cut-hide-refine` is not above zero, the statement that the greedy rule of CUT-HIDE is what saves
+the masks is withdrawn and rewritten. In every case the two medians are stated in the paper.
+
+**Expected.** The per-set reverse delete removes masks from both rivals. HHA-stop and OCC choose the sequences without
+looking at how many supports one mask lowers, so the ratio is expected above 1.05 for both; no value is predicted.
+
+**41.3. Dominance by dataset (after the results).** `tools/lost_robustness.py` splits the dominance counts of section 24.4
+by dataset, and repeats them with one dataset left out at a time. The rows and the pooled counts had been seen when this
+split was decided, so it is listed among the analyses fixed after the results.
+
+**What was seen before this section.** Every result of sections 1 to 40, among them the rows of `occurrence`, `hha-stop`,
+`cut-hide` and `cut-hide-refine` on the cells of 41.2, and the check-in rows under HIDE-DB. No row of `EXPOSESEQ`,
+`occurrence-refine` or `hha-stop-refine` had been computed.

@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "command": "python tools/paper_numbers.py --machine=ADMIN-PC",
-  "commit": "e0cc35749bc51919a3e67086d3a99175f1ea4945",
+  "command": "python tools/paper_numbers.py ",
+  "commit": "48bf8bc83b132d2137f824790f5e3e996d1b7661",
   "tree": "MODIFIED (3 files)",
-  "tool_sha256": "4cdf025c2a0a",
+  "tool_sha256": "9f0f46fb88cc",
   "python": "3.14.6",
   "machine": "ADMIN-PC",
   "small_machine": "ADMIN-PC",
@@ -4700,6 +4700,14 @@
   },
   "ilp.distinct.ours.optimal": {
    "value": 748,
+   "source": "revision_summary.py --machine=ADMIN-PC, gap"
+  },
+  "ilp.lost.n": {
+   "value": 7491,
+   "source": "revision_summary.py --machine=ADMIN-PC, gap"
+  },
+  "ilp.lost.unproven": {
+   "value": 181,
    "source": "revision_summary.py --machine=ADMIN-PC, gap"
   },
   "ilp.repeated.n": {
@@ -17173,6 +17181,268 @@
     }
    ],
    "source": "preregistered_analysis.py --machine=ADMIN-PC --scenario=SC3 --gaps=positive --sizes=several"
+  },
+  "ilplost": {
+   "columns": [
+    "scope",
+    "size",
+    "method"
+   ],
+   "rows": [
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "cut-hide",
+     "n": 1512,
+     "at_R": 1512,
+     "opt": 1291,
+     "excess": 457
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "cut-hide-rw",
+     "n": 1512,
+     "at_R": 1512,
+     "opt": 1324,
+     "excess": 363
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "cut-hide-rw-ls",
+     "n": 1512,
+     "at_R": 1512,
+     "opt": 1424,
+     "excess": 128
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "dbsh",
+     "n": 1512,
+     "at_R": 1135,
+     "opt": 394,
+     "excess": 4105
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "hha",
+     "n": 1512,
+     "at_R": 1200,
+     "opt": 410,
+     "excess": 4478
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "sbsh-r1",
+     "n": 1512,
+     "at_R": 1334,
+     "opt": 591,
+     "excess": 4262
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "sbsh-rmax",
+     "n": 1512,
+     "at_R": 1330,
+     "opt": 594,
+     "excess": 4236
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "cut-hide",
+     "n": 3112,
+     "at_R": 3112,
+     "opt": 2603,
+     "excess": 1074
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "cut-hide-rw",
+     "n": 3112,
+     "at_R": 3112,
+     "opt": 2694,
+     "excess": 767
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "cut-hide-rw-ls",
+     "n": 3112,
+     "at_R": 3112,
+     "opt": 2900,
+     "excess": 330
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "dbsh",
+     "n": 3112,
+     "at_R": 1193,
+     "opt": 263,
+     "excess": 10817
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "hha",
+     "n": 3112,
+     "at_R": 1303,
+     "opt": 302,
+     "excess": 10225
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "sbsh-r1",
+     "n": 3112,
+     "at_R": 1232,
+     "opt": 382,
+     "excess": 7799
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "sbsh-rmax",
+     "n": 3112,
+     "at_R": 1227,
+     "opt": 382,
+     "excess": 7708
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "cut-hide",
+     "n": 1176,
+     "at_R": 748,
+     "opt": 448,
+     "excess": 1267
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "cut-hide-rw",
+     "n": 1176,
+     "at_R": 748,
+     "opt": 448,
+     "excess": 1267
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "cut-hide-rw-ls",
+     "n": 1176,
+     "at_R": 748,
+     "opt": 448,
+     "excess": 1267
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "dbsh",
+     "n": 1176,
+     "at_R": 141,
+     "opt": 6,
+     "excess": 1782
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "hha",
+     "n": 1176,
+     "at_R": 9,
+     "opt": 0,
+     "excess": 159
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "sbsh-r1",
+     "n": 1176,
+     "at_R": 327,
+     "opt": 24,
+     "excess": 5496
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "sbsh-rmax",
+     "n": 1176,
+     "at_R": 327,
+     "opt": 24,
+     "excess": 5496
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "cut-hide",
+     "n": 1691,
+     "at_R": 553,
+     "opt": 247,
+     "excess": 2662
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "cut-hide-rw",
+     "n": 1691,
+     "at_R": 553,
+     "opt": 247,
+     "excess": 2662
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "cut-hide-rw-ls",
+     "n": 1691,
+     "at_R": 553,
+     "opt": 247,
+     "excess": 2662
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "dbsh",
+     "n": 1691,
+     "at_R": 165,
+     "opt": 3,
+     "excess": 5700
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "hha",
+     "n": 1691,
+     "at_R": 63,
+     "opt": 0,
+     "excess": 1761
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "sbsh-r1",
+     "n": 1691,
+     "at_R": 338,
+     "opt": 12,
+     "excess": 12014
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "sbsh-rmax",
+     "n": 1691,
+     "at_R": 338,
+     "opt": 12,
+     "excess": 11939
+    }
+   ],
+   "source": "revision_summary.py --machine=ADMIN-PC, gap"
   },
   "levels": {
    "columns": [

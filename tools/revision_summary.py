@@ -123,7 +123,7 @@ def report_gap(records, out):
         lost_known = [x for x in masks_known if x["ilp"]["0"]["lost_status"] == "OPTIMAL"]
         out("== %s, %s items, %s pattern(s): %d instances; least |R| proven on %d, least Lost at that |R| on %d"
             % (key[0], key[1], key[2], len(g), len(masks_known), len(lost_known)))
-        counts = result[key[1], int(key[2])] = {None: dict(all=len(g), solved=len(masks_known))}
+        counts = result[key[1], int(key[2])] = {None: dict(all=len(g), solved=len(masks_known), lost_solved=len(lost_known))}
         names = sorted({m for x in g for m in x["methods"]}, key=lambda m: (not m.startswith("cut"), m))
         for m in names:
             a = [(int(x["methods"][m]["mask_count"]), int(x["ilp"]["0"]["rmin"])) for x in masks_known
@@ -137,6 +137,7 @@ def report_gap(records, out):
                  and int(x["methods"][m]["mask_count"]) == int(x["ilp"]["0"]["rmin"])]
             if any(have < least for have, least in b):
                 raise Bad("%s loses fewer patterns than the proven minimum at the same |R|" % m)
+            counts[m].update(lost_optimal=sum(h == l for h, l in b), lost_excess=sum(h - l for h, l in b))
             out("   %-14s least |R| on %-22s masks %d against %d; at the least |R|, least Lost on %-22s Lost %d against %d"
                 % (m, share(sum(h == l for h, l in a), len(a)), sum(h for h, _ in a), sum(l for _, l in a),
                    share(sum(h == l for h, l in b), len(b)), sum(h for h, _ in b), sum(l for _, l in b)))

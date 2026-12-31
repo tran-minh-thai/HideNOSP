@@ -29,7 +29,8 @@ value	expose\.checks\..*	correctness	comparisons of the exposure checks	EXPOSEX,
 value	expose\.(?!checks).*	exposure	sensitive patterns frequent again: published methods, deleted masks, check-ins	EXPOSE, SC3GAPSX
 value	seqone\.added\..*	setup	datasets that only the comparison with FPH, DBPH and SSPH uses: sequences, instances	SC4Z
 value	planted\..*	masks	number of masks against the optimum on generated data that differ in the number of copies of ten patterns	SC3, EXPOSE
-value	ilp\..*	masks	distance to the least number of masks of an integer program on small instances	ILPINST, ILPGAP
+value	ilp\.lost\..*	lost	distance to the least Lost of an integer program on the same small instances	ILPINST, ILPGAP
+value	ilp\.(?!lost\.).*	masks	distance to the least number of masks of an integer program on small instances	ILPINST, ILPGAP
 value	seqone\.masks\..*	masks	HIDE-SEQ with r = 1: masks against FPH, DBPH, SSPH and the greedy rule; sequences proven least	SC4Z
 value	seqone\.lost\..*	lost	HIDE-SEQ with r = 1: Lost against FPH, DBPH, SSPH	SC4Z
 value	delete\..*	masks	events deleted for a release without mask symbols, with Lost and Ghost of the release	SC5
@@ -73,7 +74,7 @@ table	datasets	setup	datasets and their configurations	provenance, SC2
 table	exposure(_amplification|_deletion|_items)?	exposure	published methods, amplification, deleted masks, check-ins	EXPOSE, SC3GAPSX
 table	lotf	exposure	share frequent again under a wider recipient gap	SC3 lot F
 table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum)	masks	mask ratios and the exact optimum	SC3, SC4
-table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|rb_raw|sensitivity|seqlost|seqone_test)	lost	Lost comparisons, tests and robustness	SC3, SC4
+table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|ilplost|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|rb_raw|sensitivity|seqlost|seqone_test)	lost	Lost comparisons, tests and robustness	SC3, SC4
 table	wide	mixed	masks and Lost under a wider hiding gap in one table	SC3WIDE
 table	deletion_(s1|s5)	masks	events deleted, Lost and Ghost of a release without mask symbols, per method	SC5
 table	timing	cost	median time per method and the mining of F_sigma	SC6STEPS

@@ -1447,6 +1447,29 @@ def put_ilp(nums, gap, src):
             nums.put("ilp.%s.%s.optimal" % (scope, name), g[m]["optimal"], src)
             nums.put("ilp.%s.%s.excess" % (scope, name), g[m]["masks"] / g[m]["least"] - 1, src)
         nums.put("ilp.%s.ours.largest" % scope, g[ours]["largest"], src)
+    put_ilp_lost(nums, groups, src)
+
+
+def put_ilp_lost(nums, groups, src):
+    """The least Lost among the solutions with the fewest masks. The relations the text states: with one pattern the number
+    of instances at the optimum grows from cut-hide to cut-hide-rw to cut-hide-rw-ls; with five the three are equal and miss
+    the least Lost on over a third of the instances where they use the fewest masks; no baseline attains it half as often."""
+    rows = []
+    for (scope, size), g in sorted(groups.items(), key=lambda x: (x[0][1], x[0][0])):
+        opt = {m: v["lost_optimal"] for m, v in g.items() if m}
+        fw, aw, full = (opt[m] for m in ("cut-hide", "cut-hide-rw", OURS))
+        if size == 1 and not fw < aw < full:
+            raise Missing("integer program, least Lost: %s, one pattern: not growing over the variants: %s" % (scope, opt))
+        if size > 1 and (len({tuple(sorted(g[m].items())) for m in ("cut-hide", "cut-hide-rw", OURS)}) != 1
+                         or 3 * (g[OURS]["optimal"] - full) <= g[OURS]["optimal"]):
+            raise Missing("integer program, least Lost: %s, %d patterns: the variants differ, or rarely miss it" % (scope, size))
+        if 2 * max(n for m, n in opt.items() if not m.startswith("cut-hide")) >= fw:
+            raise Missing("integer program, least Lost: %s, %d pattern(s): a baseline attains it half as often: %s" % (scope, size, opt))
+        rows += [dict(scope=scope, size=size, method=m, n=v["n"], at_R=v["optimal"], opt=v["lost_optimal"], excess=v["lost_excess"])
+                 for m, v in g.items() if m]
+    nums.put("ilp.lost.n", sum(g[None]["solved"] for g in groups.values()), src)
+    nums.put("ilp.lost.unproven", sum(g[None]["solved"] - g[None]["lost_solved"] for g in groups.values()), src)
+    nums.table("ilplost", ["scope", "size", "method"], rows, src)
 
 
 def put_planted(nums, planted, src):
@@ -2874,6 +2897,12 @@ def self_test():
             ("another closest baseline", put_ilp, real_gap, lambda d: d["groups"][five]["dbsh"].update(masks=d["groups"][five]["sbsh-r1"]["masks"] - 1)),
             ("a method with fewer instances", put_ilp, real_gap, lambda d: d["groups"][five]["dbsh"].update(n=3)),
             ("a group missing", put_ilp, real_gap, lambda d: d["groups"].pop(five)),
+            ("least Lost: weights 1/m reach it more often than the adaptive weights", put_ilp, real_gap,
+             lambda d: d["groups"]["repeated", 1]["cut-hide"].update(lost_optimal=2800)),
+            ("least Lost: the variants differ with five patterns", put_ilp, real_gap, lambda d: d["groups"][five][OURS].update(lost_excess=1)),
+            ("least Lost: rarely missed with five patterns", put_ilp, real_gap,
+             lambda d: [d["groups"][five][m].update(lost_optimal=500) for m in ("cut-hide", "cut-hide-rw", OURS)]),
+            ("least Lost: a baseline attains it often", put_ilp, real_gap, lambda d: d["groups"]["distinct", 1]["sbsh-r1"].update(lost_optimal=700)),
             ("a run not finished", put_scale, real_scale, lambda d: d["L", "200"].update({"hha": None})),
             ("a point missing", put_scale, real_scale, lambda d: d.pop(("size", "50"))),
             ("faster than SBSH-max with 50 patterns", put_scale, real_scale, lambda d: d["size", "50"].update({"cut-hide-rw-ls": 1.0}))):

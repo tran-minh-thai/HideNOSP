@@ -1,0 +1,35 @@
+# run 20261231-024550-340_ADMIN-PC_09076b52f24e_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind TIMED
+# scenario SC6STEPS
+# options {machine=ADMIN-PC, dataset=datasets/hospital_billing.txt, format=SPMF, sigma=600, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=distinct, methods=hha, timeLimit=1800, repeats=3, closure=necessary, weights=holders}
+# sensitive sets: size 1, pool 455 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 91 -> 4, p30: 91 -> 4, p50: 91 -> 4, p70: 91 -> 4, p90: 91 -> 4
+# sets: the first set drawn in each stratum (5 of 20)
+# closure necessary
+# heap: sampled every 5 ms (lower bound) and sum of the pool peaks (upper bound); 3 heap pools
+# mode HIDE_DB
+dataset,shape,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,method_key,repetition,step,wall_ms,total_ms,heap_before_mb,peak_heap_sampled_mb,peak_heap_pools_mb,mask_count,lost,status
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,,,mine-frequent,1,total,14131.070,14131.070,7.6,343.6,351.3,,,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,,,mine-frequent,2,total,13930.782,13930.782,7.7,449.2,456.6,,,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,,,mine-frequent,3,total,13999.463,13999.463,7.7,478.2,486.0,,,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 13, 4, 14]]",p10,hha,1,other,21.938,21.938,8.0,20.0,24.0,39,0,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 13, 4, 14]]",p10,hha,2,other,19.783,19.783,8.0,20.0,24.0,39,0,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 13, 4, 14]]",p10,hha,3,other,16.753,16.753,8.0,20.0,20.0,39,0,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 16, 14]]",p30,hha,1,other,16.243,16.243,9.4,21.4,25.4,220,8,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 16, 14]]",p30,hha,2,other,12.960,12.960,9.4,21.4,25.4,220,8,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[8, 16, 14]]",p30,hha,3,other,12.347,12.347,9.5,21.5,21.5,220,8,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[4, 0]]",p50,hha,1,other,16.385,16.385,17.0,29.0,29.0,1096,14,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[4, 0]]",p50,hha,2,other,16.461,16.461,17.2,29.2,29.2,1096,14,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[4, 0]]",p50,hha,3,other,14.632,14.632,17.4,29.4,29.4,1096,14,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 14, 5]]",p70,hha,1,other,28.583,28.583,53.3,93.3,97.3,1434,25,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 14, 5]]",p70,hha,2,other,23.964,23.964,53.6,93.6,97.6,1434,25,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 14, 5]]",p70,hha,3,other,21.727,21.727,53.8,93.8,97.8,1434,25,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 5, 0]]",p90,hha,1,other,309.806,309.806,100.1,374.0,383.6,60188,77,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 5, 0]]",p90,hha,2,other,275.095,275.095,110.2,350.2,361.0,60188,77,
+datasets/hospital_billing.txt,"100000 sequences, 451359 events","[0,3]",600,distinct,1,"[[11, 13, 5, 0]]",p90,hha,3,other,309.802,309.802,120.3,359.0,371.0,60188,77,

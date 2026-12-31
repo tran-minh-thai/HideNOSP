@@ -1,0 +1,35 @@
+# run 20261231-023725-267_ADMIN-PC_6b1e2990a866_s2026
+# host ADMIN-PC
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 8589934592
+# seed 2026
+# cpu Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+# logical_processors 12
+# ram_bytes 68452814848
+# kind TIMED
+# scenario SC6STEPS
+# options {machine=ADMIN-PC, dataset=datasets/road_fines.txt, format=SPMF, sigma=100, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=1, patternKind=distinct, methods=hha, timeLimit=1800, repeats=3, closure=necessary, weights=holders}
+# sensitive sets: size 1, pool 482 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 96 -> 4, p30: 96 -> 4, p50: 97 -> 4, p70: 96 -> 4, p90: 97 -> 4
+# sets: the first set drawn in each stratum (5 of 20)
+# closure necessary
+# heap: sampled every 5 ms (lower bound) and sum of the pool peaks (upper bound); 3 heap pools
+# mode HIDE_DB
+dataset,shape,gap,sigma,pattern_kind,sensitive_size,sensitive_set,stratum,method_key,repetition,step,wall_ms,total_ms,heap_before_mb,peak_heap_sampled_mb,peak_heap_pools_mb,mask_count,lost,status
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,,,mine-frequent,1,total,9221.655,9221.655,10.3,403.1,410.9,,,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,,,mine-frequent,2,total,9116.338,9116.338,10.4,436.8,446.1,,,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,,,mine-frequent,3,total,9148.756,9148.756,10.4,421.1,430.2,,,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 4, 7, 1]]",p10,hha,1,other,25.784,25.784,10.6,22.6,22.6,62,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 4, 7, 1]]",p10,hha,2,other,17.381,17.381,10.7,14.7,14.7,62,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 4, 7, 1]]",p10,hha,3,other,13.509,13.509,10.7,14.7,14.7,62,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 3, 8, 10]]",p30,hha,1,other,15.921,15.921,12.5,16.5,16.5,158,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 3, 8, 10]]",p30,hha,2,other,14.399,14.399,12.5,16.5,16.5,158,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 3, 8, 10]]",p30,hha,3,other,13.799,13.799,12.5,16.5,16.5,158,11,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 8, 5]]",p50,hha,1,other,17.753,17.753,17.1,25.1,25.1,401,16,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 8, 5]]",p50,hha,2,other,17.827,17.827,17.2,25.2,25.2,401,16,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 8, 5]]",p50,hha,3,other,16.680,16.680,17.3,25.3,25.3,401,16,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 3, 8]]",p70,hha,1,other,26.118,26.118,24.4,48.4,56.4,538,2,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 3, 8]]",p70,hha,2,other,22.511,22.511,24.5,48.5,52.5,538,2,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[9, 0, 3, 8]]",p70,hha,3,other,21.055,21.055,24.6,48.6,52.6,538,2,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 9, 4]]",p90,hha,1,other,306.017,306.017,36.4,375.5,389.6,79761,143,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 9, 4]]",p90,hha,2,other,369.920,369.920,49.8,405.3,421.0,79761,143,
+datasets/road_fines.txt,"150370 sequences, 561470 events","[0,3]",100,distinct,1,"[[2, 9, 4]]",p90,hha,3,other,364.163,364.163,63.2,399.1,399.1,79761,143,

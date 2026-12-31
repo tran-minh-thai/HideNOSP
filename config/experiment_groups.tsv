@@ -55,7 +55,8 @@ value	h2r\..*	lost	the same, repeated-item scope	SC3
 value	h4\..*	lost	Lost with several sensitive patterns	SC3
 value	h4r\..*	lost	the same, repeated-item scope	SC3
 value	noninf\..*	lost	non-inferiority of Lost	SC3 lot D
-value	sens\..*	lost	sensitivity of the Lost tests to the equivalence margin	analysis report
+value	sens\.(h2|h2r|h4b|h4br)\..*	lost	sensitivity of the Lost tests to the equivalence margin	analysis report
+value	sens\.(group|dom|ratio|equiv)\..*|sens\.stopped	lost	verdicts that change when a threshold moves over the grid of preregistration section 43	threshold_sensitivity.py
 value	lota\.(distinct|repeated)\.(?!excluded$).*	lost	contribution of each stage (CH-FW, CH-AW, CUT-HIDE, uniform weights)	SC3 lot A
 value	lotb\..*	lost	sensitivity of Lost to the constants (variants)	SC3 lot B
 value	lotc\.(noninf|pairs)\..*	lost	Lost on the retained BIKE configuration	SC3 lot C
@@ -79,6 +80,7 @@ table	exposure(_amplification|_deletion|_items)?	exposure	published methods, amp
 table	lotf	exposure	share frequent again under a wider recipient gap	SC3 lot F
 table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum|refined_rivals)	masks	mask ratios and the exact optimum	SC3, SC4
 table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|ilplost|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|dominance_(size|dataset)|rb_raw|sensitivity|seqlost|seqone_test)	lost	Lost comparisons, tests and robustness	SC3, SC4
+table	threshold_(groups|dominance|ratio_one|superiority|ratio_verdicts|equivalence)	lost	verdicts of the main comparison when a threshold moves over the grid of preregistration section 43	threshold_sensitivity.py
 table	wide	mixed	masks and Lost under a wider hiding gap in one table	SC3WIDE
 table	deletion_(s1|s5)	masks	events deleted, Lost and Ghost of a release without mask symbols, per method	SC5
 table	timing	cost	median time per method and the mining of F_sigma	SC6STEPS

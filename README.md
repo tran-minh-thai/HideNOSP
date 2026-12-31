@@ -2,7 +2,8 @@
 
 Hiding sensitive sequential patterns when disclosure is measured by **non-overlapping support**
 (`sup_NO`) under **gap constraints**. The repository contains the Nettree cut index, the CUT-HIDE
-algorithm, the reimplemented baselines (HHA, DBSH, SBSH, and two rivals that stop at the threshold),
+algorithm, the reimplemented methods it is compared with (HHA and its variant on embeddings HHA-emb, DBSH, SBSH, two
+rivals that stop at the threshold, OCC and HHA-stop, and FPH, DBPH and SSPH for a limit per sequence),
 every experiment of the paper, and the result files from which every reported number is computed.
 
 ## Requirements
@@ -74,21 +75,37 @@ committed ones cell by cell.
 
 ### Paper to repository
 
-| In the paper | Scenario | Table tool |
-|---|---|---|
-| SC1, implementation check | `SC1` | read by `paper_numbers.py` |
-| SC2, data regime and groups | `SC2` | `preregistered_analysis.py --write-groups` (locked tables in `config/`) |
-| Tests of H2, H2-R, H4b, H4b-R; pairwise comparison; ratio to the minimum number of masks (H3, H4a) | `SC3` | `preregistered_analysis.py` |
-| Lost_rel at the solution of each method | `SC3` | `levels_table.py` |
-| Ratio to the lower bound for several sensitive patterns | `SC3LB` | `lower_bound_table.py` |
-| Distance to the exact optimum on small instances | `SC3OPT` | `reduced_optimum_table.py` |
-| Exact optimum of Lost on small single-pattern instances | `SC3LOST` | `lost_optimum_table.py` |
-| Certified lower bound on the optimum Lost | `SC3CERT` | `cert_table.py` |
-| Running time and its split by step | `SC6STEPS` | `timing_table.py` |
-| Sensitivity analysis with the dataset as the unit | `SC3` | `dataset_sensitivity.py` |
+The paper reports one paragraph on correctness and four groups of experiments. `doc/EXPERIMENT_GROUPS.md` describes
+the groups, `config/run_groups.tsv` maps every run code to its group, and `config/experiment_groups.tsv` does so for
+every number. The scenario is the prefix of the result files.
 
-Scenarios `SC4`, `SC5`, `SC7`, `SC8` and `SIGMA` of the runner are implemented but not reported in the
-paper (`SIGMA` applies the sigma rule of `config/protocol.yaml`).
+| In the paper | Scenario | Tool |
+|---|---|---|
+| **Correctness**: agreement with exhaustive search, for a zero and a positive minimum gap | `SC1`, `SC1GAP` | read by `paper_numbers.py` |
+| Hiding verified by each published method's own count; hidden under a wide gap stays hidden under every narrower one | `EXPOSEX`, `SC3GAPSX` | `exposure.py` |
+| Repetition groups of the configurations | `SC2` | `preregistered_analysis.py --write-groups` (locked tables in `config/`) |
+| **Exposure**: patterns hidden by the published methods and still frequent, with the check-ins | `EXPOSE` | `exposure.py` |
+| Patterns frequent again under a wider gap, and after the masked events are deleted | `SC3ROB`, `SC3GAPSX` | `reopened_analysis.py`, `exposure.py` |
+| Release without mask symbols: events deleted, lost and spurious patterns | `SC5`, `SC5DEL` | `deletion_release.py` |
+| **Masks**: ratio to the minimum, one and several patterns; positive minimum gap | `SC3`, `SC3LB` | `preregistered_analysis.py`, `lower_bound_table.py` |
+| HIDE-SEQ with r = 2 and r = 3 | `SC4`, `SC4R` | `preregistered_analysis.py` |
+| HIDE-SEQ with r = 1 against FPH, DBPH and SSPH | `SC4Z` | `zhao_comparison.py`, `seq_minimum.py` |
+| Small instances against the integer program (CP-SAT), masks and lost patterns | `ILPINST`, `ILPINSTM`, `ILPGAP` | `ilp_gap.py`, `revision_summary.py` |
+| Generated data with a planted number of repetitions; the bike data | `SC3`, `EXPOSE`, `SC3REP` | `revision_summary.py`, `reopened_analysis.py` |
+| Hiding under a wider gap constraint | `SC3WIDE` | `reopened_analysis.py` |
+| CUT-HIDE without the frequent patterns | `SC3SENS`, `SC4Z` | `no_mining.py` |
+| **Lost patterns**: dominance, superiority and equivalence tests, one dataset left out | `SC3` | `preregistered_analysis.py`, `dataset_sensitivity.py`, `lost_robustness.py` |
+| Fewest lost patterns on small instances; lower bound on full data | `SC4LOST`, `ILPGAP`, `SC3CERT` | `lost_optimum_table.py`, `revision_summary.py`, `cert_table.py` |
+| Stages and constants of CUT-HIDE | `SC3`, `SC3SENS` | `reopened_analysis.py` |
+| **Cost**: running time by method and by step, peak memory | `SC6STEPS` (`results/`, `results/alone/`) | `timing_table.py` |
+| Running time on generated Zipf sequences | `SC6SYN` | `revision_summary.py` |
+
+The verdicts of the main comparison under other values of its thresholds (repetition groups, mask ratios, margins) are in
+`results-invariant/threshold-sensitivity/`, written by `tools/threshold_sensitivity.py` (`config/preregistration.md`,
+section 43).
+
+Scenarios `SC3PARETO` and `SIGMA` of the runner are implemented but not reported in the paper (`SIGMA` applies the sigma
+rule of `config/protocol.yaml`); `SC7` and `SC8` are placeholders without an implementation.
 
 ## Default parameters
 

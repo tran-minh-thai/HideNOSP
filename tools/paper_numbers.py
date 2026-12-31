@@ -1679,6 +1679,36 @@ def leave_one_out(nums, machine):
                   "lost_robustness.py --machine=%s, dominance" % machine)
 
 
+def threshold_numbers(nums, machine):
+    """The sensitivity of the verdicts to the thresholds (preregistration section 43), on the tables of this build."""
+    import threshold_sensitivity as ts
+    numbers = {"tables": nums.tables}
+    try:
+        data = ts.Data(machine, numbers, lambda line: None)
+        ts.check_base(data, numbers)
+        parts = ts.compute(data, numbers)
+    except ts.ra.Failed as e:
+        raise Missing("threshold_sensitivity: %s" % e)
+    put_thresholds(nums, ts.summarize(*parts), parts, "threshold_sensitivity.py --machine=%s" % machine)
+
+
+def put_thresholds(nums, summary, parts, src):
+    whole = [r for r in parts[1] if r["value"] == 0.20]
+    want = {(r["scope"], r["method"]): (r["instances"], r["same_lt"] + r["more_lt"] + r["more_eq"]) for r in nums.tables["h2"]["rows"]}
+    if {(r["scope"], r["method"]): (r["instances"], r["dominates"]) for r in whole} != want:
+        raise Missing("threshold sensitivity: the dominance counts at the thresholds in use differ from table h2")
+    for k in ("group.n", "group.changed", "group.without_file", "dom.share.min", "ratio.n", "ratio.changed",
+              "ratio.crossing_changed", "equiv.n", "equiv.changed"):
+        nums.put("sens." + k, summary[k], src)
+    for k, v in summary["dom.share"].items():
+        nums.put("sens.dom.share.%s" % k, v, src)
+    # Preregistration section 43.3: with a stop the manuscript gets no sentence on the sensitivity.
+    nums.put("sens.stopped", int(summary["stopped"]), src)
+    names = ("groups", "dominance", "ratio_one", "superiority", "ratio_verdicts", "equivalence")
+    for name, rows in zip(names, parts):
+        nums.table("threshold_" + name, list(rows[0]), rows, src)
+
+
 def put_dominance(nums, by_size, by_dataset, src):
     """The dominance of CUT-HIDE on the main group per size, with the masks saved, and per dataset, as registered
     before counting. Both splits must add up to the counts of table h2, method by method."""
@@ -2282,6 +2312,7 @@ def build(machine, small_machine):
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
                     [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
                      lambda: leave_one_out(nums, machine),
+                     lambda: threshold_numbers(nums, machine),
                      lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
                      lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums),
                      lambda: revision_numbers(nums, machine),

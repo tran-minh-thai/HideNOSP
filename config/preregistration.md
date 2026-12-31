@@ -2421,3 +2421,43 @@ scopes (medians 0.88 and 1.18 instead of 1.60 and 2.07). No order between method
 the files of `protein_sdb1`. The two agree on every value except the row counts and checks that keep the dataset.
 
 **Unchanged:** every test, margin and threshold, and all of sections 1-41.
+
+---
+
+## 43. Addendum of 2026-12-31 — sensitivity of the verdicts to the thresholds (written before any of its numbers is computed)
+
+**Why.** Three families of thresholds have no source to cite: 0.20 and 0.05 on the medians of rho_rep and beta (section 3),
+1.10 and 1.05 on the ratio of masks (section 2, H3), and the margins delta_L = 0.02, +/-0.02 (Lost_rel) and +/-0.01
+(SupDist) (sections 2 and 4). The reader has to know whether a verdict depends on them.
+
+**Status.** Descriptive, and specified after every result was known. It replaces no test and changes no group, threshold,
+margin or verdict that is reported. No experiment is run; only stored result files are read. Tool:
+`tools/threshold_sensitivity.py`; values under the prefix `sens.` of `paper_numbers.json`. `protein_sdb1` and `bike` stay
+out, as in the comparisons.
+
+**43.1. The grid.** One threshold moves at a time, the others keep their value; the mask-ratio thresholds move as a pair.
+
+| Threshold | Used | Replacements | Reported |
+|---|---|---|---|
+| high-repetition group, rho_rep >= | 0.20 | 0.15, 0.25, 0.30 | configurations that change group per scope; those that enter without a result file (counted, no share computed for them); on the new group: the smallest share of instances on which CUT-HIDE dominates over the six methods and the two scopes, the median ratio of masks to the minimum of the four baselines with one pattern per scope, the methods against which superiority is supported |
+| low-repetition group, rho_rep <= | 0.05 | 0.03, 0.10 | configurations that change group; whether the median of every baseline still attains the minimum on the group |
+| beta, effective and degenerate | 0.20, 0.05 | 0.15 and 0.25; 0.03 and 0.10 | configurations that change label; the verdicts on the number of masks that use the label and change |
+| ratio of masks, more and the same | 1.10, 1.05 | 1.05, 1.15, 1.20; 1.02, 1.08; every pair with the upper above the lower | verdicts on a median that change; intervals that begin or cease to cross a threshold |
+| superiority margin delta_L | 0.02 | 0.01, 0.03 | the methods against which superiority is supported, per scope, Holm as before |
+| equivalence margins | 0.02, 0.01 | half, one and a half times | letters E, D, ? of the 24 of the pairs table that change |
+
+**43.2. Definitions.** A verdict on a ratio is that of a median with a bootstrap interval in the table `ci` that the paper
+judges; the verdict is "more", "the same" or "no conclusion" and it changes when the median falls in another of the three
+zones for at least one pair. The interval is counted apart. Superiority is supported when H0 is rejected after Holm in the
+family as in section 2, and section 5 on exclusions applies. The groups are read from the medians of the locked tables.
+
+**43.3. Rule fixed now.** The manuscript gets no sentence on this sensitivity, and its abstract, highlights, cover letter and
+conclusion are read again first, if one of these happens: (a) the smallest share of dominance falls below 90 % at a
+replacement of the group threshold; (b) the list of methods against which superiority is supported changes at a replacement
+of the group threshold or of delta_L; (c) a verdict on the ratio of masks with one pattern changes at a replacement of the
+group threshold.
+
+**What was seen before this section.** Every result of sections 1 to 42. From the published table one can already read that
+the Holm-adjusted p of DBSH in the repeated-item scope is 0.075 at delta_L = 0.02 and that the lower ends of the intervals of
+HHA, OCC and HHA-stop are at 0.026, so (b) is likely at 0.01 or at 0.03. The medians of rho_rep and beta are in the locked
+tables; the changes of group that they imply had been read by eye. No number of 43.1 had been computed by a program.

@@ -137,7 +137,7 @@ def report_gap(records, out):
                  and int(x["methods"][m]["mask_count"]) == int(x["ilp"]["0"]["rmin"])]
             if any(have < least for have, least in b):
                 raise Bad("%s loses fewer patterns than the proven minimum at the same |R|" % m)
-            counts[m].update(lost_optimal=sum(h == l for h, l in b), lost_excess=sum(h - l for h, l in b))
+            counts[m].update(lost_optimal=sum(h == l for h, l in b), lost_excess=sum(h - l for h, l in b), lost_n=len(b))
             out("   %-14s least |R| on %-22s masks %d against %d; at the least |R|, least Lost on %-22s Lost %d against %d"
                 % (m, share(sum(h == l for h, l in a), len(a)), sum(h for h, _ in a), sum(l for _, l in a),
                    share(sum(h == l for h, l in b), len(b)), sum(h for h, _ in b), sum(l for _, l in b)))

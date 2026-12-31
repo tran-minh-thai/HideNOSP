@@ -1465,7 +1465,10 @@ def put_ilp_lost(nums, groups, src):
             raise Missing("integer program, least Lost: %s, %d patterns: the variants differ, or rarely miss it" % (scope, size))
         if 2 * max(n for m, n in opt.items() if not m.startswith("cut-hide")) >= fw:
             raise Missing("integer program, least Lost: %s, %d pattern(s): a baseline attains it half as often: %s" % (scope, size, opt))
-        rows += [dict(scope=scope, size=size, method=m, n=v["n"], at_R=v["optimal"], opt=v["lost_optimal"], excess=v["lost_excess"])
+        if any(not v["optimal"] >= v["lost_n"] >= max(1, v["lost_optimal"]) for m, v in g.items() if m):
+            raise Missing("integer program, least Lost: %s, %d pattern(s): no instance to average over, or too many" % (scope, size))
+        rows += [dict(scope=scope, size=size, method=m, n=v["n"], at_R=v["optimal"], opt=v["lost_optimal"], excess=v["lost_excess"], excess_n=v["lost_n"],
+                      mean_excess=v["lost_excess"] / v["lost_n"])
                  for m, v in g.items() if m]
     nums.put("ilp.lost.n", sum(g[None]["solved"] for g in groups.values()), src)
     nums.put("ilp.lost.unproven", sum(g[None]["solved"] - g[None]["lost_solved"] for g in groups.values()), src)
@@ -2902,6 +2905,7 @@ def self_test():
             ("least Lost: the variants differ with five patterns", put_ilp, real_gap, lambda d: d["groups"][five][OURS].update(lost_excess=1)),
             ("least Lost: rarely missed with five patterns", put_ilp, real_gap,
              lambda d: [d["groups"][five][m].update(lost_optimal=500) for m in ("cut-hide", "cut-hide-rw", OURS)]),
+            ("least Lost: a method with nothing to average over", put_ilp, real_gap, lambda d: d["groups"][five]["hha"].update(lost_n=0)),
             ("least Lost: a baseline attains it often", put_ilp, real_gap, lambda d: d["groups"]["distinct", 1]["sbsh-r1"].update(lost_optimal=700)),
             ("a run not finished", put_scale, real_scale, lambda d: d["L", "200"].update({"hha": None})),
             ("a point missing", put_scale, real_scale, lambda d: d.pop(("size", "50"))),

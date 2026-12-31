@@ -1,0 +1,35 @@
+package hidenosp.exp;
+
+import hidenosp.core.*;
+import hidenosp.hide.*;
+import hidenosp.metrics.*;
+import hidenosp.util.Cli;
+import java.util.*;
+
+/** Lists the patterns lost by each method on the first sensitive set drawn in a cell. */
+public final class CaseProbe {
+    public static void main(String[] a) throws Exception {
+        List<String> args = new ArrayList<>(List.of("--dataset=" + a[0], "--format=SPMF", "--sigma=" + a[1], "--gmin=0", "--gmax=" + a[2],
+                "--maxPatternLength=4", "--patternKind=repeated"));
+        Cli cli = new Cli(args.toArray(new String[0]), "dataset", "format", "sigma", "gmin", "gmax", "maxPatternLength", "patternKind", "seed");
+        int sigma = Integer.parseInt(a[1]);
+        SequenceDatabase db = Sc3MainComparison.load(cli, 2026);
+        GapConstraint gap = new GapConstraint(0, Integer.parseInt(a[2]));
+        Metrics.Context ctx = Metrics.Context.of(db, gap, 4, sigma);
+        Map<Pattern, Long> f = ctx.frequent();
+        List<Pattern> s = SensitiveSampling.draw(SensitiveSampling.poolOf(cli, f), 5, 4, 2026, true).draws().get(0).patterns();
+        HideProblem p = new HideProblem(db, s, gap, HideProblem.Mode.HIDE_DB, sigma, 0.5, 4, sigma)
+                .withClosure(FrequentPatterns.Closure.parse("necessary"));
+        System.out.println("SENS\t" + s);
+        for (Pattern q : s) System.out.println("SUP\t" + q + "\t" + f.get(q));
+        for (String m : a[3].split(",")) {
+            Sanitization z = Sc3MainComparison.create(m, p, f, sigma, 0.5, 2026, ctx).run(p);
+            Metrics.Row r = ctx.evaluateMasking(p, z);
+            SequenceDatabase after = db.mask(z.masked());
+            Set<Pattern> lost = Metrics.lostPatterns(p, after);
+            if (lost.size() != r.lost()) throw new IllegalStateException(m + ": " + lost.size() + " listed, " + r.lost() + " counted");
+            System.out.println("M\t" + m + "\t" + r.maskCount() + "\t" + r.lost() + "\t" + r.nonSensitiveBefore() + "\t" + r.hidingFailure());
+            for (Pattern q : lost) System.out.println("L\t" + m + "\t" + q + "\t" + f.get(q) + "\t" + SupportNO.of(q, after, gap));
+        }
+    }
+}

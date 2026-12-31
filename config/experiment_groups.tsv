@@ -28,6 +28,7 @@ value	lota\.(distinct|repeated)\.excluded	correctness	excluded instances of the 
 value	expose\.checks\..*	correctness	comparisons of the exposure checks	EXPOSEX, SC3GAPSX
 value	expose\.(?!checks).*	exposure	sensitive patterns frequent again: published methods, deleted masks, check-ins	EXPOSE, SC3GAPSX
 value	seqone\.added\..*	setup	datasets that only the comparison with FPH, DBPH and SSPH uses: sequences, instances	SC4Z
+value	planted\..*	masks	number of masks against the optimum on generated data that differ in the number of copies of ten patterns	SC3, EXPOSE
 value	ilp\..*	masks	distance to the least number of masks of an integer program on small instances	ILPINST, ILPGAP
 value	seqone\.masks\..*	masks	HIDE-SEQ with r = 1: masks against FPH, DBPH, SSPH and the greedy rule; sequences proven least	SC4Z
 value	seqone\.lost\..*	lost	HIDE-SEQ with r = 1: Lost against FPH, DBPH, SSPH	SC4Z
@@ -57,6 +58,7 @@ value	lota\.(distinct|repeated)\.(?!excluded$).*	lost	contribution of each stage
 value	lotb\..*	lost	sensitivity of Lost to the constants (variants)	SC3 lot B
 value	lotc\.(noninf|pairs)\..*	lost	Lost on the retained BIKE configuration	SC3 lot C
 value	lostopt\..*	lost	distance to the optimal Lost	SC3 small instances
+value	lodo\..*	lost	Lost tests at equal masking count with one dataset left out	SC3
 value	seqlost\..*	lost	optimal Lost under HIDE-SEQ	SC4LOST
 value	refine\..*	lost	change of Lost by the refinement	SC3
 value	levels\..*	lost	Lost, SupDist and distance at each method's own solution	SC3

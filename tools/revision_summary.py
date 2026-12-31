@@ -168,6 +168,8 @@ def copies(dataset):
 
 
 def report_planted(sc3, expose, out):
+    """Prints the block and returns {"excess": (gap, copies, method) -> largest |R| / |R|* - 1 over the sets,
+    "exposed": (gap, copies, published method) -> (patterns still frequent under sup_NO, patterns)}."""
     table = defaultdict(list)
     for _, _, rows in sc3:
         best = {r["sensitive_set"]: r for r in rows if r["method_key"] == "cut-hide-rw-ls"}
@@ -194,6 +196,9 @@ def report_planted(sc3, expose, out):
             continue
         out("   gap %s c = %d %-20s still frequent under sup_NO: %s"
             % (*key, share(sum(int(r["sup_no_after"]) >= int(r["sigma"]) for r in rows), len(rows))))
+    return {"excess": {k: max(a / b for a, b, _ in v) - 1 for k, v in table.items()},
+            "exposed": {k: (sum(int(r["sup_no_after"]) >= int(r["sigma"]) for r in v), len(v))
+                        for k, v in seen.items() if k[2] != "none"}}
 
 
 # -------------------------------------------------------------------------------------------------------------- ghost
@@ -333,6 +338,11 @@ def gap_of(machine, out):
     return report_gap(gap_records(inst, meth, solved), out)
 
 
+def planted_of(machine, out):
+    return report_planted(files("results-invariant", "SC3", machine, "planted"),
+                          files("results-invariant", "EXPOSE", machine, "planted"), out)
+
+
 def scale_of(machine, out):
     return report_scale(files("results", "SC6SYN", machine), out)
 
@@ -345,8 +355,7 @@ def main(argv):
     print("=== gap")
     gap_of(machine, print)
     print("=== planted")
-    report_planted(files("results-invariant", "SC3", machine, "planted"),
-                   files("results-invariant", "EXPOSE", machine, "planted"), print)
+    planted_of(machine, print)
     print("=== ghost")
     report_ghost(files("results-invariant", "SC5DEL", machine), print)
     print("=== scale")

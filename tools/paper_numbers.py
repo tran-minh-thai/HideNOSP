@@ -1416,6 +1416,7 @@ def revision_numbers(nums, machine):
     try:
         put_ilp(nums, rs.gap_of(machine, quiet), "revision_summary.py --machine=%s, gap" % machine)
         put_scale(nums, rs.scale_of(machine, quiet), "revision_summary.py --machine=%s, scale" % machine)
+        put_planted(nums, rs.planted_of(machine, quiet), "revision_summary.py --machine=%s, planted" % machine)
     except rs.Bad as e:
         raise Missing("revision summary: %s" % e)
 
@@ -1446,6 +1447,58 @@ def put_ilp(nums, gap, src):
             nums.put("ilp.%s.%s.optimal" % (scope, name), g[m]["optimal"], src)
             nums.put("ilp.%s.%s.excess" % (scope, name), g[m]["masks"] / g[m]["least"] - 1, src)
         nums.put("ilp.%s.ours.largest" % scope, g[ours]["largest"], src)
+
+
+def put_planted(nums, planted, src):
+    """The sweep of the number of copies: CUT-HIDE at the minimum everywhere, the largest excess of any baseline, and the
+    published methods, which leave no planted pattern frequent at one copy and every one from two copies on."""
+    sizes, gaps = {1, 2, 3, 4, 6}, {"[0,1]", "[0,3]"}
+    grid = {(g, c) for g in gaps for c in sizes}
+    ours = {k: v for k, v in planted["excess"].items() if k[2].startswith("cut-hide")}
+    base = {k: v for k, v in planted["excess"].items() if k[2] in BASELINES}
+    for what, d, methods in (("CUT-HIDE", {k: v for k, v in ours.items() if k[2] == OURS}, 1), ("baselines", base, len(BASELINES)),
+                             ("published methods", planted["exposed"], 4)):
+        if {k[:2] for k in d} != grid or len(d) != methods * len(grid):
+            raise Missing("planted: %s on %d cells, expected %d" % (what, len(d), methods * len(grid)))
+    if any(ours.values()):
+        raise Missing("planted: CUT-HIDE is above the minimum in some cell")
+    for (gap, c, m), (left, n) in planted["exposed"].items():
+        if n != 10 or left != (0 if c == 1 else n):
+            raise Missing("planted: %s leaves %d of %d frequent at %d copies, %s; the text says none at one copy and all "
+                          "from two on" % (m, left, n, c, gap))
+    nums.put("planted.excess.max", max(base.values()), src)
+
+
+def leave_one_out(nums, machine):
+    """The tests of Lost at equal masking count with one dataset left out, on the tables of this build."""
+    import lost_robustness as lr
+    numbers = {"tables": nums.tables, "values": nums.values}
+    loaded = lr.ra.reproduce(machine, numbers, lambda line: None)[("SC3", "zero")]
+    lr.check_full(loaded, numbers)
+    put_leave_one_out(nums, lr.leave_one_out(loaded), "lost_robustness.py --machine=%s, leave one out" % machine)
+
+
+def put_leave_one_out(nums, rows, src):
+    """The text: superiority is supported against HHA, OCC and HHA-stop, on the instances counted here; without bpi2012
+    against no method; without any other dataset still against these three."""
+    named, rejected = {"hha", "occurrence", "hha-stop"}, "H0 rejected"
+    full = {r["method"]: r for r in rows if r["left_out"] == "(none)"}
+    if set(full) != set(BASELINES + RIVALS) or {m for m, r in full.items() if r["verdict"] == rejected} != named:
+        raise Missing("leave one out: on all datasets superiority is supported against %s"
+                      % sorted(m for m, r in full.items() if r["verdict"] == rejected))
+    out = {}
+    for r in rows:
+        out.setdefault(r["left_out"], {})[r["method"]] = r
+    if len(out) < 3 or any(set(v) != set(full) for v in out.values()):
+        raise Missing("leave one out: methods missing for some dataset")
+    if any(r["verdict"] == rejected for r in out["bpi2012"].values()):
+        raise Missing("leave one out: without bpi2012 superiority is still supported against some method")
+    for name, v in out.items():
+        if name != "bpi2012" and any(v[m]["verdict"] != rejected for m in named):
+            raise Missing("leave one out: without %s a verdict against HHA, OCC or HHA-stop is lost" % name)
+    for family, m in (("h2r", "hha"), ("h4r", "occurrence"), ("h4r", "hha-stop")):
+        nums.put("%s.same.%s" % (family, m), int(full[m]["n"]), src)
+    nums.put("lodo.bpi2012.p.min", min(float(r["p_holm"]) for r in out["bpi2012"].values()), src)
 
 
 def put_scale(nums, scale, src):
@@ -1876,6 +1929,13 @@ def timing(nums, machine):
             nums.put("time.%s.seqone_%s.min" % (reading, m), min(values), src)
             nums.put("time.%s.seqone_%s.max" % (reading, m), max(values), src)
     put_unmined(nums, data["blocks"].get("unmined"), src)
+    # The two fastest earlier methods of the abstract are HHA and DBSH: no other method has a lower median in any block.
+    fast = ("hha", "dbsh")
+    if any(max(at[b + (m,)]["median_ms"] for m in fast) >= min(at[b + (m,)]["median_ms"] for m in ("sbsh-r1", "sbsh-rmax"))
+           for b in blocks):
+        raise Missing("timing: HHA and DBSH are not the two fastest earlier methods in some block")
+    for end, f in (("min", min), ("max", max)):
+        nums.put("time.ratio.ours_fast.%s" % end, f(main["groups"][b]["ratio"][m] for b in blocks for m in fast), src)
     margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
     if margin <= 1:
         raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")
@@ -1991,6 +2051,7 @@ def build(machine, small_machine):
                        lambda: sc4_rows(nums, machine)] + [
                      (lambda m=m: analysis_mode(nums, machine, *m)) for m in NEW_MODES] +
                     [lambda: reopened(nums, machine), lambda: lot_c(nums, machine),
+                     lambda: leave_one_out(nums, machine),
                      lambda: exposure_numbers(nums, machine), lambda: no_mining_numbers(nums),
                      lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums),
                      lambda: revision_numbers(nums, machine)] if RULE[0] == "necessary" else []):
@@ -2821,6 +2882,28 @@ def self_test():
         if data == real:
             failures.append("revision fault changed nothing: " + name)
         expect_stop("revision summary: " + name, lambda: put(Numbers(), data, "t"))
+    # The sweep of the number of copies and the tests with one dataset left out: the real data pass, each planted fault stops.
+    import lost_robustness as lr
+    real_planted = rs.planted_of("ADMIN-PC", quiet)
+    with open(lr.ra.NUMBERS, encoding="utf-8") as h:
+        real_loo = lr.leave_one_out(lr.ra.reproduce("ADMIN-PC", json.load(h), quiet)[("SC3", "zero")])
+    put_planted(Numbers(), real_planted, "t")
+    put_leave_one_out(Numbers(), real_loo, "t")
+    row = lambda d, m, left: next(r for r in d if (r["method"], r["left_out"]) == (m, left))
+    for name, put, real, change in (
+            ("CUT-HIDE above the minimum", put_planted, real_planted, lambda d: d["excess"].update({("[0,1]", 3, OURS): 0.01})),
+            ("a pattern frequent at one copy", put_planted, real_planted, lambda d: d["exposed"].update({("[0,3]", 1, "hha-original"): (1, 10)})),
+            ("a pattern hidden at two copies", put_planted, real_planted, lambda d: d["exposed"].update({("[0,3]", 2, "hha-original"): (9, 10)})),
+            ("a cell missing", put_planted, real_planted, lambda d: d["excess"].pop(("[0,1]", 6, "hha"))),
+            ("still supported without bpi2012", put_leave_one_out, real_loo, lambda d: row(d, "hha", "bpi2012").update(verdict="H0 rejected")),
+            ("not supported without another dataset", put_leave_one_out, real_loo, lambda d: row(d, "hha", "sepsis").update(verdict="not rejected")),
+            ("DBSH supported on all datasets", put_leave_one_out, real_loo, lambda d: row(d, "dbsh", "(none)").update(verdict="H0 rejected")),
+            ("a method missing for one dataset", put_leave_one_out, real_loo, lambda d: d.remove(row(d, "dbsh", "bible")))):
+        data = copy.deepcopy(real)
+        change(data)
+        if data == real:
+            failures.append("planted or leave-one-out fault changed nothing: " + name)
+        expect_stop("planted, leave one out: " + name, lambda: put(Numbers(), data, "t"))
     print("self-test: %d failures%s" % (len(failures), (": " + "; ".join(failures)) if failures else ""))
     print("checks: same key twice, absent pattern, repeated pattern, a good block, pairs/test mismatch, "
           "missing Holm line, missing equivalence line, levels text, levels method missing, levels count, no lock named as "

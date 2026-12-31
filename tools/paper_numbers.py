@@ -1352,6 +1352,24 @@ def seq_one_numbers(nums, machine):
     except seq_minimum.Broken as e:
         raise Missing("HIDE-SEQ with r = 1: %s" % e)
     put_seq_one(nums, data, minimum, "zhao_comparison.py report --machine=%s" % machine)
+    put_added(nums, data["info"], lambda name: sum(1 for l in open(ROOT / "datasets" / (name + ".txt"), encoding="utf-8")
+                                                   if l.strip() and l[0] not in "#@"),
+              "zhao_comparison.py report --machine=%s" % machine)
+
+
+# The datasets that only the comparison with FPH, DBPH and SSPH uses; the text describes each of them.
+ADDED = ("bpi2017", "foursquare_nyc", "hospital_billing", "road_fines")
+
+
+def put_added(nums, info, sequences, src):
+    """The datasets outside the dataset table that the comparison with r = 1 pools: their sequences and their instances."""
+    found = {k: n for k, n in info.items() if isinstance(k, tuple) and k[0] == "added"}
+    if sorted({k[1] for k in found}) != sorted(ADDED):
+        raise Missing("HIDE-SEQ with r = 1: added datasets %s; the text describes %s" % (sorted({k[1] for k in found}), ADDED))
+    for name in ADDED:
+        nums.put("seqone.added.%s.sequences" % name, sequences(name), "datasets/%s.txt" % name)
+    for size in (1, 5):
+        nums.put("seqone.added.s%d.instances" % size, sum(n for k, n in found.items() if k[2] == size), src)
 
 
 def put_seq_one(nums, data, minimum, src):
@@ -2707,6 +2725,11 @@ def self_test():
     real_one = zhao_comparison.report(ROOT, "ADMIN-PC", "dev", write=quiet)
     real_min = seq_minimum.check(ROOT, "dev", "ADMIN-PC", write=quiet)
     put_seq_one(Numbers(), real_one, real_min, "t")
+    put_added(Numbers(), real_one["info"], len, "t")
+    expect_stop("HIDE-SEQ with r = 1: an added dataset the text does not describe",
+                lambda: put_added(Numbers(), dict(real_one["info"]) | {("added", "bible", 1): 3}, len, "t"))
+    expect_stop("HIDE-SEQ with r = 1: a described dataset without instances", lambda: put_added(
+        Numbers(), {k: n for k, n in real_one["info"].items() if "road_fines" not in k}, len, "t"))
     for name, change in (
             ("more masks than DBPH once", lambda d, m: dict.update(d["table"][5, "both", "dbph"], {("masks", "more"): 1})),
             ("fewer lost patterns on half of the instances", lambda d, m: dict.update(d["table"][1, "both", "fph"], {("lost", "fewer"): 578})),

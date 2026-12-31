@@ -141,6 +141,8 @@ def load(root, machine, counts):
             info["late"] += late
             for p in pairs_of(name, rows, ours, batch == "g9-seq1-s1"):
                 records.append(dict(p, group=group, scope=scope, size=size))
+                if group == "new" and p["method"] == METHODS[0]:
+                    info["added", Path(options["dataset"]).stem, size] += 1
     return records, info
 
 

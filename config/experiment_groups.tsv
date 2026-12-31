@@ -47,7 +47,8 @@ value	cert\..*	lost	instances whose Lost is certified optimal by the lower bound
 value	diag\..*	masks	follow-up on HIDE-SEQ instances where HHA masks fewer	hha-mask-diagnostic
 value	lotc\.(h4ar|ratio)\..*	masks	mask ratios on the retained BIKE configuration	SC3 lot C
 value	sc3\.equal_count\..*	masks	equal mask counts occur only with one sensitive pattern	SC3
-value	wide\.(distinct|repeated)\.[^.]+\.[^.]+\.(ratio\..*|ours_fewer_masks|ours_more_masks|n)	masks	masks under a wider hiding gap over those of the declared gap	SC3WIDE
+value	wide\.(distinct|repeated)\.2x\.cut-hide-rw-ls\.ratio\.median	exposure	masks CUT-HIDE pays to stay hidden when the gap grows by one	SC3WIDE
+value	wide\.(distinct|repeated)\.(?!2x\.cut-hide-rw-ls\.ratio\.median$)[^.]+\.[^.]+\.(ratio\..*|ours_fewer_masks|ours_more_masks|n)	masks	masks under a wider hiding gap over those of the declared gap	SC3WIDE
 value	wide\.(distinct|repeated)\.[^.]+\.[^.]+\.(lost_rel\..*|lost_rel_change\..*|ours_fewer_lost|ours_more_lost)	lost	Lost under a wider hiding gap	SC3WIDE
 value	h2\..*	lost	Lost at equal masking count	SC3
 value	h2r\..*	lost	the same, repeated-item scope	SC3
@@ -61,7 +62,8 @@ value	lotc\.(noninf|pairs)\..*	lost	Lost on the retained BIKE configuration	SC3 
 value	lostopt\..*	lost	distance to the optimal Lost	SC3 small instances
 value	lodo\..*	lost	Lost tests at equal masking count with one dataset left out	SC3
 value	seqlost\..*	lost	optimal Lost under HIDE-SEQ	SC4LOST
-value	refine\..*	lost	change of Lost by the refinement	SC3
+value	refine\.(?!(occ|hhastop|rivals)\.).*	lost	change of Lost by the refinement	SC3
+value	refine\.(occ|hhastop|rivals)\..*	masks	masks of the refined rivals over those of the refined CUT-HIDE	SC3
 value	levels\..*	lost	Lost, SupDist and distance at each method's own solution	SC3
 value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.n	setup	instances of a family	SC3, SC4
 value	(h5|h5s5|h5r3|h5r3s5|h6|h6sev)\.(distinct|repeated)\.(.*\.)?(ours_more|base_more)(\.(min|max))?	masks	instances where one method uses more masks than the other	SC3, SC4
@@ -75,8 +77,8 @@ value	oom\..*	cost	peak heap of one method alone in its process	SC6STEPS in resu
 table	datasets	setup	datasets and their configurations	provenance, SC2
 table	exposure(_amplification|_deletion|_items)?	exposure	published methods, amplification, deleted masks, check-ins	EXPOSE, SC3GAPSX
 table	lotf	exposure	share frequent again under a wider recipient gap	SC3 lot F
-table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum)	masks	mask ratios and the exact optimum	SC3, SC4
-table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|ilplost|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|rb_raw|sensitivity|seqlost|seqone_test)	lost	Lost comparisons, tests and robustness	SC3, SC4
+table	(bound|ci|h3|h4a_size|h5_ratio|h5r3_ratio|h6_ratio|lotc_h4ar|lotc_ratio|optimum|refined_rivals)	masks	mask ratios and the exact optimum	SC3, SC4
+table	(h2|h5|h5r3|h5r3s5|h5s5|h6|h6sev|levels|lostopt|ilplost|lota|lotb|lotc_noninf|lotc_pairs|noninf|pairs_split|per_dataset|dominance_(size|dataset)|rb_raw|sensitivity|seqlost|seqone_test)	lost	Lost comparisons, tests and robustness	SC3, SC4
 table	wide	mixed	masks and Lost under a wider hiding gap in one table	SC3WIDE
 table	deletion_(s1|s5)	masks	events deleted, Lost and Ghost of a release without mask symbols, per method	SC5
 table	timing	cost	median time per method and the mining of F_sigma	SC6STEPS

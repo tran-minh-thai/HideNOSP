@@ -1536,6 +1536,86 @@ def put_sepsis(nums, case, src):
     nums.put("sepsis.narrow.sbsh.masks", narrow["sbsh-r1"][0], src)
 
 
+DEV = "dev"            # the label of the development machine; its files hold counts, never times
+REFINED = {"occ": ("occurrence", "occurrence-refine"), "hhastop": ("hha-stop", "hha-stop-refine")}
+
+
+def refined_rivals(machine):
+    """The instances of preregistration section 41.2: key -> {method: (masks, Lost)} of the refined rivals (development
+    machine) and, from the main comparison, of the same rivals, CUT-HIDE and CUT-HIDE followed by the refinement."""
+    new = {k for _, k in REFINED.values()}
+    out, cells = defaultdict(dict), 0
+    for where, wanted in ((DEV, new), (machine, {OURS, REFINE} | {k for k, _ in REFINED.values()})):
+        for p in files(INV, "SC3", where):
+            options = options_of(p)
+            if not wanted & set(options.get("methods", "").split(",")):
+                continue
+            cells += where == DEV
+            for r in rows_of(p):
+                if r["method_key"] not in wanted or r["sensitive_set"].count("[") <= 2:
+                    continue
+                key = (dataset_name(r["dataset"]), r["gap"], r["sigma"], options.get("patternKind", ""), r["sensitive_set"])
+                value = (int(r["mask_count"]), int(r["lost"]), float(r["lost_rel"])) if not r["status"] else r["status"]
+                if out[key].setdefault(r["method_key"], value) != value:
+                    raise Missing("refined rivals: two different rows of %s on %s" % (r["method_key"], key))
+    return cells, {k: v for k, v in out.items() if set(v) & new or REFINE in v}
+
+
+def put_refined_rivals(nums, data, src):
+    """The masks of each refined rival over those of the refined CUT-HIDE on the same set, and what the rule fixed in
+    preregistration section 41.2 says. The refinement never adds a mask to the solution it starts from."""
+    cells, sets = data
+    methods = {OURS, REFINE} | {k for pair in REFINED.values() for k in pair}
+    odd = [(k, sorted(methods - set(v))) for k, v in sets.items() if set(v) != methods or any(isinstance(x, str) for x in v.values())]
+    if cells != 82 or odd:
+        raise Missing("refined rivals: %d cells, expected 82; %d sets incomplete or not finished, first %s" % (cells, len(odd), odd[:1]))
+    nums.put("refine.rivals.n", len(sets), src)
+    rows = []
+    for label, (plain, refined) in REFINED.items():
+        if any(v[refined][0] > v[plain][0] for v in sets.values()):
+            raise Missing("refined rivals: %s uses more masks than %s on some set" % (refined, plain))
+        group = defaultdict(list)
+        for k, v in sets.items():
+            for cell in (("all", "all"), (k[3], str(len(re.findall(r"\[[^\[\]]+\]", k[4]))))):
+                group[cell].append(v)
+        for (scope, size), part in sorted(group.items()):
+            ratio = [v[refined][0] / v[REFINE][0] for v in part]
+            rows.append({"scope": scope, "size": size, "method": refined, "n": len(part), "median_ratio": statistics.median(ratio),
+                         "median_ratio_unrefined_ours": statistics.median(v[refined][0] / v[OURS][0] for v in part),
+                         "fewer": sum(x < 1 for x in ratio), "equal": sum(x == 1 for x in ratio), "more": sum(x > 1 for x in ratio),
+                         "median_lost_rel_difference": statistics.median(v[refined][2] - v[REFINE][2] for v in part),
+                         "lost_lower": sum(v[refined][1] < v[REFINE][1] for v in part),
+                         "lost_higher": sum(v[refined][1] > v[REFINE][1] for v in part)})
+        whole = next(r for r in rows if (r["scope"], r["method"]) == ("all", refined))
+        if whole["median_ratio"] <= 1.05 and whole["median_lost_rel_difference"] <= 0:
+            raise Missing("refined rivals: %s is within 5%% of the refined CUT-HIDE without losing more; the text credits the "
+                          "greedy rule with the masks saved" % refined)
+        nums.put("refine.%s.ratio" % label, whole["median_ratio"], src)
+        nums.put("refine.%s.fewer" % label, whole["fewer"], src)
+    nums.table("refined_rivals", ["scope", "size", "method"], rows, src)
+
+
+def per_user_rows():
+    """The rows of the check-ins with a limit per user (preregistration section 41.1), from the development machine."""
+    found = files(INV, "EXPOSESEQ", DEV)
+    if len(found) != 1 or options_of(found[0]).get("r") != "2":
+        raise Missing("EXPOSESEQ: one file with r = 2 expected, found %s" % [Path(p).name for p in found])
+    return rows_of(found[0])
+
+
+def put_per_user(nums, rows, src):
+    mine = [r for r in rows if r["method_key"] == "cut-hide"]
+    twice = [r for r in mine if r["pattern"] == "[141, 141]"]
+    if len(twice) != 1 or len(mine) != nums.values["expose.items.patterns"]["value"]:
+        raise Missing("EXPOSESEQ: %d patterns of CUT-HIDE, %d rows of [141, 141]" % (len(mine), len(twice)))
+    if any(int(r["max_after"]) >= int(r["r"]) or int(r["max_before"]) < int(r["max_after"]) for r in rows):
+        raise Missing("EXPOSESEQ: a pattern still reaches r in some sequence")
+    nums.put("expose.items.seq.masks", int(one_value(r["mask_count"] for r in mine)), src)
+    nums.put("expose.items.seq.lost", int(one_value(r["lost"] for r in mine)), src)
+    nums.put("expose.items.twice.max.before", int(twice[0]["max_before"]), src)
+    nums.put("expose.items.twice.max.after", int(twice[0]["max_after"]), src)
+
+
 def alone(machine):
     """dataset -> method -> rows of the runs with one method per process (results/alone), kept apart from the timed batches."""
     out = {}
@@ -1594,6 +1674,27 @@ def leave_one_out(nums, machine):
     loaded = lr.ra.reproduce(machine, numbers, lambda line: None)[("SC3", "zero")]
     lr.check_full(loaded, numbers)
     put_leave_one_out(nums, lr.leave_one_out(loaded), "lost_robustness.py --machine=%s, leave one out" % machine)
+    put_dominance(nums, lr.dominance(loaded), lr.dominance(loaded, by_dataset=True),
+                  "lost_robustness.py --machine=%s, dominance" % machine)
+
+
+def put_dominance(nums, by_size, by_dataset, src):
+    """The dominance of CUT-HIDE on the main group per size, with the masks saved, and per dataset, as registered
+    before counting. Both splits must add up to the counts of table h2, method by method."""
+    by_size = [r for r in by_size if r["group"] == "main"]
+    whole = {(r["scope"], r["method"]): (r["instances"], r["same_lt"] + r["more_lt"] + r["more_eq"])
+             for r in nums.tables["h2"]["rows"]}
+    for name, rows in (("size", by_size), ("dataset", by_dataset)):
+        got = defaultdict(lambda: [0, 0])
+        for r in rows:
+            if r["excluded"]:
+                raise Missing("dominance by %s: %s has excluded instances" % (name, r))
+            got[r["scope"], r["method"]][0] += r["instances"]
+            got[r["scope"], r["method"]][1] += r["dominates"]
+        if {k: tuple(v) for k, v in got.items()} != whole:
+            raise Missing("dominance by %s does not add up to table h2: %s against %s" % (name, dict(got), whole))
+        nums.table("dominance_%s" % name, ["scope", name, "method"],
+                   [{k: v for k, v in r.items() if k not in ("group", "excluded")} for r in rows], src)
 
 
 def put_leave_one_out(nums, rows, src):
@@ -1645,6 +1746,7 @@ def exposure_numbers(nums, machine):
     except exposure.Broken as e:
         raise Missing("exposure: %s" % e)
     put_exposure(nums, data, "exposure.py --machine=%s" % machine)
+    put_per_user(nums, per_user_rows(), "EXPOSESEQ file of the development machine")
     # The number of users of the check-ins, one sequence each, as the timed runs on the same file print it.
     shapes = {r["shape"] for p in files(TIMED, "SC6STEPS", machine) if dataset_name(options_of(p)["dataset"]) == "foursquare_nyc"
               for r in rows_of(p)}
@@ -2054,6 +2156,14 @@ def timing(nums, machine):
         raise Missing("timing: HHA and DBSH are not the two fastest earlier methods in some block")
     for end, f in (("min", min), ("max", max)):
         nums.put("time.ratio.ours_fast.%s" % end, f(main["groups"][b]["ratio"][m] for b in blocks for m in fast), src)
+        nums.put("time.mined.ours_fast.%s" % end, f(main["groups"][b]["ratio_mined"][m] for b in blocks for m in fast), src)
+    # The text names the two datasets at the ends of the ratio to HHA with one repeated-item pattern and mining.
+    each = main["groups"]["repeated", 1]["mined_hha_dataset"]
+    ends = (min(each, key=each.get), max(each, key=each.get))
+    if ends != ("dna_mt745584", "bible"):
+        raise Missing("timing: the ratio to HHA per dataset is smallest and largest on %s and %s" % ends)
+    nums.put("time.ds.hha.min", each[ends[0]], src)
+    nums.put("time.ds.hha.max", each[ends[1]], src)
     margin = min(at[(s, z, "mine F_sigma")]["median_ms"] / at[(s, z, OURS)]["median_ms"] for (s, z) in blocks)
     if margin <= 1:
         raise Missing("timing: the median mining time is not longer than the median time of CUT-HIDE in some block")
@@ -2174,6 +2284,8 @@ def build(machine, small_machine):
                      lambda: seq_one_numbers(nums, machine), lambda: deletion_numbers(nums),
                      lambda: revision_numbers(nums, machine),
                      lambda: put_sepsis(nums, sepsis_case(machine), "SC3 files of %s, results-invariant/sepsis-case-20261231" % machine),
+                     lambda: put_refined_rivals(nums, refined_rivals(machine),
+                                                "SC3 files of %s; the refined rivals of the development machine" % machine),
                      lambda: put_alone(nums, alone(machine), "results/alone, SC6STEPS files of %s" % machine)] if RULE[0] == "necessary" else []):
         step()
     # The same quantity read from two tools must agree.
@@ -3057,6 +3169,43 @@ def self_test():
         if data == real:
             failures.append("planted or leave-one-out fault changed nothing: " + name)
         expect_stop("planted, leave one out: " + name, lambda: put(Numbers(), data, "t"))
+    # The dominance splits, the check-ins with a limit per user and the refined rivals.
+    with open(lr.ra.NUMBERS, encoding="utf-8") as h:
+        built = json.load(h)
+    loaded = lr.ra.reproduce("ADMIN-PC", built, quiet)[("SC3", "zero")]
+    splits = {"size": lr.dominance(loaded), "dataset": lr.dominance(loaded, by_dataset=True)}
+
+    def with_built():
+        n = Numbers()
+        n.tables, n.values = copy.deepcopy(built["tables"]), copy.deepcopy(built["values"])
+        return n
+    three = {"dominance": (splits, lambda d: put_dominance(with_built(), d["size"], d["dataset"], "t")),
+             "per user": (per_user_rows(), lambda d: put_per_user(with_built(), d, "t")),
+             "refined rivals": (refined_rivals("ADMIN-PC"), lambda d: put_refined_rivals(Numbers(), d, "t"))}
+    for real, put in three.values():
+        put(real)
+    of = lambda rows, **k: next(r for r in rows if all(r[a] == b for a, b in k.items()))
+
+    def every(d, change):
+        for v in d[1].values():
+            change(v)
+    for part, name, change in (
+            ("dominance", "one instance moved out of a dataset", lambda d: d["dataset"][0].update(instances=1)),
+            ("dominance", "a dataset missing", lambda d: d["dataset"].pop()),
+            ("dominance", "dominated counted as dominating", lambda d: of(d["size"], group="main", method="hha").update(dominates=0)),
+            ("per user", "the pattern reaches r after hiding", lambda d: of(d, method_key="cut-hide", pattern="[141, 141]").update(max_after="2")),
+            ("per user", "two mask counts for one method", lambda d: of(d, method_key="cut-hide").update(mask_count="1")),
+            ("per user", "the pattern missing", lambda d: d.remove(of(d, method_key="cut-hide", pattern="[141, 141]"))),
+            ("refined rivals", "a set missing for one method", lambda d: next(iter(d[1].values())).pop("occurrence-refine")),
+            ("refined rivals", "a run not finished", lambda d: next(iter(d[1].values())).update({"hha-stop-refine": "OT"})),
+            ("refined rivals", "refinement adds a mask", lambda d: next(iter(d[1].values())).update({"hha-stop-refine": (10 ** 9, 0, 0.0)})),
+            ("refined rivals", "a rival as good as the refined CUT-HIDE", lambda d: every(d, lambda v: v.update({"occurrence-refine": v[REFINE], "occurrence": v[REFINE]})))):
+        real, put = three[part]
+        data = copy.deepcopy(real)
+        change(data)
+        if data == real:
+            failures.append("%s fault changed nothing: %s" % (part, name))
+        expect_stop("%s: %s" % (part, name), lambda: put(data))
     print("self-test: %d failures%s" % (len(failures), (": " + "; ".join(failures)) if failures else ""))
     print("checks: same key twice, absent pattern, repeated pattern, a good block, pairs/test mismatch, "
           "missing Holm line, missing equivalence line, levels text, levels method missing, levels count, no lock named as "

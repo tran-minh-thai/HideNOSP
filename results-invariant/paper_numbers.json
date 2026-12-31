@@ -1,9 +1,9 @@
 {
  "_meta": {
   "command": "python tools/paper_numbers.py ",
-  "commit": "cc534bb15b3e8bdf20bb8ec827d37a59699f5c86",
-  "tree": "MODIFIED (6 files)",
-  "tool_sha256": "8626179b9832",
+  "commit": "cee9760dbf4ff1bd71e2c4538bf5a8563cc85da9",
+  "tree": "MODIFIED (89 files)",
+  "tool_sha256": "7e822c3c1ab0",
   "python": "3.14.6",
   "machine": "ADMIN-PC",
   "small_machine": "ADMIN-PC",
@@ -2334,6 +2334,14 @@
    "value": 5,
    "source": "exposure.py --machine=ADMIN-PC"
   },
+  "expose.items.seq.lost": {
+   "value": 0,
+   "source": "EXPOSESEQ file of the development machine"
+  },
+  "expose.items.seq.masks": {
+   "value": 4853,
+   "source": "EXPOSESEQ file of the development machine"
+  },
   "expose.items.sequences": {
    "value": 1083,
    "source": "shape in the SC6STEPS files of foursquare_nyc"
@@ -2349,6 +2357,14 @@
   "expose.items.twice.hha.after": {
    "value": 1088,
    "source": "exposure.py --machine=ADMIN-PC"
+  },
+  "expose.items.twice.max.after": {
+   "value": 0,
+   "source": "EXPOSESEQ file of the development machine"
+  },
+  "expose.items.twice.max.before": {
+   "value": 132,
+   "source": "EXPOSESEQ file of the development machine"
   },
   "expose.items.twice.ours.after": {
    "value": 121,
@@ -8158,6 +8174,14 @@
    "value": 0.014925373134328401,
    "source": "revision_summary.py --machine=ADMIN-PC, planted"
   },
+  "refine.hhastop.fewer": {
+   "value": 6,
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
+  },
+  "refine.hhastop.ratio": {
+   "value": 1.3941176470588235,
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
+  },
   "refine.lost_down": {
    "value": 244,
    "source": "SC3 files of ADMIN-PC (every batch)"
@@ -8173,6 +8197,18 @@
   "refine.n": {
    "value": 1579,
    "source": "SC3 files of ADMIN-PC (every batch)"
+  },
+  "refine.occ.fewer": {
+   "value": 23,
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
+  },
+  "refine.occ.ratio": {
+   "value": 1.319268635724332,
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
+  },
+  "refine.rivals.n": {
+   "value": 1579,
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
   },
   "sc1.ghost.n": {
    "value": 49,
@@ -11118,6 +11154,1346 @@
     }
    ],
    "source": "deletion_release.py report --machine=dev --lot=main,sbsh"
+  },
+  "dominance_dataset": {
+   "columns": [
+    "scope",
+    "dataset",
+    "method"
+   ],
+   "rows": [
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "dbsh",
+     "instances": 115,
+     "dominates": 110,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 5,
+     "median_saving": 0.125
+    },
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "hha",
+     "instances": 115,
+     "dominates": 114,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.028249
+    },
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "hha-stop",
+     "instances": 115,
+     "dominates": 109,
+     "dominated": 0,
+     "equal": 5,
+     "incomparable": 1,
+     "median_saving": 0.018625
+    },
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "occurrence",
+     "instances": 115,
+     "dominates": 109,
+     "dominated": 0,
+     "equal": 4,
+     "incomparable": 2,
+     "median_saving": 0.02451
+    },
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "sbsh-r1",
+     "instances": 115,
+     "dominates": 109,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 5,
+     "median_saving": 0.211009
+    },
+    {
+     "scope": "distinct",
+     "dataset": "dna_mt745584",
+     "method": "sbsh-rmax",
+     "instances": 115,
+     "dominates": 109,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 5,
+     "median_saving": 0.242073
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "dbsh",
+     "instances": 197,
+     "dominates": 176,
+     "dominated": 0,
+     "equal": 21,
+     "incomparable": 0,
+     "median_saving": 0.122087
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "hha",
+     "instances": 197,
+     "dominates": 177,
+     "dominated": 0,
+     "equal": 20,
+     "incomparable": 0,
+     "median_saving": 0.26428
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "hha-stop",
+     "instances": 197,
+     "dominates": 177,
+     "dominated": 0,
+     "equal": 20,
+     "incomparable": 0,
+     "median_saving": 0.08703
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "occurrence",
+     "instances": 197,
+     "dominates": 178,
+     "dominated": 0,
+     "equal": 19,
+     "incomparable": 0,
+     "median_saving": 0.066421
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "sbsh-r1",
+     "instances": 197,
+     "dominates": 176,
+     "dominated": 0,
+     "equal": 19,
+     "incomparable": 2,
+     "median_saving": 0.098371
+    },
+    {
+     "scope": "distinct",
+     "dataset": "msnbc",
+     "method": "sbsh-rmax",
+     "instances": 197,
+     "dominates": 175,
+     "dominated": 0,
+     "equal": 19,
+     "incomparable": 3,
+     "median_saving": 0.10402
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "dbsh",
+     "instances": 280,
+     "dominates": 272,
+     "dominated": 0,
+     "equal": 8,
+     "incomparable": 0,
+     "median_saving": 0.403493
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "hha",
+     "instances": 280,
+     "dominates": 259,
+     "dominated": 0,
+     "equal": 21,
+     "incomparable": 0,
+     "median_saving": 0.528181
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "hha-stop",
+     "instances": 280,
+     "dominates": 252,
+     "dominated": 0,
+     "equal": 28,
+     "incomparable": 0,
+     "median_saving": 0.216287
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "occurrence",
+     "instances": 280,
+     "dominates": 251,
+     "dominated": 0,
+     "equal": 29,
+     "incomparable": 0,
+     "median_saving": 0.207661
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "sbsh-r1",
+     "instances": 280,
+     "dominates": 273,
+     "dominated": 0,
+     "equal": 7,
+     "incomparable": 0,
+     "median_saving": 0.375217
+    },
+    {
+     "scope": "distinct",
+     "dataset": "protein_sdb4",
+     "method": "sbsh-rmax",
+     "instances": 280,
+     "dominates": 273,
+     "dominated": 0,
+     "equal": 7,
+     "incomparable": 0,
+     "median_saving": 0.375217
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "dbsh",
+     "instances": 23,
+     "dominates": 21,
+     "dominated": 0,
+     "equal": 2,
+     "incomparable": 0,
+     "median_saving": 0.250784
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "hha",
+     "instances": 23,
+     "dominates": 21,
+     "dominated": 0,
+     "equal": 2,
+     "incomparable": 0,
+     "median_saving": 0.226316
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "hha-stop",
+     "instances": 23,
+     "dominates": 21,
+     "dominated": 0,
+     "equal": 2,
+     "incomparable": 0,
+     "median_saving": 0.226316
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "occurrence",
+     "instances": 23,
+     "dominates": 21,
+     "dominated": 0,
+     "equal": 2,
+     "incomparable": 0,
+     "median_saving": 0.148571
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "sbsh-r1",
+     "instances": 23,
+     "dominates": 22,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.254678
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bible",
+     "method": "sbsh-rmax",
+     "instances": 23,
+     "dominates": 22,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.254678
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "dbsh",
+     "instances": 25,
+     "dominates": 25,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.362272
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "hha",
+     "instances": 25,
+     "dominates": 25,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.154498
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "hha-stop",
+     "instances": 25,
+     "dominates": 25,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.154043
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "occurrence",
+     "instances": 25,
+     "dominates": 25,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.134957
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "sbsh-r1",
+     "instances": 25,
+     "dominates": 22,
+     "dominated": 0,
+     "equal": 3,
+     "incomparable": 0,
+     "median_saving": 0.362013
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2012",
+     "method": "sbsh-rmax",
+     "instances": 25,
+     "dominates": 22,
+     "dominated": 0,
+     "equal": 3,
+     "incomparable": 0,
+     "median_saving": 0.362013
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "dbsh",
+     "instances": 300,
+     "dominates": 294,
+     "dominated": 1,
+     "equal": 3,
+     "incomparable": 2,
+     "median_saving": 0.441843
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "hha",
+     "instances": 300,
+     "dominates": 277,
+     "dominated": 9,
+     "equal": 1,
+     "incomparable": 13,
+     "median_saving": 0.34055
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "hha-stop",
+     "instances": 300,
+     "dominates": 268,
+     "dominated": 9,
+     "equal": 1,
+     "incomparable": 22,
+     "median_saving": 0.246244
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "occurrence",
+     "instances": 300,
+     "dominates": 267,
+     "dominated": 10,
+     "equal": 2,
+     "incomparable": 21,
+     "median_saving": 0.186682
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "sbsh-r1",
+     "instances": 300,
+     "dominates": 292,
+     "dominated": 1,
+     "equal": 5,
+     "incomparable": 2,
+     "median_saving": 0.383926
+    },
+    {
+     "scope": "repeated",
+     "dataset": "bpi2013",
+     "method": "sbsh-rmax",
+     "instances": 300,
+     "dominates": 292,
+     "dominated": 1,
+     "equal": 5,
+     "incomparable": 2,
+     "median_saving": 0.392221
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "dbsh",
+     "instances": 188,
+     "dominates": 187,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.523932
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "hha",
+     "instances": 188,
+     "dominates": 188,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.539948
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "hha-stop",
+     "instances": 188,
+     "dominates": 187,
+     "dominated": 1,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.424955
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "occurrence",
+     "instances": 188,
+     "dominates": 187,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.433427
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "sbsh-r1",
+     "instances": 188,
+     "dominates": 188,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.543056
+    },
+    {
+     "scope": "repeated",
+     "dataset": "dna_mt745584",
+     "method": "sbsh-rmax",
+     "instances": 188,
+     "dominates": 187,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.547305
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "dbsh",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.408897
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "hha",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.209889
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "hha-stop",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.201492
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "occurrence",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.186271
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "sbsh-r1",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.403353
+    },
+    {
+     "scope": "repeated",
+     "dataset": "fifa",
+     "method": "sbsh-rmax",
+     "instances": 6,
+     "dominates": 6,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.403353
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "dbsh",
+     "instances": 17,
+     "dominates": 16,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.25502
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "hha",
+     "instances": 17,
+     "dominates": 17,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.190394
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "hha-stop",
+     "instances": 17,
+     "dominates": 17,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.186155
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "occurrence",
+     "instances": 17,
+     "dominates": 16,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.140271
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "sbsh-r1",
+     "instances": 17,
+     "dominates": 15,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.253521
+    },
+    {
+     "scope": "repeated",
+     "dataset": "leviathan",
+     "method": "sbsh-rmax",
+     "instances": 17,
+     "dominates": 15,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.253521
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "dbsh",
+     "instances": 700,
+     "dominates": 673,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 27,
+     "median_saving": 0.42673
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "hha",
+     "instances": 700,
+     "dominates": 683,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 17,
+     "median_saving": 0.544654
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "hha-stop",
+     "instances": 700,
+     "dominates": 664,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 36,
+     "median_saving": 0.32641
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "occurrence",
+     "instances": 700,
+     "dominates": 681,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 19,
+     "median_saving": 0.252956
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "sbsh-r1",
+     "instances": 700,
+     "dominates": 619,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 81,
+     "median_saving": 0.391988
+    },
+    {
+     "scope": "repeated",
+     "dataset": "msnbc",
+     "method": "sbsh-rmax",
+     "instances": 700,
+     "dominates": 608,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 92,
+     "median_saving": 0.394345
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "dbsh",
+     "instances": 89,
+     "dominates": 89,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.444444
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "hha",
+     "instances": 89,
+     "dominates": 89,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.431298
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "hha-stop",
+     "instances": 89,
+     "dominates": 89,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.372917
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "occurrence",
+     "instances": 89,
+     "dominates": 89,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.329114
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "sbsh-r1",
+     "instances": 89,
+     "dominates": 89,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.427536
+    },
+    {
+     "scope": "repeated",
+     "dataset": "protein_sdb4",
+     "method": "sbsh-rmax",
+     "instances": 89,
+     "dominates": 88,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.427536
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "dbsh",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.552
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "hha",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.561845
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "hha-stop",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.38013
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "occurrence",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.288627
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "sbsh-r1",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.47619
+    },
+    {
+     "scope": "repeated",
+     "dataset": "sepsis",
+     "method": "sbsh-rmax",
+     "instances": 105,
+     "dominates": 104,
+     "dominated": 0,
+     "equal": 1,
+     "incomparable": 0,
+     "median_saving": 0.47619
+    }
+   ],
+   "source": "lost_robustness.py --machine=ADMIN-PC, dominance"
+  },
+  "dominance_size": {
+   "columns": [
+    "scope",
+    "size",
+    "method"
+   ],
+   "rows": [
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "dbsh",
+     "instances": 232,
+     "dominates": 203,
+     "dominated": 0,
+     "equal": 29,
+     "incomparable": 0,
+     "median_saving": 0.021739
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "hha",
+     "instances": 232,
+     "dominates": 190,
+     "dominated": 0,
+     "equal": 42,
+     "incomparable": 0,
+     "median_saving": 0.000229
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "hha-stop",
+     "instances": 232,
+     "dominates": 179,
+     "dominated": 0,
+     "equal": 53,
+     "incomparable": 0,
+     "median_saving": 0.0
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "occurrence",
+     "instances": 232,
+     "dominates": 180,
+     "dominated": 0,
+     "equal": 52,
+     "incomparable": 0,
+     "median_saving": 0.0
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "sbsh-r1",
+     "instances": 232,
+     "dominates": 204,
+     "dominated": 0,
+     "equal": 27,
+     "incomparable": 1,
+     "median_saving": 0.03075
+    },
+    {
+     "scope": "distinct",
+     "size": 1,
+     "method": "sbsh-rmax",
+     "instances": 232,
+     "dominates": 204,
+     "dominated": 0,
+     "equal": 27,
+     "incomparable": 1,
+     "median_saving": 0.0318
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "dbsh",
+     "instances": 177,
+     "dominates": 174,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 3,
+     "median_saving": 0.272246
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "hha",
+     "instances": 177,
+     "dominates": 177,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.604488
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "hha-stop",
+     "instances": 177,
+     "dominates": 177,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.206349
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "occurrence",
+     "instances": 177,
+     "dominates": 177,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.17611
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "sbsh-r1",
+     "instances": 177,
+     "dominates": 173,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 4,
+     "median_saving": 0.255413
+    },
+    {
+     "scope": "distinct",
+     "size": 5,
+     "method": "sbsh-rmax",
+     "instances": 177,
+     "dominates": 173,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 4,
+     "median_saving": 0.255413
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "dbsh",
+     "instances": 120,
+     "dominates": 118,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.386662
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "hha",
+     "instances": 120,
+     "dominates": 120,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.641024
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "hha-stop",
+     "instances": 120,
+     "dominates": 119,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.291246
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "occurrence",
+     "instances": 120,
+     "dominates": 118,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.265592
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "sbsh-r1",
+     "instances": 120,
+     "dominates": 118,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.369298
+    },
+    {
+     "scope": "distinct",
+     "size": 10,
+     "method": "sbsh-rmax",
+     "instances": 120,
+     "dominates": 117,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 3,
+     "median_saving": 0.371613
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "dbsh",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.538108
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "hha",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.706035
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "hha-stop",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.350185
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "occurrence",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.336323
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "sbsh-r1",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.525601
+    },
+    {
+     "scope": "distinct",
+     "size": 20,
+     "method": "sbsh-rmax",
+     "instances": 63,
+     "dominates": 63,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 0,
+     "median_saving": 0.525601
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "dbsh",
+     "instances": 491,
+     "dominates": 463,
+     "dominated": 0,
+     "equal": 6,
+     "incomparable": 22,
+     "median_saving": 0.33523
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "hha",
+     "instances": 491,
+     "dominates": 467,
+     "dominated": 0,
+     "equal": 4,
+     "incomparable": 20,
+     "median_saving": 0.219895
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "hha-stop",
+     "instances": 491,
+     "dominates": 467,
+     "dominated": 0,
+     "equal": 4,
+     "incomparable": 20,
+     "median_saving": 0.218623
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "occurrence",
+     "instances": 491,
+     "dominates": 480,
+     "dominated": 0,
+     "equal": 5,
+     "incomparable": 6,
+     "median_saving": 0.184936
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "sbsh-r1",
+     "instances": 491,
+     "dominates": 457,
+     "dominated": 0,
+     "equal": 10,
+     "incomparable": 24,
+     "median_saving": 0.352648
+    },
+    {
+     "scope": "repeated",
+     "size": 1,
+     "method": "sbsh-rmax",
+     "instances": 491,
+     "dominates": 453,
+     "dominated": 0,
+     "equal": 10,
+     "incomparable": 28,
+     "median_saving": 0.361497
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "dbsh",
+     "instances": 365,
+     "dominates": 361,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 4,
+     "median_saving": 0.434263
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "hha",
+     "instances": 365,
+     "dominates": 361,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 4,
+     "median_saving": 0.63734
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "hha-stop",
+     "instances": 365,
+     "dominates": 343,
+     "dominated": 2,
+     "equal": 0,
+     "incomparable": 20,
+     "median_saving": 0.333982
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "occurrence",
+     "instances": 365,
+     "dominates": 350,
+     "dominated": 1,
+     "equal": 0,
+     "incomparable": 14,
+     "median_saving": 0.268182
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "sbsh-r1",
+     "instances": 365,
+     "dominates": 343,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 22,
+     "median_saving": 0.402358
+    },
+    {
+     "scope": "repeated",
+     "size": 5,
+     "method": "sbsh-rmax",
+     "instances": 365,
+     "dominates": 340,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 25,
+     "median_saving": 0.402844
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "dbsh",
+     "instances": 337,
+     "dominates": 333,
+     "dominated": 1,
+     "equal": 0,
+     "incomparable": 3,
+     "median_saving": 0.481354
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "hha",
+     "instances": 337,
+     "dominates": 332,
+     "dominated": 4,
+     "equal": 0,
+     "incomparable": 1,
+     "median_saving": 0.671897
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "hha-stop",
+     "instances": 337,
+     "dominates": 323,
+     "dominated": 4,
+     "equal": 0,
+     "incomparable": 10,
+     "median_saving": 0.380489
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "occurrence",
+     "instances": 337,
+     "dominates": 325,
+     "dominated": 3,
+     "equal": 0,
+     "incomparable": 9,
+     "median_saving": 0.281157
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "sbsh-r1",
+     "instances": 337,
+     "dominates": 316,
+     "dominated": 1,
+     "equal": 0,
+     "incomparable": 20,
+     "median_saving": 0.435208
+    },
+    {
+     "scope": "repeated",
+     "size": 10,
+     "method": "sbsh-rmax",
+     "instances": 337,
+     "dominates": 312,
+     "dominated": 1,
+     "equal": 0,
+     "incomparable": 24,
+     "median_saving": 0.437216
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "dbsh",
+     "instances": 260,
+     "dominates": 258,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 2,
+     "median_saving": 0.537568
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "hha",
+     "instances": 260,
+     "dominates": 250,
+     "dominated": 5,
+     "equal": 0,
+     "incomparable": 5,
+     "median_saving": 0.68247
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "hha-stop",
+     "instances": 260,
+     "dominates": 248,
+     "dominated": 4,
+     "equal": 0,
+     "incomparable": 8,
+     "median_saving": 0.403162
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "occurrence",
+     "instances": 260,
+     "dominates": 241,
+     "dominated": 6,
+     "equal": 0,
+     "incomparable": 13,
+     "median_saving": 0.307379
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "sbsh-r1",
+     "instances": 260,
+     "dominates": 241,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 19,
+     "median_saving": 0.479903
+    },
+    {
+     "scope": "repeated",
+     "size": 20,
+     "method": "sbsh-rmax",
+     "instances": 260,
+     "dominates": 239,
+     "dominated": 0,
+     "equal": 0,
+     "incomparable": 21,
+     "median_saving": 0.479966
+    }
+   ],
+   "source": "lost_robustness.py --machine=ADMIN-PC, dominance"
   },
   "exposure": {
    "columns": [
@@ -20974,6 +22350,212 @@
     }
    ],
    "source": "reopened_analysis.py --machine=ADMIN-PC"
+  },
+  "refined_rivals": {
+   "columns": [
+    "scope",
+    "size",
+    "method"
+   ],
+   "rows": [
+    {
+     "scope": "all",
+     "size": "all",
+     "method": "occurrence-refine",
+     "n": 1579,
+     "median_ratio": 1.319268635724332,
+     "median_ratio_unrefined_ours": 1.3140096618357489,
+     "fewer": 23,
+     "equal": 3,
+     "more": 1553,
+     "median_lost_rel_difference": 0.039622,
+     "lost_lower": 28,
+     "lost_higher": 1469
+    },
+    {
+     "scope": "distinct",
+     "size": "10",
+     "method": "occurrence-refine",
+     "n": 180,
+     "median_ratio": 1.3150828253468436,
+     "median_ratio_unrefined_ours": 1.307328097551342,
+     "fewer": 0,
+     "equal": 0,
+     "more": 180,
+     "median_lost_rel_difference": 0.0390325,
+     "lost_lower": 2,
+     "lost_higher": 170
+    },
+    {
+     "scope": "distinct",
+     "size": "20",
+     "method": "occurrence-refine",
+     "n": 123,
+     "median_ratio": 1.4634655532359082,
+     "median_ratio_unrefined_ours": 1.46297192642788,
+     "fewer": 0,
+     "equal": 0,
+     "more": 123,
+     "median_lost_rel_difference": 0.069767,
+     "lost_lower": 0,
+     "lost_higher": 121
+    },
+    {
+     "scope": "distinct",
+     "size": "5",
+     "method": "occurrence-refine",
+     "n": 257,
+     "median_ratio": 1.1900510204081634,
+     "median_ratio_unrefined_ours": 1.1879061881887538,
+     "fewer": 0,
+     "equal": 0,
+     "more": 257,
+     "median_lost_rel_difference": 0.031689999999999996,
+     "lost_lower": 0,
+     "lost_higher": 230
+    },
+    {
+     "scope": "repeated",
+     "size": "10",
+     "method": "occurrence-refine",
+     "n": 357,
+     "median_ratio": 1.3300230946882217,
+     "median_ratio_unrefined_ours": 1.3238958097395244,
+     "fewer": 8,
+     "equal": 0,
+     "more": 349,
+     "median_lost_rel_difference": 0.041095,
+     "lost_lower": 8,
+     "lost_higher": 333
+    },
+    {
+     "scope": "repeated",
+     "size": "20",
+     "method": "occurrence-refine",
+     "n": 277,
+     "median_ratio": 1.3550746857067764,
+     "median_ratio_unrefined_ours": 1.3443630214205187,
+     "fewer": 7,
+     "equal": 0,
+     "more": 270,
+     "median_lost_rel_difference": 0.043151999999999996,
+     "lost_lower": 13,
+     "lost_higher": 258
+    },
+    {
+     "scope": "repeated",
+     "size": "5",
+     "method": "occurrence-refine",
+     "n": 385,
+     "median_ratio": 1.3033067274800456,
+     "median_ratio_unrefined_ours": 1.2889883374016815,
+     "fewer": 8,
+     "equal": 3,
+     "more": 374,
+     "median_lost_rel_difference": 0.032326999999999995,
+     "lost_lower": 5,
+     "lost_higher": 357
+    },
+    {
+     "scope": "all",
+     "size": "all",
+     "method": "hha-stop-refine",
+     "n": 1579,
+     "median_ratio": 1.3941176470588235,
+     "median_ratio_unrefined_ours": 1.3887587822014051,
+     "fewer": 6,
+     "equal": 3,
+     "more": 1570,
+     "median_lost_rel_difference": 0.038461999999999996,
+     "lost_lower": 48,
+     "lost_higher": 1446
+    },
+    {
+     "scope": "distinct",
+     "size": "10",
+     "method": "hha-stop-refine",
+     "n": 180,
+     "median_ratio": 1.3344105925692586,
+     "median_ratio_unrefined_ours": 1.3339043915345155,
+     "fewer": 0,
+     "equal": 0,
+     "more": 180,
+     "median_lost_rel_difference": 0.035354,
+     "lost_lower": 6,
+     "lost_higher": 167
+    },
+    {
+     "scope": "distinct",
+     "size": "20",
+     "method": "hha-stop-refine",
+     "n": 123,
+     "median_ratio": 1.4727027027027026,
+     "median_ratio_unrefined_ours": 1.4714491362763915,
+     "fewer": 0,
+     "equal": 0,
+     "more": 123,
+     "median_lost_rel_difference": 0.069149,
+     "lost_lower": 0,
+     "lost_higher": 123
+    },
+    {
+     "scope": "distinct",
+     "size": "5",
+     "method": "hha-stop-refine",
+     "n": 257,
+     "median_ratio": 1.2076749435665914,
+     "median_ratio_unrefined_ours": 1.202600808654792,
+     "fewer": 0,
+     "equal": 0,
+     "more": 257,
+     "median_lost_rel_difference": 0.030974,
+     "lost_lower": 1,
+     "lost_higher": 230
+    },
+    {
+     "scope": "repeated",
+     "size": "10",
+     "method": "hha-stop-refine",
+     "n": 357,
+     "median_ratio": 1.5009124087591241,
+     "median_ratio_unrefined_ours": 1.4887756864099464,
+     "fewer": 1,
+     "equal": 0,
+     "more": 356,
+     "median_lost_rel_difference": 0.039216,
+     "lost_lower": 13,
+     "lost_higher": 324
+    },
+    {
+     "scope": "repeated",
+     "size": "20",
+     "method": "hha-stop-refine",
+     "n": 277,
+     "median_ratio": 1.5427189409368636,
+     "median_ratio_unrefined_ours": 1.5323590814196242,
+     "fewer": 0,
+     "equal": 0,
+     "more": 277,
+     "median_lost_rel_difference": 0.043678999999999996,
+     "lost_lower": 14,
+     "lost_higher": 255
+    },
+    {
+     "scope": "repeated",
+     "size": "5",
+     "method": "hha-stop-refine",
+     "n": 385,
+     "median_ratio": 1.4233438485804417,
+     "median_ratio_unrefined_ours": 1.4137068534267134,
+     "fewer": 5,
+     "equal": 3,
+     "more": 377,
+     "median_lost_rel_difference": 0.03197,
+     "lost_lower": 14,
+     "lost_higher": 347
+    }
+   ],
+   "source": "SC3 files of ADMIN-PC; the refined rivals of the development machine"
   },
   "sensitivity": {
    "columns": [

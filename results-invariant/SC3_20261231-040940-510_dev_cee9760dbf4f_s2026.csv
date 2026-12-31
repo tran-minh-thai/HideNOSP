@@ -1,0 +1,42 @@
+# run 20261231-040940-510_dev_cee9760dbf4f_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 6442450944
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC3
+# options {dataset=datasets/msnbc.txt, format=SPMF, sigma=5000, gmin=0, gmax=1, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=distinct, pareto=false, timeLimit=1800, methods=occurrence-refine,hha-stop-refine, closure=necessary}
+# sensitive sets: size 5, pool 28 candidates, 14 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 5 -> 1, p30: 6 -> 4, p50: 5 -> 1, p70: 6 -> 4, p90: 6 -> 4
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 7], [2, 12], [2, 6], [6, 2], [10, 1]]",p10,occurrence-refine,occurrence-count-heuristic refined,,0.000000,0,0.000000,0,0.007509,0.007041,3182,0,,0,0,0,,107,102,102,0,0.000000,0.007041,102,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 7], [2, 12], [2, 6], [6, 2], [10, 1]]",p10,hha-stop-refine,HHA-stop refined,,0.000000,0,0.000000,0,0.008837,0.009876,3745,0,,0,0,0,,107,102,102,0,0.000000,0.009876,102,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [11, 1]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,2,0.020000,0,0.023333,0.029246,9888,0,,0,0,0,,107,100,98,2,0.020000,0.029246,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [11, 1]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,2,0.020000,0,0.025379,0.031982,10755,0,,0,0,0,,107,100,98,2,0.020000,0.031982,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [7, 6]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,2,0.020000,0,0.024223,0.034301,10265,0,,0,0,0,,107,100,98,2,0.020000,0.034301,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [2, 4], [3, 1], [1, 10], [7, 6]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,2,0.020000,0,0.025969,0.040053,11005,0,,0,0,0,,107,100,98,2,0.020000,0.040053,100,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,1,0.010101,0,0.028189,0.036161,11946,0,,0,0,0,,107,99,98,1,0.010101,0.036161,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 2], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,2,0.020202,0,0.028838,0.037849,12221,0,,0,0,0,,107,99,97,2,0.020202,0.037849,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 4], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,1,0.010101,0,0.028369,0.036709,12022,0,,0,0,0,,107,99,98,1,0.010101,0.036709,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[2, 4], [3, 1], [1, 10], [11, 1], [7, 6]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,1,0.010101,0,0.029022,0.037966,12299,0,,0,0,0,,107,99,98,1,0.010101,0.037966,99,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 3], [1, 11], [6, 7], [6, 1], [1, 6]]",p50,occurrence-refine,occurrence-count-heuristic refined,,0.000000,3,0.030928,0,0.039200,0.058737,16612,0,,0,0,0,,107,97,94,3,0.030928,0.058737,97,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 3], [1, 11], [6, 7], [6, 1], [1, 6]]",p50,hha-stop-refine,HHA-stop refined,,0.000000,5,0.051546,0,0.042126,0.065688,17852,0,,0,0,0,,107,97,92,5,0.051546,0.065688,97,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [4, 7], [12, 1], [7, 1]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,14,0.179487,0,0.077642,0.102548,32903,0,,0,0,0,,107,78,64,14,0.179487,0.102548,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [4, 7], [12, 1], [7, 1]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,14,0.179487,0,0.079573,0.098358,33721,0,,0,0,0,,107,78,64,14,0.179487,0.098358,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [12, 1], [7, 1]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.105882,0,0.064027,0.076119,27133,0,,0,0,0,,107,85,76,9,0.105882,0.076119,85,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [12, 1], [7, 1]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,8,0.094118,0,0.065964,0.072374,27954,0,,0,0,0,,107,85,77,8,0.094118,0.072374,85,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [1, 14], [4, 7], [12, 1], [7, 1]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,13,0.166667,0,0.077194,0.122541,32713,0,,0,0,0,,107,78,65,13,0.166667,0.122541,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [1, 14], [4, 7], [12, 1], [7, 1]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,12,0.153846,0,0.079455,0.121140,33671,0,,0,0,0,,107,78,66,12,0.153846,0.121140,78,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [4, 7], [7, 1]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.111111,0,0.064241,0.080749,27224,0,,0,0,0,,107,81,72,9,0.111111,0.080749,81,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[4, 1], [14, 1], [1, 14], [4, 7], [7, 1]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,8,0.098765,0,0.066903,0.078319,28352,0,,0,0,0,,107,81,73,8,0.098765,0.078319,81,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [1, 7], [2, 1], [1, 2]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,13,0.175676,0,0.110002,0.158192,46616,0,,0,0,0,,107,74,61,13,0.175676,0.158192,74,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [1, 7], [2, 1], [1, 2]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,14,0.189189,0,0.112274,0.156268,47579,0,,0,0,0,,107,74,60,14,0.189189,0.156268,74,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,14,0.197183,0,0.118393,0.168168,50172,0,,0,0,0,,107,71,57,14,0.197183,0.168168,71,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,12,0.169014,0,0.120863,0.168479,51219,0,,0,0,0,,107,71,59,12,0.169014,0.168479,71,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [7, 4], [2, 1], [1, 2]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,16,0.222222,0,0.120113,0.180210,50901,0,,0,0,0,,107,72,56,16,0.222222,0.180210,72,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 4], [1, 12], [7, 4], [2, 1], [1, 2]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,16,0.222222,0,0.121965,0.175289,51686,0,,0,0,0,,107,72,56,16,0.222222,0.175289,72,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 12], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,15,0.217391,0,0.120420,0.178758,51031,0,,0,0,0,,107,69,54,15,0.217391,0.178758,69,
+datasets/msnbc.txt,"N=31790,len=423776","[0,1]",5000,"[[1, 12], [1, 7], [7, 4], [2, 1], [1, 2]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,13,0.188406,0,0.122544,0.174641,51931,0,,0,0,0,,107,69,56,13,0.188406,0.174641,69,

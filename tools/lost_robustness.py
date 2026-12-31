@@ -21,7 +21,9 @@ Three analyses, written to DIR as TSV files and a report:
 3. dominance.tsv. For CUT-HIDE against each of the six other methods, on every instance of every group (not only the
    equal-count ones; the datasets reported only are left out, as in the tests): CUT-HIDE dominates (masks <= and
    Lost <=, one strictly), is dominated, equal on both, or incomparable; excluded pairs (a status, or HF > 0) are counted
-   apart. Split by scope, repetition group and size of the sensitive set.
+   apart. Split by scope, repetition group and size of the sensitive set, with the median share of masks CUT-HIDE saves,
+   1 - |R| of CUT-HIDE / |R| of the method.
+4. dominance_dataset.tsv. The same counts on the main group per dataset, sizes pooled (preregistration section 41.3).
 
 Exit status: 0 when every check passed, 1 otherwise, 2 when the self-test fails.
 """
@@ -30,6 +32,7 @@ import csv
 import io
 import json
 import os
+import statistics
 import sys
 from collections import defaultdict
 
@@ -162,26 +165,32 @@ def classify(ours, other):
     return "incomparable"
 
 
-def dominance(loaded):
+def dominance(loaded, by_dataset=False):
+    """The counts per scope, group, size and method; with by_dataset per scope, dataset and method on the main group."""
     rows, stop = loaded
     tally = defaultdict(lambda: defaultdict(int))
+    saved = defaultdict(list)
     for scope in ("distinct", "repeated"):
         groups = ra.groups_of("SC3", "zero", scope)
-        for group in GROUPS:
+        for group in GROUPS[:1] if by_dataset else GROUPS:
             for m in ra.BASELINES + ra.RIVALS:
                 pool = rows + (stop if m in ra.RIVALS else [])
                 part = ra.in_group(ra.by_scope(pool, scope), groups, group)
                 bins = pa.pair_up(part, m, "lost_rel")
                 for name in ("tested", "baseline more", "ours more"):
                     for key, _, ours, other in bins[name]:
-                        tally[(scope, group, pa.pattern_count(key[3]), m)][classify(ours, other)] += 1
+                        cell = (scope, group, key[0] if by_dataset else pa.pattern_count(key[3]), m)
+                        tally[cell][classify(ours, other)] += 1
+                        saved[cell].append(1 - ours["mask_count"] / other["mask_count"])
                 for key, _ in bins["excluded"]:
-                    tally[(scope, group, pa.pattern_count(key[3]), m)]["excluded"] += 1
+                    tally[(scope, group, key[0] if by_dataset else pa.pattern_count(key[3]), m)]["excluded"] += 1
     out = []
     for (scope, group, size, m), c in sorted(tally.items()):
-        out.append({"scope": scope, "group": group, "size": size, "method": m,
+        out.append({"scope": scope, "group": group, "dataset" if by_dataset else "size": size, "method": m,
                     "instances": sum(v for k, v in c.items() if k != "excluded"),
-                    **{k: c.get(k, 0) for k in ("dominates", "dominated", "equal", "incomparable", "excluded")}})
+                    **{k: c.get(k, 0) for k in ("dominates", "dominated", "equal", "incomparable", "excluded")},
+                    "median_saving": round(statistics.median(saved[(scope, group, size, m)]), 6)
+                    if saved[(scope, group, size, m)] else ""})
     return out
 
 
@@ -210,6 +219,7 @@ def run(machine, out_dir):
     write_tsv(os.path.join(out_dir, "per_dataset.tsv"), pd_rows)
     write_tsv(os.path.join(out_dir, "leave_one_out.tsv"), loo_rows)
     write_tsv(os.path.join(out_dir, "dominance.tsv"), dom_rows)
+    write_tsv(os.path.join(out_dir, "dominance_dataset.tsv"), dominance(loaded, by_dataset=True))
     flips = [r for r in loo_rows if r["kept"] == "no"]
     lines.append("Per dataset: %d rows. Leave one out: %d rows, verdict changed in %d. Dominance: %d cells."
                  % (len(pd_rows), len(loo_rows), len(flips), len(dom_rows)))

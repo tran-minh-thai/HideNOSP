@@ -1,0 +1,54 @@
+# run 20261231-041714-328_dev_cee9760dbf4f_s2026
+# host unknown-host
+# jdk 25.0.4.1 OpenJDK 64-Bit Server VM
+# heap_max_bytes 6442450944
+# seed 2026
+# cpu Apple M5
+# logical_processors 10
+# ram_bytes 34359738368
+# kind INVARIANT
+# scenario SC3
+# options {dataset=datasets/protein_sdb4.txt, format=SPMF, sigma=900, gmin=0, gmax=3, maxPatternLength=4, setsPerStratum=4, sensitiveSize=5, patternKind=distinct, pareto=false, timeLimit=1800, methods=occurrence-refine,hha-stop-refine, closure=necessary}
+# sensitive sets: size 5, pool 178 candidates, 20 of 20 requested sets drawn; per stratum (percentile: candidates -> sets) p10: 35 -> 4, p30: 36 -> 4, p50: 35 -> 4, p70: 36 -> 4, p90: 36 -> 4
+# closure necessary
+dataset,shape,gap,sigma,sensitive_set,stratum,method_key,method,method_seed,hf,lost,lost_rel,ghost,dist_r,sup_dist,mask_count,min_masks,mask_ratio,certified_pairs,total_pairs,lower_bound,achieved_ratio,frequent_before,nonsensitive_before,frequent_after,lost_subseq,lost_rel_subseq,sup_dist_subseq,nonsensitive_before_subseq,status
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 12], [7, 16], [5, 13], [11, 12], [16, 4]]",p10,occurrence-refine,occurrence-count-heuristic refined,,0.000000,0,0.000000,0,0.002458,0.004074,269,0,,0,0,0,,211,206,206,0,0.000000,0.004074,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 12], [7, 16], [5, 13], [11, 12], [16, 4]]",p10,hha-stop-refine,HHA-stop refined,,0.000000,0,0.000000,0,0.002431,0.004181,266,0,,0,0,0,,211,206,206,0,0.000000,0.004181,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 12], [17, 19], [4, 16], [12, 15], [15, 11]]",p10,occurrence-refine,occurrence-count-heuristic refined,,0.000000,0,0.000000,0,0.002303,0.003645,252,0,,0,0,0,,211,206,206,0,0.000000,0.003645,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 12], [17, 19], [4, 16], [12, 15], [15, 11]]",p10,hha-stop-refine,HHA-stop refined,,0.000000,1,0.004854,0,0.002422,0.003945,265,0,,0,0,0,,211,206,205,1,0.004854,0.003945,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[12, 8], [4, 16], [13, 5], [16, 7], [12, 3]]",p10,occurrence-refine,occurrence-count-heuristic refined,,0.000000,2,0.009709,0,0.002659,0.003711,291,0,,0,0,0,,211,206,204,2,0.009709,0.003711,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[12, 8], [4, 16], [13, 5], [16, 7], [12, 3]]",p10,hha-stop-refine,HHA-stop refined,,0.000000,2,0.009709,0,0.002705,0.003834,296,0,,0,0,0,,211,206,204,2,0.009709,0.003834,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 19], [19, 15], [4, 16], [13, 5], [16, 8]]",p10,occurrence-refine,occurrence-count-heuristic refined,,0.000000,3,0.014563,0,0.002239,0.003122,245,0,,0,0,0,,211,206,203,3,0.014563,0.003122,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 19], [19, 15], [4, 16], [13, 5], [16, 8]]",p10,hha-stop-refine,HHA-stop refined,,0.000000,2,0.009709,0,0.002303,0.003300,252,0,,0,0,0,,211,206,204,2,0.009709,0.003300,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 3], [3, 15], [17, 12], [7, 8], [16, 3]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,5,0.024272,0,0.008993,0.014698,984,0,,0,0,0,,211,206,201,5,0.024272,0.014698,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 3], [3, 15], [17, 12], [7, 8], [16, 3]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,6,0.029126,0,0.009331,0.015624,1021,0,,0,0,0,,211,206,200,6,0.029126,0.015624,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[9, 13], [3, 15], [15, 7], [17, 12], [16, 3]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,7,0.033981,0,0.009066,0.014684,992,0,,0,0,0,,211,206,199,7,0.033981,0.014684,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[9, 13], [3, 15], [15, 7], [17, 12], [16, 3]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,4,0.019417,0,0.009057,0.015755,991,0,,0,0,0,,211,206,202,4,0.019417,0.015755,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[3, 14], [3, 16], [13, 0], [8, 16], [7, 15]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,2,0.009709,0,0.008472,0.011990,927,0,,0,0,0,,211,206,204,2,0.009709,0.011990,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[3, 14], [3, 16], [13, 0], [8, 16], [7, 15]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,3,0.014563,0,0.008499,0.012434,930,0,,0,0,0,,211,206,203,3,0.014563,0.012434,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[3, 14], [15, 7], [4, 17], [16, 3], [19, 9]]",p30,occurrence-refine,occurrence-count-heuristic refined,,0.000000,8,0.038835,0,0.010263,0.015666,1123,0,,0,0,0,,211,206,198,8,0.038835,0.015666,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[3, 14], [15, 7], [4, 17], [16, 3], [19, 9]]",p30,hha-stop-refine,HHA-stop refined,,0.000000,7,0.033981,0,0.010464,0.016231,1145,0,,0,0,0,,211,206,199,7,0.033981,0.016231,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 15], [12, 5], [5, 4], [5, 11], [4, 0]]",p50,occurrence-refine,occurrence-count-heuristic refined,,0.000000,7,0.033981,0,0.016340,0.026637,1788,0,,0,0,0,,211,206,199,7,0.033981,0.026637,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 15], [12, 5], [5, 4], [5, 11], [4, 0]]",p50,hha-stop-refine,HHA-stop refined,,0.000000,7,0.033981,0,0.016870,0.028176,1846,0,,0,0,0,,211,206,199,7,0.033981,0.028176,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[15, 8], [16, 17], [17, 16], [0, 14], [0, 7]]",p50,occurrence-refine,occurrence-count-heuristic refined,,0.000000,5,0.024272,0,0.015243,0.026659,1668,0,,0,0,0,,211,206,201,5,0.024272,0.026659,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[15, 8], [16, 17], [17, 16], [0, 14], [0, 7]]",p50,hha-stop-refine,HHA-stop refined,,0.000000,5,0.024272,0,0.015326,0.026983,1677,0,,0,0,0,,211,206,201,5,0.024272,0.026983,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 15], [9, 14], [12, 5], [11, 0], [4, 0]]",p50,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.017574,0.028384,1923,0,,0,0,0,,211,206,197,9,0.043689,0.028384,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 15], [9, 14], [12, 5], [11, 0], [4, 0]]",p50,hha-stop-refine,HHA-stop refined,,0.000000,9,0.043689,0,0.017446,0.028721,1909,0,,0,0,0,,211,206,197,9,0.043689,0.028721,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 4], [8, 15], [5, 19], [0, 19], [4, 0]]",p50,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.013699,0.022751,1499,0,,0,0,0,,211,206,197,9,0.043689,0.022751,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 4], [8, 15], [5, 19], [0, 19], [4, 0]]",p50,hha-stop-refine,HHA-stop refined,,0.000000,8,0.038835,0,0.013681,0.023072,1497,0,,0,0,0,,211,206,198,8,0.038835,0.023072,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[0, 11], [3, 2], [17, 3], [11, 9], [3, 8]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.021056,0.034797,2304,0,,0,0,0,,211,206,197,9,0.043689,0.034797,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[0, 11], [3, 2], [17, 3], [11, 9], [3, 8]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,11,0.053398,0,0.021037,0.035245,2302,0,,0,0,0,,211,206,195,11,0.053398,0.035245,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 5], [3, 2], [2, 4], [2, 7], [5, 15]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,5,0.024272,0,0.020882,0.035251,2285,0,,0,0,0,,211,206,201,5,0.024272,0.035251,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 5], [3, 2], [2, 4], [2, 7], [5, 15]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,5,0.024272,0,0.021348,0.036789,2336,0,,0,0,0,,211,206,201,5,0.024272,0.036789,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 9], [2, 4], [3, 17], [7, 0], [5, 15]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.024675,0.040872,2700,0,,0,0,0,,211,206,197,9,0.043689,0.040872,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[4, 9], [2, 4], [3, 17], [7, 0], [5, 15]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,9,0.043689,0,0.024583,0.041271,2690,0,,0,0,0,,211,206,197,9,0.043689,0.041271,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 8], [2, 11], [7, 2], [3, 8], [5, 15]]",p70,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.024812,0.042725,2715,0,,0,0,0,,211,206,197,9,0.043689,0.042725,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[17, 8], [2, 11], [7, 2], [3, 8], [5, 15]]",p70,hha-stop-refine,HHA-stop refined,,0.000000,8,0.038835,0,0.024720,0.042736,2705,0,,0,0,0,,211,206,198,8,0.038835,0.042736,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 5], [2, 17], [17, 5], [2, 5], [9, 5]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,10,0.048544,0,0.035495,0.061666,3884,0,,0,0,0,,211,206,196,10,0.048544,0.061666,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[8, 5], [2, 17], [17, 5], [2, 5], [9, 5]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,8,0.038835,0,0.035495,0.061674,3884,0,,0,0,0,,211,206,198,8,0.038835,0.061674,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[2, 8], [3, 0], [2, 17], [17, 2], [0, 17]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,5,0.024272,0,0.030505,0.052108,3338,0,,0,0,0,,211,206,201,5,0.024272,0.052108,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[2, 8], [3, 0], [2, 17], [17, 2], [0, 17]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,4,0.019417,0,0.030651,0.052368,3354,0,,0,0,0,,211,206,202,4,0.019417,0.052368,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[15, 5], [8, 5], [0, 2], [5, 17], [9, 2]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,9,0.043689,0,0.038419,0.067651,4204,0,,0,0,0,,211,206,197,9,0.043689,0.067651,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[15, 5], [8, 5], [0, 2], [5, 17], [9, 2]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,8,0.038835,0,0.038045,0.067011,4163,0,,0,0,0,,211,206,198,8,0.038835,0.067011,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[0, 15], [9, 17], [0, 8], [0, 17], [9, 0]]",p90,occurrence-refine,occurrence-count-heuristic refined,,0.000000,6,0.029126,0,0.036528,0.063543,3997,0,,0,0,0,,211,206,200,6,0.029126,0.063543,206,
+datasets/protein_sdb4.txt,"N=590,len=109424","[0,3]",900,"[[0, 15], [9, 17], [0, 8], [0, 17], [9, 0]]",p90,hha-stop-refine,HHA-stop refined,,0.000000,6,0.029126,0,0.036930,0.064679,4041,0,,0,0,0,,211,206,200,6,0.029126,0.064679,206,

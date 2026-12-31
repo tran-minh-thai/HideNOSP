@@ -249,16 +249,19 @@ def compute(root=REPO, machine="", want="necessary"):
 
             methods[key]["ms_mined"] = statistics.median(r["ms"] + (cost[r["cell"]] if key in READS else 0.0) for r in by[key])
 
-            def ratio(m, v, add):
+            def ratio(m, v, add, dataset=None):
                 pairs = [(ours[r["cell"], r["set"]], r["ms"], cost[r["cell"]] if add else 0.0) for r in v
-                         if (r["cell"], r["set"]) in ours]
+                         if (r["cell"], r["set"]) in ours and dataset in (None, r["cell"][1])]
                 return statistics.median((a + c * (key in READS)) / (b + c * (m in READS)) for a, b, c in pairs) if pairs else None
 
             groups[(scope, size)] = {"cells": len(mine), "mine_ms": statistics.median(mine), "methods": methods,
                                      "steps": steps,
                                      # paired by set: how many times as long CUT-HIDE runs as the method
                                      "ratio": {m: ratio(m, v, False) for m, v in by.items() if m != key},
-                                     "ratio_mined": {m: ratio(m, v, True) for m, v in by.items() if m != key}}
+                                     "ratio_mined": {m: ratio(m, v, True) for m, v in by.items() if m != key},
+                                     # the same per dataset, against HHA only: the median depends on the dataset
+                                     "mined_hha_dataset": {d: ratio("hha", by["hha"], True, d)
+                                                           for d in sorted({r["cell"][1] for r in by.get("hha", [])})}}
             if block == "unmined":
                 groups[(scope, size)]["paired"] = paired(by)
         out["blocks"][block] = {"cells": len(mined), "timed": len(here), "groups": groups,

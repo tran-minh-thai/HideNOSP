@@ -1702,11 +1702,33 @@ def put_thresholds(nums, summary, parts, src):
         nums.put("sens." + k, summary[k], src)
     for k, v in summary["dom.share"].items():
         nums.put("sens.dom.share.%s" % k, v, src)
-    # Preregistration section 43.3: with a stop the manuscript gets no sentence on the sensitivity.
+    for r in parts[2]:
+        if (r["threshold"], r["value"], r["scope"]) == ("rho_high", 0.30, "distinct") and r["method"].startswith("sbsh"):
+            nums.put("sens.ratio_one.0.3.%s" % r["method"], r["median"], src)
+    check_threshold_sentences(summary)
+    # Preregistration section 43.3: a stop means that a verdict changes on the grid; the manuscript then says which.
     nums.put("sens.stopped", int(summary["stopped"]), src)
     names = ("groups", "dominance", "ratio_one", "superiority", "ratio_verdicts", "equivalence")
     for name, rows in zip(names, parts):
         nums.table("threshold_" + name, list(rows[0]), rows, src)
+
+
+def check_threshold_sentences(summary):
+    """What the paragraph on the thresholds and the conclusion say in words; anything else on the grid stops the build."""
+    share, stop = summary["dom.share"], summary["stop"]
+    used = ["repeated " + m for m in ("hha", "hha-stop", "occurrence")]
+    for holds, what in (
+            (summary["dom.share.used"] == share["0.2"], "the share in use is the one at 0.20"),
+            (share["0.3"] < 0.90 <= share["0.2"] <= share["0.25"], "only 0.30 lowers the smallest share, below 90%"),
+            (stop["c_ratio_one_pattern"] == {"rho_high=0.3": ["distinct sbsh-r1: same -> no conclusion",
+                                                             "distinct sbsh-rmax: same -> no conclusion"]},
+             "with one pattern only the two SBSH variants change, at 0.30"),
+            (sorted(summary["superiority.used"]) == used, "the methods supported at the values in use"),
+            (stop["b_superiority_list"] == {"delta_L=0.01": {"gained": ["repeated dbsh"], "lost": []},
+                                            "delta_L=0.03": {"gained": [], "lost": used}},
+             "the margin 0.01 adds DBSH, 0.03 leaves no method, and no group threshold changes the list")):
+        if not holds:
+            raise Missing("threshold sensitivity: not true any more: " + what)
 
 
 def put_dominance(nums, by_size, by_dataset, src):
@@ -3180,6 +3202,21 @@ def self_test():
         if data == real_alone:
             failures.append("alone fault changed nothing: " + name)
         expect_stop("results/alone: " + name, lambda: put_alone(Numbers(), data, "t"))
+    # The sentences on the thresholds: the stored summary passes, each planted fault stops.
+    grid = json.loads((INV / "threshold-sensitivity" / "summary.json").read_text(encoding="utf-8"))
+    check_threshold_sentences(grid)
+    for name, change in (
+            ("share at 0.30 above 90%", lambda d: d["dom.share"].update({"0.3": 0.901})),
+            ("share at 0.25 below the one in use", lambda d: d["dom.share"].update({"0.25": 0.905})),
+            ("a third ratio changes", lambda d: d["stop"]["c_ratio_one_pattern"]["rho_high=0.3"].append("repeated hha: more -> no conclusion")),
+            ("a method survives the margin 0.03", lambda d: d["stop"]["b_superiority_list"]["delta_L=0.03"]["lost"].pop()),
+            ("a group threshold changes the list", lambda d: d["stop"]["b_superiority_list"].update({"rho_high=0.3": {"gained": [], "lost": []}})),
+            ("the margin 0.01 adds nothing", lambda d: d["stop"]["b_superiority_list"].pop("delta_L=0.01"))):
+        data = json.loads(json.dumps(grid))
+        change(data)
+        if data == grid:
+            failures.append("threshold fault changed nothing: " + name)
+        expect_stop("thresholds: " + name, lambda: check_threshold_sentences(data))
     # The sweep of the number of copies and the tests with one dataset left out: the real data pass, each planted fault stops.
     import lost_robustness as lr
     real_planted = rs.planted_of("ADMIN-PC", quiet)
